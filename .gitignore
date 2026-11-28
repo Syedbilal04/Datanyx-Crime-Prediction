@@ -228,3 +228,6 @@ data/app.db-journal
 
 # HTTP cache for news full-text fetching (regenerated)
 data/raw/_cache/
+
+# Codex extraction run logs (local)
+data/processed/extracted/logs/

@@ -11,6 +11,10 @@ Read before starting:
 
 ---
 
+## Fast path: Codex CLI in parallel
+`agents
+ews-extractorun_codex.ps1 -From <first> -To <last> -Parallel 6` runs one Codex process per batch (default model `gpt-6-luna`, medium effort). Each process does steps 3–4 only; afterwards you run the merge, spot-check and commit (steps 4–5). Pilot on 2026-11-29: 50/50 records passed validation, and a manual review found 2 clear errors in 50.
+
 ## 0. Setup (once per machine)
 ```powershell
 git pull
