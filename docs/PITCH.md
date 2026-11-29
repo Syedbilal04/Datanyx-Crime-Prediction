@@ -1,6 +1,6 @@
 # Datanyx 1702 pitch: the single source of truth
 
-> **Status: source of truth for the pitch, the demo, slides, the video and judge Q&A.** Last verified 2026-11-29 06:50 IST against commit `5cc5d80` (branch `feature/app-dashboard`).
+> **Status: source of truth for the pitch, the demo, slides, the video and judge Q&A.** Last verified 2026-11-29 06:55 IST against commit `46dd313` (branch `feature/app-dashboard`).
 >
 > **Editing rules (read before changing anything):**
 > 1. Every number here was read from a file or command output on the date above. Change a number only after re-running the script that produces it (section 12), and update the "last verified" line.
@@ -31,7 +31,7 @@ Run it with `.venv\Scripts\python -m backend.database.seed`, then `scripts/dev.p
 ## 3. The pipeline, stage by stage
 | # | Stage | How | Status |
 |---|---|---|---|
-| 1 | **Collect** | Google News RSS and GDELT, crime-term filter, redirect resolution, full-text fetch (cached), backfill from Jan 2024 | **Done.** The scheduler appends to `raw_news.csv`, but new rows do not yet flow automatically to the map (Partial for "live") |
+| 1 | **Collect** | Three source types: 5 outlet RSS feeds (The Hindu Hyderabad, Times of India Hyderabad, New Indian Express Telangana, Telangana Today, Siasat; `backend/ingestion/rss.py`), Google News search feeds, and GDELT. Crime-term filter, redirect resolution, full-text fetch (cached), backfill from Jan 2024 | **Done.** The scheduler appends to `raw_news.csv`, but new rows do not yet flow automatically to the map (Partial for "live") |
 | 2 | **Extract** what, where, when | LLM extractor (Codex `gpt-6-luna`) to a strict schema (`docs/extraction-schema.md`). Every claimed field needs a **verbatim evidence quote**, checked by code (`scripts/validate_extraction.py`) | **Done** |
 | 3 | **Classify** | 12 NCRB-aligned categories (LLM), plus our own **live classifier** (TF-IDF + logistic regression) for cheap screening | **Done.** The live classifier is trained and measured but not yet wired into ingestion |
 | 4 | **De-duplicate** | Dedupe v1 on extracted fields: title similarity, place, date and category (ADR 0008) | **Done**, not measured on held-out data |
@@ -45,7 +45,8 @@ Run it with `.venv\Scripts\python -m backend.database.seed`, then `scripts/dev.p
 |---|---|---|
 | Articles batched for extraction | 4,974 | `data/processed/extraction_input/` |
 | Validated extraction records | 4,895 | `data/processed/extracted/incidents.jsonl` |
-| Crime incidents in Telangana (in the app DB) | 3,723, from 30 publishers | `data/app.db` after seed |
+| Crime incidents in Telangana (in the app DB) | 3,723 | `data/app.db` after seed |
+| Source field of those incidents | 30 distinct values: 14 Google News search-feed names (e.g. "Google News - Hyderabad murder", 3,667 incidents) and 16 named-outlet entries (Telangana Today, The Hindu, Deccan Chronicle, Siasat and others; "Siasat" and "siasat.com" are the same outlet). **Do not quote "30 publishers."** | `data/app.db`, `publisher` column |
 | Placed on the map | 3,209 | `data/app.db` |
 | Reliability split | 746 confirmed · 1,305 likely · 1,672 unverified | `data/app.db` |
 | News period | 3 Jan 2024 → 28 Nov 2026 | `data/app.db` |
@@ -137,7 +138,8 @@ Monthly surge per district (10 parent districts) × crime group (narcotics, cybe
 4. Dedupe and reliability have not been evaluated on held-out labelled data.
 5. New articles do not yet flow to the map on their own, and the live classifier is not wired in.
 6. News volume is not crime volume: coverage varies by outlet and month.
-7. The test `tests/test_geocoding.py::test_centroid_fallback_rows_are_never_locality` fails (geocoding workstream, uncommitted changes).
+7. For most incidents the stored source is the Google News search feed, not the outlet. A merged incident's sources list can show a feed name while its reliability reasons name the outlets (e.g. Munsif News, The Siasat Daily).
+8. The test `tests/test_geocoding.py::test_centroid_fallback_rows_are_never_locality` fails (geocoding workstream, uncommitted changes).
 
 ## 11. Roadmap (in priority order)
 1. Automatic live pipeline into the database, with a "new in the last hour" ticker and the live classifier wired in.
