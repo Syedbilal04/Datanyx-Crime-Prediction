@@ -2,6 +2,8 @@
 
 Research date: 29 November 2026. Scope: component libraries, animation engines, visual assets, inspiration sites, prompt-based design tools, and Claude/Codex-compatible design skills.
 
+Follow-up: [MotionSites, 21st.dev, similar catalogs and the original asset pack](motion-catalogs-and-asset-plan.md).
+
 ## Recommended direction
 
 **For Datanyx, start with the existing React and Tailwind interface, add selected shadcn/ui primitives and Motion, and custom-design the map-to-incident experience.** Use React Bits, Aceternity, or Magic UI for a deliberately chosen visual moment. For a future presentation or storytelling page, consider GSAP and an optional Spline or Unicorn Studio scene.

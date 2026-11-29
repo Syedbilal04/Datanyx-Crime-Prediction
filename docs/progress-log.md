@@ -72,3 +72,10 @@ Newest entries at the bottom. Each entry: what was done, why, and what's next.
 - `/api/health` now returns `official_basis` (`counts_toward_total` or `provisional`), shown as a note under the Methodology data-sources table. `pytest`: 91 passed.
 - Correction to the entry above: the final run at commit 4fc8ac4 was **103 passed, 1 failed**, not "91 passed" (other workstreams had added tests in between). The failure is `tests/test_geocoding.py::test_centroid_fallback_rows_are_never_locality` (gazetteer row "Kothapet" returns `locality`, test expects `district`). That's workstream D's in-progress gazetteer, not app code; all app tests pass.
 - Seed now carries `official_action`, `rumour_markers`, `in_telangana` and `district_or_city` into the frame the v1 scorer and dedup read (ADR 0008). Reseeded: 51 crime incidents, 16 confirmed, 28 likely, 7 unverified. Clusters: 31 single-source, 4 of size 2, 12 of size 3, 4 of size 4. The incident card shows "Reported by N outlets" next to the reliability badge (checked in the browser). `pytest`: 103 passed, 1 failed (`test_geocoding.py::test_centroid_fallback_rows_are_never_locality`, workstream D).
+
+### 2026-11-29 — VS Code development tasks
+- Added `.vscode/tasks.json`: default build task runs frontend and backend in parallel, in dedicated integrated terminals; separate setup, checks and frontend production-build tasks.
+- Frontend uses port 5173 with strictPort; backend uses 127.0.0.1:8000 with reload. Existing frontend and backend health endpoint both returned HTTP 200.
+- Verified JSON parsing, default-task dependency references, Uvicorn availability and Vite CLI flags. VS Code keyboard invocation has not been tested interactively.
+- `scripts/check.ps1` started but remained at pytest without results. An outside-sandbox retry was not executed because automatic approval review encountered an account usage limit. Full check results remain unverified.
+- Next: stop existing servers before starting the default task with Ctrl+Shift+B; use Terminal > Terminate Task to stop the task-managed servers.
