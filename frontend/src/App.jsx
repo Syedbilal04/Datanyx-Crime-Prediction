@@ -10,6 +10,7 @@ const Trends = lazy(() => import('./pages/Trends.jsx'))
 const Alerts = lazy(() => import('./pages/Alerts.jsx'))
 const ModelLab = lazy(() => import('./pages/ModelLab.jsx'))
 const Methodology = lazy(() => import('./pages/Methodology.jsx'))
+const Demo = lazy(() => import('./pages/Demo.jsx'))
 
 const page = (Component) => (
   <Suspense fallback={<LoadingState label="Loading page" height="min-h-80" />}>
@@ -28,6 +29,7 @@ export default function App() {
           <Route path="alerts" element={page(Alerts)} />
           <Route path="model" element={page(ModelLab)} />
           <Route path="methodology" element={page(Methodology)} />
+          <Route path="demo" element={page(Demo)} />
           <Route path="*" element={<Overview />} />
         </Route>
       </Routes>

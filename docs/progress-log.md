@@ -79,3 +79,10 @@ Newest entries at the bottom. Each entry: what was done, why, and what's next.
 - Verified JSON parsing, default-task dependency references, Uvicorn availability and Vite CLI flags. VS Code keyboard invocation has not been tested interactively.
 - `scripts/check.ps1` started but remained at pytest without results. An outside-sandbox retry was not executed because automatic approval review encountered an account usage limit. Full check results remain unverified.
 - Next: stop existing servers before starting the default task with Ctrl+Shift+B; use Terminal > Terminate Task to stop the task-managed servers.
+
+### 2026-11-29 — Demo video page
+- New `/demo` page (`frontend/src/pages/Demo.jsx`): narrated 3:20 walkthrough video with a chapter list (click to seek, current chapter highlighted) and a full-screen button. Linked from the sidebar ("Demo video", under Trust) and from a "Watch the 3-minute demo" button on Overview.
+- Video: `frontend/public/demo/datanyx-demo.mp4` (1080p, 16.5 MB, faststart) and a poster frame. Rendered from the separate Remotion project `datanyx-demo-video` (sibling folder, not in this repo); its figures follow `docs/PITCH.md` as verified on 29 Nov 2026. Narration is synthetic text-to-speech, which the page states.
+- Checked in headless Chrome against the dev server: video metadata loads (200.8 s, 1920×1080), chapter seek lands on the scene, no console errors, no horizontal scroll at 375 px.
+- `scripts/check.ps1`: frontend lint, build and attribution scan pass; pytest 112 passed, 1 failed (`tests/test_geocoding.py::test_centroid_fallback_rows_are_never_locality`, known, workstream D); ruff skipped.
+- If the figures in `docs/PITCH.md` change, re-render the video in `datanyx-demo-video` and replace the file in `frontend/public/demo/`.

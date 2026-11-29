@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { BookOpen, ChartLine, FlaskConical, LayoutDashboard, Map, Menu, Search, Siren, X } from 'lucide-react'
+import { BookOpen, ChartLine, CirclePlay, FlaskConical, LayoutDashboard, Map, Menu, Search, Siren, X } from 'lucide-react'
 import { useApi } from '../hooks/useApi.js'
 import { getHealth } from '../api/client.js'
 import { formatDate, formatDateTime, formatNumber, formatRelative } from '../utils/format.js'
@@ -25,7 +25,13 @@ const NAV_GROUPS = [
       { to: '/model', label: 'Model Lab', icon: FlaskConical },
     ],
   },
-  { title: 'Trust', items: [{ to: '/methodology', label: 'Methodology', icon: BookOpen }] },
+  {
+    title: 'Trust',
+    items: [
+      { to: '/methodology', label: 'Methodology', icon: BookOpen },
+      { to: '/demo', label: 'Demo video', icon: CirclePlay },
+    ],
+  },
 ]
 const NAV = NAV_GROUPS.flatMap((g) => g.items)
 

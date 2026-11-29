@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookMarked, Calculator, Layers, Map as MapIcon, MapPin } from 'lucide-react'
+import { ArrowRight, BookMarked, Calculator, CirclePlay, Layers, Map as MapIcon, MapPin } from 'lucide-react'
 import { getOfficialReference, getOverview } from '../api/client.js'
 import { useApi } from '../hooks/useApi.js'
 import Card from '../components/Card.jsx'
@@ -172,6 +172,13 @@ function Hero({ data }) {
                 className={`inline-flex items-center gap-2 rounded-[10px] border border-slate-300 bg-white/80 px-5 py-3 text-sm font-medium text-slate-800 hover:border-slate-400 hover:bg-white ${press}`}
               >
                 How it works
+              </Link>
+              <Link
+                to="/demo"
+                className={`inline-flex items-center gap-2 rounded-[10px] border border-slate-300 bg-white/80 px-5 py-3 text-sm font-medium text-slate-800 hover:border-slate-400 hover:bg-white ${press}`}
+              >
+                <CirclePlay size={17} aria-hidden="true" />
+                Watch the 3-minute demo
               </Link>
             </div>
           </div>
