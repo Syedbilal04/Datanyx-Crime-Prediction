@@ -37,25 +37,22 @@ export default function Methodology() {
         subtitle="Each step from headline to alert, what it is built on, and where it is still simple."
       />
 
-      <Section id="pipeline" kicker="Pipeline" title="From source to screen" className="mt-0">
-        <Card>
-          <Pipeline />
-        </Card>
+      <Section id="pipeline" title="From headline to alert" className="mt-0">
+        <Pipeline />
       </Section>
 
-      <Section id="sources" kicker="Inputs" title="Data sources">
+      <Section id="sources" title="Data sources">
         <Sources />
         <Disclaimer className="mt-2">
-          News coverage is a few days old and uneven across districts; official data is annual and lags by a year or more. The two are shown side by
-          side, never merged into one number.
+          News is recent but uneven across districts; official data is yearly and lags. They are shown side by side, never merged.
         </Disclaimer>
       </Section>
 
-      <Section id="figures" kicker="Evidence" title="Figures from the pipeline">
+      <Section id="figures" title="Figures from the pipeline">
         <Galleries />
       </Section>
 
-      <Section id="decisions" kicker="Record" title="Decisions and reports">
+      <Section id="decisions" title="Decisions and reports">
         <Documents />
       </Section>
     </>

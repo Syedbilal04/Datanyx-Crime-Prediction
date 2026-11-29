@@ -1,128 +1,103 @@
-import { BadgeCheck, Database, FileCheck2, GitMerge, Globe2, Hexagon, LayoutDashboard, ScanSearch, Sparkles } from 'lucide-react'
-import { Pill } from '../trends/common/ui.jsx'
+import { ChevronDown } from 'lucide-react'
+import { getOverview } from '../../api/client.js'
+import { useApi } from '../../hooks/useApi.js'
+import { formatNumber } from '../../utils/format.js'
 
-/** status: complete | v0 | next. Honest build state of each step. */
+/**
+ * Five-step pipeline, the same steps as the Overview. Each step shows one plain sentence, its live count from
+ * /api/overview, and an honest status. Technical detail sits behind "How" so the overview stays scannable.
+ * status: working (end to end) | rules (simple rules, to be upgraded).
+ */
 const STEPS = [
   {
-    icon: Globe2,
-    title: 'Sources',
-    text: '7 RSS feeds and GDELT for news; NCRB district tables.',
-    status: 'complete',
+    img: '/atlas/stages/collect.webp',
+    title: 'Collect',
+    does: 'Crime news is gathered daily from Telangana outlets and news searches.',
+    count: (k) => k.news_incidents,
+    unit: 'crime reports',
+    status: 'working',
+    how: 'RSS feeds from local outlets, Google News crime searches and GDELT. Links and headlines already seen are skipped on arrival. Official NCRB district tables are loaded separately and never mixed with news counts.',
   },
   {
-    icon: FileCheck2,
-    title: 'Clean & validate',
-    text: 'Fix types and names, flag outliers and missing years, keep a Telangana state-total row.',
-    status: 'complete',
+    img: '/atlas/stages/verify.webp',
+    title: 'Extract',
+    does: 'A language model reads each article: is it a crime, what type, where and when.',
+    count: (k) => k.news_incidents,
+    unit: 'articles read',
+    status: 'working',
+    how: 'Every extracted field keeps a quote that appears word for word in the article. Records whose quote is not found in the source are rejected, and stories that are not crimes are excluded.',
+    hideCount: true,
   },
   {
-    icon: ScanSearch,
-    title: 'Extract what / where / when',
-    text: 'Keyword rules pick the crime type, the place and the date from each article.',
-    status: 'v0',
+    img: '/atlas/stages/place.webp',
+    title: 'Place',
+    does: 'Place names are matched to a Telangana gazetteer.',
+    count: (k) => k.geolocated,
+    unit: 'reports on the map',
+    status: 'working',
+    how: 'An exact dot when the article names a locality; otherwise a ring at the police unit or district. A district-level report is never drawn as an exact spot.',
   },
   {
-    icon: Hexagon,
-    title: 'Geocode to H3 (r5)',
-    text: 'Each report is placed on a hexagon grid, at district-centroid precision for now.',
-    status: 'complete',
+    img: '/atlas/stages/merge.webp',
+    title: 'Merge and score',
+    does: 'Stories about the same event become one incident, rated confirmed, likely or unverified.',
+    count: (k) => k.clusters,
+    unit: 'distinct events',
+    status: 'rules',
+    how: 'Two reports merge when category, date (within 2 days), place and wording agree. The score adds or subtracts points for outlet, corroboration, police action and hedging words, and every point is shown as a reason (decision 0008).',
   },
   {
-    icon: GitMerge,
-    title: 'Reliability & dedupe',
-    text: 'Rule-based score from publisher and corroboration; repeat reports merge into one cluster.',
-    status: 'v0',
-  },
-  {
-    icon: Database,
-    title: 'Store (SQLite)',
-    text: 'One local database holds incidents, clusters, alerts and official counts.',
-    status: 'complete',
-  },
-  {
-    icon: LayoutDashboard,
-    title: 'Map, trends, alerts',
-    text: 'What you see in this app: a live map, official trends, surge and news alerts.',
-    status: 'complete',
+    img: '/atlas/stages/alert.webp',
+    title: 'Alert',
+    does: 'Districts are flagged when weekly reports jump far above their usual level.',
+    count: (k) => k.active_alerts,
+    unit: 'active alerts',
+    status: 'working',
+    how: 'News alerts compare the last 7 days with a district’s usual week. Official alerts flag yearly surges in NCRB counts. Alerts are leads for review, not predictions.',
   },
 ]
 
 const STATUS = {
-  complete: { label: 'Complete', tone: 'ok', dot: 'bg-ok-600' },
-  v0: { label: 'v0 rules', tone: 'warn', dot: 'bg-warn-600' },
-  next: { label: 'Next', tone: 'neutral', dot: 'bg-slate-400' },
+  working: { label: 'Working', cls: 'bg-ok-50 text-ok-700 ring-ok-600/20' },
+  rules: { label: 'Simple rules', cls: 'bg-warn-50 text-warn-700 ring-warn-600/20' },
 }
 
-function Legend() {
-  return (
-    <ul className="mb-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-600" aria-label="Status key">
-      {Object.values(STATUS).map((s) => (
-        <li key={s.label} className="inline-flex items-center gap-1.5">
-          <span className={`h-2 w-2 rounded-full ${s.dot}`} aria-hidden="true" />
-          {s.label}
-          <span className="text-slate-400">
-            {s.tone === 'ok' && '· working end to end'}
-            {s.tone === 'warn' && '· simple rules, to be upgraded'}
-            {s.tone === 'neutral' && '· planned, not built'}
-          </span>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-/** Responsive pipeline diagram in plain HTML/CSS: vertical on small screens, a single row on wide ones. */
 export default function Pipeline() {
+  const { data } = useApi((signal) => getOverview(signal), [])
+  const k = data?.kpis ?? {}
   return (
-    <div>
-      <Legend />
-      <ol className="grid grid-cols-1 gap-3 xl:grid-cols-7 xl:gap-0">
-        {STEPS.map(({ icon: Icon, title, text, status }, idx) => {
-          const s = STATUS[status]
-          return (
-            <li key={title} className="relative flex gap-4 xl:flex-col xl:gap-0 xl:pr-3">
-              <div className="flex flex-col items-center xl:flex-row xl:items-center">
-                <span
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-accent-200 bg-accent-50 text-accent-700"
-                  aria-hidden="true"
-                >
-                  <Icon size={20} />
-                </span>
-                {idx < STEPS.length - 1 && <span className="mt-2 w-px flex-1 bg-slate-200 xl:ml-2 xl:mt-0 xl:h-px xl:w-auto" aria-hidden="true" />}
-              </div>
-              <div className="min-w-0 flex-1 pb-3 xl:pb-0 xl:pt-3">
-                <p className="text-xs font-medium text-slate-400 tabular-nums">Step {idx + 1}</p>
-                <h3 className="mt-0.5 text-sm font-semibold leading-snug text-slate-900">{title}</h3>
-                <Pill tone={s.tone} className="mt-1.5">
-                  {s.label}
-                </Pill>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{text}</p>
-              </div>
-            </li>
-          )
-        })}
-      </ol>
-
-      <div className="mt-5 flex items-start gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 p-4">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-slate-500 ring-1 ring-slate-200" aria-hidden="true">
-          <Sparkles size={17} />
-        </span>
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-sm font-semibold text-slate-900">NLP extraction</h3>
-            <Pill>Next</Pill>
-          </div>
-          <p className="mt-1 text-sm leading-relaxed text-slate-600">
-            A language model will replace the keyword rules in step 3, reading exact places, times and crime types from the text. Tables are already
-            shaped for it, so the screens will not change (decision 0007).
-          </p>
-        </div>
-      </div>
-
-      <p className="mt-3 flex items-center gap-1.5 text-xs text-slate-500">
-        <BadgeCheck size={13} aria-hidden="true" />
-        Statuses describe what is built today, not what is planned.
-      </p>
-    </div>
+    <ol className="grid grid-cols-1 gap-px overflow-hidden rounded-xl bg-slate-100 sm:grid-cols-2 lg:grid-cols-5">
+      {STEPS.map((s, i) => {
+        const st = STATUS[s.status]
+        const value = s.count(k)
+        return (
+          <li key={s.title} className="flex flex-col bg-white p-5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl bg-slate-50">
+                <img src={s.img} alt="" width="48" height="48" loading="lazy" className="h-full w-full scale-[1.3] object-cover mix-blend-multiply" />
+              </span>
+              <span className="text-xs font-medium text-slate-400 tabular-nums">Step {i + 1}</span>
+            </div>
+            <h3 className="mt-4 flex flex-wrap items-center gap-2 text-base font-semibold text-slate-900">
+              {s.title}
+              <span className={`rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${st.cls}`}>{st.label}</span>
+            </h3>
+            <p className="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">{s.does}</p>
+            {!s.hideCount && typeof value === 'number' && (
+              <p className="mt-3 text-sm text-slate-500">
+                <span className="font-display text-xl font-semibold text-slate-900">{formatNumber(value)}</span> {s.unit}
+              </p>
+            )}
+            <details className="group mt-3 border-t border-slate-100 pt-3">
+              <summary className="flex cursor-pointer list-none items-center gap-1 text-sm font-medium text-accent-700 hover:text-accent-800 [&::-webkit-details-marker]:hidden">
+                How
+                <ChevronDown size={14} className="transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.how}</p>
+            </details>
+          </li>
+        )
+      })}
+    </ol>
   )
 }

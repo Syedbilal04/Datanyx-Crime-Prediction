@@ -82,7 +82,7 @@ export default function MetricComparison({ evalTable, selectedLabel }) {
               const base = isBaseline(r.model)
               return (
                 <tr key={r.model} className={selected ? 'bg-accent-50 font-medium' : base ? 'bg-slate-50/60 text-slate-600' : 'bg-white'}>
-                  <th scope="row" className={`whitespace-nowrap px-3 py-2 text-left font-medium ${selected ? 'border-l-4 border-accent-600 text-accent-900' : 'border-l-4 border-transparent text-slate-900'}`}>
+                  <th scope="row" className={`whitespace-nowrap px-3 py-2 text-left font-medium ${selected ? 'text-accent-900' : 'text-slate-900'}`}>
                     <span className="inline-flex items-center gap-2">
                       <span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: colorFor(r.model) }} aria-hidden="true" />
                       {shortName(r.model)}

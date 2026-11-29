@@ -6,7 +6,9 @@ const isNil = (v) => v === null || v === undefined || Number.isNaN(v)
 /** 1234567 -> "12,34,567". Returns an em dash for null/NaN. */
 export function formatNumber(value, maxFractionDigits = 0) {
   if (isNil(value)) return '—'
-  return Number(value).toLocaleString('en-IN', { maximumFractionDigits: maxFractionDigits })
+  // Guard: callers sometimes pass this as a callback that receives extra arguments (e.g. Recharts formatters).
+  const digits = Number.isInteger(maxFractionDigits) && maxFractionDigits >= 0 && maxFractionDigits <= 20 ? maxFractionDigits : 0
+  return Number(value).toLocaleString('en-IN', { maximumFractionDigits: digits })
 }
 
 /** Compact Indian style: 27230 -> "27.2K", 1.2e7 -> "1.2Cr". */

@@ -40,7 +40,7 @@ const buildSources = (years) => [
   { name: 'The New Indian Express: Telangana', kind: 'News', coverage: 'RSS, daily', notes: 'Region-scoped feed.' },
   { name: 'Telangana Today', kind: 'News', coverage: 'RSS, daily', notes: 'Also carries national and sports news, so stories are filtered for crime and place.' },
   { name: 'Siasat', kind: 'News', coverage: 'RSS, daily', notes: 'Filtered for crime and place.' },
-  { name: 'Google News', kind: 'News', coverage: 'Two crime searches for Hyderabad and Telangana', notes: 'Aggregates many publishers; filtered for crime and place.' },
+  { name: 'Google News', kind: 'News', coverage: 'About 14 crime searches (Hyderabad, Cyberabad, Warangal, Telangana)', notes: 'Aggregates many publishers; the feed name is stored as the publisher, so the outlet behind a story can be hidden.' },
   { name: 'GDELT', kind: 'News', coverage: 'Global event feed', notes: 'Used for wider coverage; filtered to Telangana.' },
 ]
 

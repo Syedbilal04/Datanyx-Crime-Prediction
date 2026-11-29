@@ -109,7 +109,7 @@ export function Pill({ children, tone = 'neutral', className = '' }) {
 }
 
 /** Recharts tooltip body. Payload rows with null values are hidden. */
-export function ChartTooltip({ active, payload, label, formatValue = formatNumber, formatLabel, emptyText, showTotal = false, renderExtra }) {
+export function ChartTooltip({ active, payload, label, formatValue = (v) => formatNumber(v), formatLabel, emptyText, showTotal = false, renderExtra }) {
   if (!active) return null
   const rows = (payload ?? []).filter((p) => p.value !== null && p.value !== undefined)
   const title = formatLabel ? formatLabel(label, payload) : label

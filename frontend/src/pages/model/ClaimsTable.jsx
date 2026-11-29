@@ -7,6 +7,34 @@ import ErrorState from '../../components/ErrorState.jsx'
 import LoadingState from '../../components/LoadingState.jsx'
 
 const fmt = (v) => (v === null || v === undefined ? '—' : Number(v).toFixed(2))
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const monthDay = (iso) => {
+  const [y, m, d] = iso.split('-').map(Number)
+  return d ? `${d} ${MONTHS[m - 1]} ${y}` : `${MONTHS[m - 1]} ${y}`
+}
+
+/**
+ * Turns the API's raw period text into a short range, e.g.
+ * "gold articles published 2026-01-07 to 2026-11-27" -> "Reference set, 7 Jan 2026 – 27 Nov 2026"
+ * "test split (...; target months actually evaluated: ['2026-01', ... '2026-11'])" -> "11 held-out months, Jan 2026 – Nov 2026".
+ * The full original text stays available as a tooltip.
+ */
+function periodLabel(raw) {
+  if (!raw) return '—'
+  const text = String(raw)
+  const evaluated = text.match(/evaluated:\s*\[([^\]]*)\]/)
+  if (evaluated) {
+    const months = [...evaluated[1].matchAll(/\d{4}-\d{2}/g)].map((m) => m[0]).sort()
+    if (months.length) return `${months.length} held-out months, ${monthDay(months[0])} – ${monthDay(months.at(-1))}`
+  }
+  const dates = [...text.matchAll(/\d{4}-\d{2}(?:-\d{2})?/g)].map((m) => m[0]).sort()
+  if (dates.length >= 2) {
+    const prefix = /gold|reference/i.test(text) ? 'Reference set, ' : ''
+    return `${prefix}${monthDay(dates[0])} – ${monthDay(dates.at(-1))}`
+  }
+  return text
+}
 const TIE = 0.02
 
 function verdict(row) {
@@ -14,7 +42,7 @@ function verdict(row) {
   const b = row.baseline_value
   if (a === null || a === undefined || b === null || b === undefined) return { text: 'not measured', cls: 'text-slate-500' }
   if (Math.abs(a - b) < TIE) return { text: 'level', cls: 'text-slate-700' }
-  return a > b ? { text: 'beats baseline', cls: 'text-emerald-700' } : { text: 'below baseline', cls: 'text-rose-700' }
+  return a > b ? { text: 'beats baseline', cls: 'text-ok-700' } : { text: 'below baseline', cls: 'text-danger-700' }
 }
 
 const PENDING_LABELS = {
@@ -24,11 +52,11 @@ const PENDING_LABELS = {
 }
 
 const COLUMNS = [
-  { key: 'claim', header: 'Claim' },
+  { key: 'claim', header: 'Claim', className: 'min-w-52 whitespace-normal font-medium text-slate-900' },
   { key: 'metric', header: 'Metric' },
-  { key: 'model', header: 'Our method' },
+  { key: 'model', header: 'Our method', className: 'min-w-36 whitespace-normal' },
   { key: 'model_value', header: 'Score', numeric: true, render: (r) => fmt(r.model_value) },
-  { key: 'baseline', header: 'Baseline' },
+  { key: 'baseline', header: 'Baseline', className: 'min-w-36 whitespace-normal' },
   { key: 'baseline_value', header: 'Baseline score', numeric: true, render: (r) => fmt(r.baseline_value) },
   {
     key: 'verdict',
@@ -36,11 +64,19 @@ const COLUMNS = [
     sortable: false,
     render: (r) => {
       const v = verdict(r)
-      return <span className={`font-medium ${v.cls}`}>{v.text}</span>
+      return <span className={`whitespace-nowrap font-medium ${v.cls}`}>{v.text}</span>
     },
   },
   { key: 'n', header: 'n', numeric: true },
-  { key: 'period', header: 'Tested on' },
+  {
+    key: 'period',
+    header: 'Tested on',
+    render: (r) => (
+      <span title={r.period} className="whitespace-nowrap">
+        {periodLabel(r.period)}
+      </span>
+    ),
+  },
 ]
 
 /** Every measured claim of the news pipeline, model vs a simple baseline, read from ml/outputs. */

@@ -6,6 +6,7 @@ import { getHealth } from '../api/client.js'
 import { formatDate, formatDateTime, formatNumber, formatRelative } from '../utils/format.js'
 import BrandMark from './BrandMark.jsx'
 import CommandPalette from './CommandPalette.jsx'
+import ErrorBoundary from './ErrorBoundary.jsx'
 
 /** Grouped by the job a visitor is doing: watch what is happening, analyse it, check why to trust it. */
 const NAV_GROUPS = [
@@ -226,7 +227,9 @@ export default function AppShell() {
         </header>
 
         <main id="main" key={pathname} className="animate-fade mx-auto w-full max-w-[84rem] px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
-          <Outlet />
+          <ErrorBoundary resetKey={pathname}>
+            <Outlet />
+          </ErrorBoundary>
         </main>
       </div>
       <CommandPalette open={palette} onClose={() => setPalette(false)} pages={NAV} />

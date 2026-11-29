@@ -11,7 +11,7 @@ const components = {
   ul: (p) => <ul className="my-3 list-disc space-y-1 pl-6 text-slate-700 marker:text-slate-400" {...p} />,
   ol: (p) => <ol className="my-3 list-decimal space-y-1 pl-6 text-slate-700 marker:text-slate-400" {...p} />,
   li: (p) => <li className="leading-relaxed" {...p} />,
-  blockquote: (p) => <blockquote className="my-4 border-l-4 border-accent-200 bg-accent-50/50 py-1 pl-4 text-slate-700" {...p} />,
+  blockquote: (p) => <blockquote className="my-4 rounded-xl bg-accent-50/60 px-4 py-2 text-slate-700 ring-1 ring-inset ring-accent-200/70" {...p} />,
   hr: () => <hr className="my-6 border-slate-200" />,
   strong: (p) => <strong className="font-semibold text-slate-900" {...p} />,
   code: ({ className, children, ...p }) =>
