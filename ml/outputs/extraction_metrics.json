@@ -1,0 +1,517 @@
+{
+  "n": 50,
+  "period": "gold articles published 2026-01-07 to 2026-11-27",
+  "baseline": "keyword filter backend/ingestion/common.py (is_relevant / find_crime_terms); keyword->category map",
+  "model": "LLM extractor records; TF-IDF + logistic regression live classifier (trained <= 2025-12-31, gold excluded)",
+  "metrics": {
+    "is_crime_and_telangana": {
+      "llm_extractor_on_covered_rows": {
+        "precision": 0.944,
+        "recall": 0.971,
+        "f1": 0.958,
+        "n": 50,
+        "true_positives": 34,
+        "gold_positives": 35
+      },
+      "llm_extractor_uncovered_counted_negative": {
+        "precision": 0.944,
+        "recall": 0.971,
+        "f1": 0.958,
+        "n": 50,
+        "true_positives": 34,
+        "gold_positives": 35
+      },
+      "live_classifier": {
+        "precision": 0.892,
+        "recall": 0.943,
+        "f1": 0.917,
+        "n": 50,
+        "true_positives": 33,
+        "gold_positives": 35
+      },
+      "live_classifier_on_llm_covered_rows": {
+        "precision": 0.892,
+        "recall": 0.943,
+        "f1": 0.917,
+        "n": 50,
+        "true_positives": 33,
+        "gold_positives": 35
+      },
+      "keyword_baseline": {
+        "precision": 0.7,
+        "recall": 1.0,
+        "f1": 0.824,
+        "n": 50,
+        "true_positives": 35,
+        "gold_positives": 35
+      },
+      "keyword_baseline_region_scoped": {
+        "precision": 0.7,
+        "recall": 1.0,
+        "f1": 0.824,
+        "n": 50,
+        "true_positives": 35,
+        "gold_positives": 35
+      }
+    },
+    "is_crime_alone": {
+      "llm_extractor_on_covered_rows": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.947,
+        "n": 50,
+        "true_positives": 36,
+        "gold_positives": 40
+      },
+      "keyword_baseline": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.889,
+        "n": 50,
+        "true_positives": 40,
+        "gold_positives": 40
+      },
+      "note": "live classifier is trained on crime AND Telangana, so it is scored on the joint target only"
+    },
+    "category": {
+      "llm_extractor_on_covered_rows": {
+        "n": 36,
+        "accuracy": 0.806,
+        "macro_f1": 0.598,
+        "per_class_f1": {
+          "Cyber crime": 1.0,
+          "Domestic & dowry": 1.0,
+          "Economic, fraud & organised": 0.0,
+          "Narcotics & excise": 1.0,
+          "Other / regulatory": 0.0,
+          "Property crime": 0.5,
+          "Public order & security": 1.0,
+          "Sexual offences": 0.667,
+          "Unclassified": 0.0,
+          "Violent & bodily harm": 0.818
+        },
+        "labels": [
+          "Cyber crime",
+          "Domestic & dowry",
+          "Economic, fraud & organised",
+          "Narcotics & excise",
+          "Other / regulatory",
+          "Property crime",
+          "Public order & security",
+          "Sexual offences",
+          "Unclassified",
+          "Violent & bodily harm"
+        ],
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            9
+          ]
+        ]
+      },
+      "live_classifier": {
+        "n": 40,
+        "accuracy": 0.825,
+        "macro_f1": 0.6,
+        "per_class_f1": {
+          "Cyber crime": 1.0,
+          "Domestic & dowry": 0.667,
+          "Economic, fraud & organised": 0.0,
+          "Narcotics & excise": 1.0,
+          "Other / regulatory": 0.0,
+          "Property crime": 0.8,
+          "Public order & security": 1.0,
+          "Sexual offences": 0.75,
+          "Unclassified": 0.0,
+          "Violent & bodily harm": 0.783
+        },
+        "labels": [
+          "Cyber crime",
+          "Domestic & dowry",
+          "Economic, fraud & organised",
+          "Narcotics & excise",
+          "Other / regulatory",
+          "Property crime",
+          "Public order & security",
+          "Sexual offences",
+          "Unclassified",
+          "Violent & bodily harm"
+        ],
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            1,
+            0,
+            9
+          ]
+        ]
+      },
+      "keyword_baseline": {
+        "n": 40,
+        "accuracy": 0.7,
+        "macro_f1": 0.458,
+        "per_class_f1": {
+          "Cyber crime": 0.8,
+          "Domestic & dowry": 0.0,
+          "Economic, fraud & organised": 0.0,
+          "Narcotics & excise": 0.957,
+          "Property crime": 0.667,
+          "Public order & security": 0.0,
+          "Sexual offences": 0.667,
+          "Unclassified": 0.333,
+          "Violent & bodily harm": 0.696
+        },
+        "labels": [
+          "Cyber crime",
+          "Domestic & dowry",
+          "Economic, fraud & organised",
+          "Narcotics & excise",
+          "Property crime",
+          "Public order & security",
+          "Sexual offences",
+          "Unclassified",
+          "Violent & bodily harm"
+        ],
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            1,
+            1,
+            8
+          ]
+        ]
+      }
+    }
+  },
+  "generated_at": "2026-11-29T00:18:05+00:00",
+  "notes": [
+    "LLM extraction coverage of gold rows: 50 of 50",
+    "positive class for the joint target = is_crime yes AND in_telangana yes",
+    "category evaluated on 40 gold crime rows with a category label; LLM category on the 36 of those with an extraction record",
+    "KEYWORD_CATEGORY read with ast from notebooks/build_spatiotemporal_notebook.py (not copied)",
+    "classifier training meta: {\"n_train_is_crime\": 2069, \"n_positive\": 1564, \"n_train_category\": 1564, \"train_cutoff\": \"2025-12-31\", \"train_min_published\": \"2024-01-01\", \"train_max_published\": \"2025-12-31\", \"gold_ids_excluded\": 50, \"trained_at\": \"2026-11-29T00:18:00+00:00\"}"
+  ]
+}

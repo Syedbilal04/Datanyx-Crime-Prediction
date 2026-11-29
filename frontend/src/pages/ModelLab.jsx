@@ -14,6 +14,7 @@ import Partitions from './model/Partitions.jsx'
 import FeatureImportance from './model/FeatureImportance.jsx'
 import AreaPerformance from './model/AreaPerformance.jsx'
 import PredictionsExplorer from './model/PredictionsExplorer.jsx'
+import ClaimsTable from './model/ClaimsTable.jsx'
 
 /** Model Lab: next-year district risk classification, shown with baselines and an honest verdict (ADR 0006). */
 export default function ModelLab() {
@@ -26,6 +27,10 @@ export default function ModelLab() {
         title="Model Lab: next-year risk classification"
         subtitle="Can last years' crime data predict which district will be Low, Medium or High risk next year? Here is how we tested that, and the answer."
       />
+
+      <Section id="claims" kicker="News pipeline" title="Measured accuracy: our methods vs simple baselines">
+        <ClaimsTable />
+      </Section>
 
       {loading && !data && (
         <Card>

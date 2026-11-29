@@ -1,0 +1,681 @@
+split,target_month,district,group,score,alert,trailing_mean_3m,current_count,actual_next_count,actual_surge
+validation,2025-07,Hyderabad,other,0.5083941,1,4.666666666666667,5.0,13.0,1
+validation,2025-07,Ranga Reddy,violent_sexual,0.49265274,1,4.333333333333333,3.0,0.0,0
+validation,2025-07,Ranga Reddy,other,0.32978392,1,1.3333333333333333,1.0,0.0,0
+validation,2025-07,Mahabubnagar,cyber_fraud,0.24730724,1,0.0,0.0,0.0,0
+validation,2025-07,Ranga Reddy,cyber_fraud,0.19605659,1,2.0,4.0,2.0,0
+validation,2025-07,Ranga Reddy,narcotics,0.16490287,1,1.0,3.0,6.0,1
+validation,2025-07,Warangal,violent_sexual,0.14232466,1,1.3333333333333333,0.0,2.0,0
+validation,2025-07,Mahabubnagar,violent_sexual,0.10588369,1,1.6666666666666667,5.0,0.0,0
+validation,2025-07,Hyderabad,narcotics,0.07338873,1,9.0,7.0,13.0,0
+validation,2025-07,Mahabubnagar,narcotics,0.06574401,0,0.0,0.0,0.0,0
+validation,2025-07,Medak,violent_sexual,0.054086886,0,0.6666666666666666,0.0,2.0,0
+validation,2025-07,Warangal,narcotics,0.053054444,0,0.6666666666666666,0.0,0.0,0
+validation,2025-07,Hyderabad,violent_sexual,0.047950454,0,12.333333333333334,10.0,10.0,0
+validation,2025-07,Mahabubnagar,other,0.03795935,0,0.0,0.0,0.0,0
+validation,2025-07,Adilabad,violent_sexual,0.029934281,0,0.3333333333333333,0.0,0.0,0
+validation,2025-07,Hyderabad,cyber_fraud,0.029444784,0,14.333333333333334,12.0,15.0,0
+validation,2025-07,Nizamabad,violent_sexual,0.029369833,0,0.0,0.0,0.0,0
+validation,2025-07,Karimnagar,violent_sexual,0.027856503,0,0.0,0.0,0.0,0
+validation,2025-07,Medak,narcotics,0.022683276,0,0.6666666666666666,0.0,0.0,0
+validation,2025-07,Khammam,narcotics,0.021506837,0,0.6666666666666666,0.0,0.0,0
+validation,2025-07,Khammam,violent_sexual,0.01839825,0,0.3333333333333333,1.0,1.0,0
+validation,2025-07,Nalgonda,violent_sexual,0.01839825,0,0.3333333333333333,1.0,1.0,0
+validation,2025-07,Adilabad,cyber_fraud,0.015898742,0,0.0,0.0,0.0,0
+validation,2025-07,Medak,cyber_fraud,0.015898742,0,0.0,0.0,0.0,0
+validation,2025-07,Nizamabad,cyber_fraud,0.015898742,0,0.0,0.0,0.0,0
+validation,2025-07,Warangal,cyber_fraud,0.01557537,0,1.6666666666666667,3.0,0.0,0
+validation,2025-07,Nalgonda,cyber_fraud,0.015362708,0,0.3333333333333333,0.0,0.0,0
+validation,2025-07,Karimnagar,cyber_fraud,0.015068749,0,0.0,0.0,1.0,0
+validation,2025-07,Khammam,cyber_fraud,0.015068749,0,0.0,0.0,0.0,0
+validation,2025-07,Warangal,other,0.0144241955,0,0.3333333333333333,0.0,0.0,0
+validation,2025-07,Adilabad,narcotics,0.013114876,0,0.3333333333333333,0.0,0.0,0
+validation,2025-07,Nizamabad,narcotics,0.012013388,0,0.0,0.0,0.0,0
+validation,2025-07,Karimnagar,narcotics,0.011383883,0,0.0,0.0,0.0,0
+validation,2025-07,Nalgonda,narcotics,0.011383883,0,0.0,0.0,0.0,0
+validation,2025-07,Medak,other,0.010186976,0,0.3333333333333333,0.0,2.0,0
+validation,2025-07,Adilabad,other,0.009852731,0,0.0,0.0,0.0,0
+validation,2025-07,Nizamabad,other,0.009852731,0,0.0,0.0,0.0,0
+validation,2025-07,Karimnagar,other,0.009434008,0,0.3333333333333333,1.0,1.0,0
+validation,2025-07,Khammam,other,0.00933538,0,0.0,0.0,0.0,0
+validation,2025-07,Nalgonda,other,0.00933538,0,0.0,0.0,0.0,0
+validation,2025-08,Ranga Reddy,cyber_fraud,0.61093515,1,2.3333333333333335,2.0,1.0,0
+validation,2025-08,Ranga Reddy,other,0.24676532,1,0.3333333333333333,0.0,2.0,0
+validation,2025-08,Ranga Reddy,violent_sexual,0.17904215,1,3.3333333333333335,0.0,10.0,1
+validation,2025-08,Ranga Reddy,narcotics,0.15133391,1,3.0,6.0,4.0,0
+validation,2025-08,Medak,cyber_fraud,0.14598899,1,0.0,0.0,0.0,0
+validation,2025-08,Medak,narcotics,0.14209108,1,0.3333333333333333,0.0,1.0,0
+validation,2025-08,Hyderabad,other,0.1407709,1,7.666666666666667,13.0,7.0,0
+validation,2025-08,Medak,other,0.091028966,1,0.6666666666666666,2.0,1.0,0
+validation,2025-08,Medak,violent_sexual,0.07903772,1,0.6666666666666666,2.0,1.0,0
+validation,2025-08,Warangal,cyber_fraud,0.07052511,1,1.0,0.0,2.0,0
+validation,2025-08,Warangal,narcotics,0.04668238,0,0.3333333333333333,0.0,2.0,0
+validation,2025-08,Hyderabad,cyber_fraud,0.045050014,0,15.666666666666666,15.0,24.0,1
+validation,2025-08,Karimnagar,narcotics,0.037450116,0,0.0,0.0,0.0,0
+validation,2025-08,Karimnagar,other,0.034613024,0,0.6666666666666666,1.0,1.0,0
+validation,2025-08,Karimnagar,violent_sexual,0.0307756,0,0.0,0.0,1.0,0
+validation,2025-08,Karimnagar,cyber_fraud,0.028739996,0,0.3333333333333333,1.0,0.0,0
+validation,2025-08,Warangal,other,0.027471434,0,0.3333333333333333,0.0,1.0,0
+validation,2025-08,Mahabubnagar,violent_sexual,0.025795246,0,1.6666666666666667,0.0,0.0,0
+validation,2025-08,Warangal,violent_sexual,0.024422914,0,1.6666666666666667,2.0,0.0,0
+validation,2025-08,Khammam,violent_sexual,0.02387891,0,0.6666666666666666,1.0,0.0,0
+validation,2025-08,Nalgonda,violent_sexual,0.02387891,0,0.6666666666666666,1.0,2.0,0
+validation,2025-08,Hyderabad,violent_sexual,0.023625843,0,9.333333333333334,10.0,9.0,0
+validation,2025-08,Hyderabad,narcotics,0.017800855,0,11.333333333333334,13.0,15.0,0
+validation,2025-08,Adilabad,violent_sexual,0.014406859,0,0.0,0.0,0.0,0
+validation,2025-08,Nizamabad,violent_sexual,0.014406859,0,0.0,0.0,0.0,0
+validation,2025-08,Adilabad,cyber_fraud,0.011716298,0,0.0,0.0,0.0,0
+validation,2025-08,Mahabubnagar,cyber_fraud,0.011716298,0,0.0,0.0,1.0,0
+validation,2025-08,Nizamabad,cyber_fraud,0.011716298,0,0.0,0.0,0.0,0
+validation,2025-08,Adilabad,narcotics,0.011400923,0,0.3333333333333333,0.0,0.0,0
+validation,2025-08,Khammam,cyber_fraud,0.011102191,0,0.0,0.0,1.0,0
+validation,2025-08,Nalgonda,cyber_fraud,0.011102191,0,0.0,0.0,0.0,0
+validation,2025-08,Khammam,narcotics,0.010803167,0,0.3333333333333333,0.0,3.0,1
+validation,2025-08,Adilabad,other,0.010566335,0,0.0,0.0,0.0,0
+validation,2025-08,Mahabubnagar,other,0.010566335,0,0.0,0.0,0.0,0
+validation,2025-08,Nizamabad,other,0.010566335,0,0.0,0.0,0.0,0
+validation,2025-08,Mahabubnagar,narcotics,0.010334696,0,0.0,0.0,0.0,0
+validation,2025-08,Nizamabad,narcotics,0.010334696,0,0.0,0.0,0.0,0
+validation,2025-08,Khammam,other,0.010011893,0,0.0,0.0,0.0,0
+validation,2025-08,Nalgonda,other,0.010011893,0,0.0,0.0,0.0,0
+validation,2025-08,Nalgonda,narcotics,0.009792288,0,0.0,0.0,1.0,0
+validation,2025-09,Warangal,violent_sexual,0.6296997,1,0.6666666666666666,0.0,1.0,0
+validation,2025-09,Khammam,violent_sexual,0.5774707,1,0.6666666666666666,0.0,0.0,0
+validation,2025-09,Ranga Reddy,narcotics,0.5745023,1,4.333333333333333,4.0,1.0,0
+validation,2025-09,Ranga Reddy,cyber_fraud,0.5493044,1,2.3333333333333335,1.0,3.0,0
+validation,2025-09,Ranga Reddy,other,0.41686344,1,1.0,2.0,0.0,0
+validation,2025-09,Ranga Reddy,violent_sexual,0.30071443,1,4.333333333333333,10.0,11.0,1
+validation,2025-09,Warangal,narcotics,0.2229639,1,0.6666666666666666,2.0,2.0,0
+validation,2025-09,Warangal,cyber_fraud,0.21809107,1,1.6666666666666667,2.0,1.0,0
+validation,2025-09,Medak,violent_sexual,0.13049197,1,1.0,1.0,0.0,0
+validation,2025-09,Khammam,cyber_fraud,0.12567018,1,0.3333333333333333,1.0,0.0,0
+validation,2025-09,Hyderabad,other,0.122729406,1,8.333333333333334,7.0,8.0,0
+validation,2025-09,Khammam,narcotics,0.07858715,1,1.0,3.0,2.0,0
+validation,2025-09,Hyderabad,violent_sexual,0.0696147,1,9.666666666666666,9.0,21.0,1
+validation,2025-09,Warangal,other,0.06626954,0,0.3333333333333333,1.0,0.0,0
+validation,2025-09,Nalgonda,violent_sexual,0.06562694,0,1.3333333333333333,2.0,1.0,0
+validation,2025-09,Karimnagar,cyber_fraud,0.06256303,0,0.3333333333333333,0.0,1.0,0
+validation,2025-09,Karimnagar,violent_sexual,0.056145072,0,0.3333333333333333,1.0,1.0,0
+validation,2025-09,Medak,cyber_fraud,0.050542112,0,0.0,0.0,0.0,0
+validation,2025-09,Nalgonda,cyber_fraud,0.050542112,0,0.0,0.0,0.0,0
+validation,2025-09,Karimnagar,narcotics,0.047036543,0,0.0,0.0,0.0,0
+validation,2025-09,Hyderabad,narcotics,0.046664856,0,11.666666666666666,15.0,7.0,0
+validation,2025-09,Khammam,other,0.04483125,0,0.0,0.0,0.0,0
+validation,2025-09,Karimnagar,other,0.03512324,0,1.0,1.0,0.0,0
+validation,2025-09,Medak,narcotics,0.033006527,0,0.3333333333333333,1.0,0.0,0
+validation,2025-09,Nalgonda,narcotics,0.033006527,0,0.3333333333333333,1.0,0.0,0
+validation,2025-09,Hyderabad,cyber_fraud,0.031142801,0,17.0,24.0,23.0,0
+validation,2025-09,Medak,other,0.030853095,0,1.0,1.0,0.0,0
+validation,2025-09,Mahabubnagar,violent_sexual,0.029597692,0,1.6666666666666667,0.0,0.0,0
+validation,2025-09,Adilabad,violent_sexual,0.020657947,0,0.0,0.0,0.0,0
+validation,2025-09,Nizamabad,violent_sexual,0.020657947,0,0.0,0.0,0.0,0
+validation,2025-09,Nalgonda,other,0.020499194,0,0.0,0.0,0.0,0
+validation,2025-09,Adilabad,cyber_fraud,0.011233014,0,0.0,0.0,1.0,0
+validation,2025-09,Nizamabad,cyber_fraud,0.011233014,0,0.0,0.0,0.0,0
+validation,2025-09,Adilabad,other,0.011115659,0,0.0,0.0,0.0,0
+validation,2025-09,Nizamabad,other,0.011115659,0,0.0,0.0,0.0,0
+validation,2025-09,Mahabubnagar,other,0.010532699,0,0.0,0.0,0.0,0
+validation,2025-09,Adilabad,narcotics,0.010423963,0,0.0,0.0,0.0,0
+validation,2025-09,Nizamabad,narcotics,0.010423963,0,0.0,0.0,0.0,0
+validation,2025-09,Mahabubnagar,narcotics,0.009876912,0,0.0,0.0,0.0,0
+validation,2025-09,Mahabubnagar,cyber_fraud,0.008326891,0,0.3333333333333333,1.0,0.0,0
+validation,2025-10,Ranga Reddy,narcotics,0.39669833,1,3.6666666666666665,1.0,3.0,0
+validation,2025-10,Ranga Reddy,other,0.38119036,1,0.6666666666666666,0.0,3.0,1
+validation,2025-10,Ranga Reddy,cyber_fraud,0.34618273,1,2.0,3.0,4.0,1
+validation,2025-10,Warangal,violent_sexual,0.31631356,1,1.0,1.0,1.0,0
+validation,2025-10,Warangal,cyber_fraud,0.29098114,1,1.0,1.0,2.0,0
+validation,2025-10,Ranga Reddy,violent_sexual,0.15401824,1,7.0,11.0,1.0,0
+validation,2025-10,Karimnagar,violent_sexual,0.14113502,1,0.6666666666666666,1.0,3.0,1
+validation,2025-10,Khammam,violent_sexual,0.103458874,1,0.3333333333333333,0.0,4.0,1
+validation,2025-10,Karimnagar,cyber_fraud,0.091867775,1,0.6666666666666666,1.0,3.0,1
+validation,2025-10,Hyderabad,other,0.06518623,0,9.333333333333334,8.0,5.0,0
+validation,2025-10,Karimnagar,other,0.05692668,0,0.6666666666666666,0.0,0.0,0
+validation,2025-10,Khammam,cyber_fraud,0.055992976,0,0.3333333333333333,0.0,0.0,0
+validation,2025-10,Hyderabad,narcotics,0.044819664,0,11.666666666666666,7.0,12.0,0
+validation,2025-10,Warangal,other,0.041813817,0,0.3333333333333333,0.0,0.0,0
+validation,2025-10,Warangal,narcotics,0.03775321,0,1.3333333333333333,2.0,1.0,0
+validation,2025-10,Nalgonda,violent_sexual,0.03762292,0,1.3333333333333333,1.0,1.0,0
+validation,2025-10,Medak,violent_sexual,0.03702845,0,1.0,0.0,1.0,0
+validation,2025-10,Hyderabad,cyber_fraud,0.034621675,0,20.666666666666668,23.0,13.0,0
+validation,2025-10,Hyderabad,violent_sexual,0.034621675,0,13.333333333333334,21.0,7.0,0
+validation,2025-10,Mahabubnagar,violent_sexual,0.020317998,0,0.0,0.0,0.0,0
+validation,2025-10,Nizamabad,violent_sexual,0.020317998,0,0.0,0.0,10.0,1
+validation,2025-10,Adilabad,violent_sexual,0.019261822,0,0.0,0.0,1.0,0
+validation,2025-10,Medak,other,0.017004946,0,1.0,0.0,0.0,0
+validation,2025-10,Karimnagar,narcotics,0.016816042,0,0.0,0.0,0.0,0
+validation,2025-10,Khammam,other,0.016509036,0,0.0,0.0,0.0,0
+validation,2025-10,Khammam,narcotics,0.016056253,0,1.6666666666666667,2.0,3.0,1
+validation,2025-10,Mahabubnagar,cyber_fraud,0.012956488,0,0.3333333333333333,0.0,0.0,0
+validation,2025-10,Medak,cyber_fraud,0.0115193995,0,0.0,0.0,0.0,0
+validation,2025-10,Nizamabad,cyber_fraud,0.0115193995,0,0.0,0.0,0.0,0
+validation,2025-10,Nalgonda,cyber_fraud,0.010915494,0,0.0,0.0,1.0,0
+validation,2025-10,Mahabubnagar,other,0.010427348,0,0.0,0.0,0.0,0
+validation,2025-10,Nizamabad,other,0.010427348,0,0.0,0.0,0.0,0
+validation,2025-10,Adilabad,other,0.0098801255,0,0.0,0.0,0.0,0
+validation,2025-10,Nalgonda,other,0.0098801255,0,0.0,0.0,0.0,0
+validation,2025-10,Medak,narcotics,0.009385387,0,0.3333333333333333,0.0,1.0,0
+validation,2025-10,Nalgonda,narcotics,0.008892352,0,0.3333333333333333,0.0,0.0,0
+validation,2025-10,Adilabad,cyber_fraud,0.008641939,0,0.3333333333333333,1.0,0.0,0
+validation,2025-10,Mahabubnagar,narcotics,0.008341046,0,0.0,0.0,1.0,0
+validation,2025-10,Nizamabad,narcotics,0.008341046,0,0.0,0.0,0.0,0
+validation,2025-10,Adilabad,narcotics,0.007902434,0,0.0,0.0,0.0,0
+validation,2025-11,Khammam,cyber_fraud,0.5650191,1,0.3333333333333333,0.0,0.0,0
+validation,2025-11,Nizamabad,cyber_fraud,0.48933357,1,0.0,0.0,0.0,0
+validation,2025-11,Nizamabad,narcotics,0.45008883,1,0.0,0.0,0.0,0
+validation,2025-11,Warangal,violent_sexual,0.3642149,1,0.6666666666666666,1.0,0.0,0
+validation,2025-11,Ranga Reddy,narcotics,0.35250607,1,2.6666666666666665,3.0,2.0,0
+validation,2025-11,Khammam,narcotics,0.30564588,1,2.6666666666666665,3.0,1.0,0
+validation,2025-11,Ranga Reddy,cyber_fraud,0.28967714,1,2.6666666666666665,4.0,5.0,1
+validation,2025-11,Ranga Reddy,other,0.28537244,1,1.6666666666666667,3.0,2.0,0
+validation,2025-11,Warangal,narcotics,0.24265976,1,1.6666666666666667,1.0,0.0,0
+validation,2025-11,Nizamabad,violent_sexual,0.21348707,1,3.3333333333333335,10.0,0.0,0
+validation,2025-11,Nizamabad,other,0.19905615,1,0.0,0.0,0.0,0
+validation,2025-11,Khammam,violent_sexual,0.1887317,1,1.3333333333333333,4.0,1.0,0
+validation,2025-11,Karimnagar,narcotics,0.18747275,1,0.0,0.0,0.0,0
+validation,2025-11,Khammam,other,0.18721737,1,0.0,0.0,0.0,0
+validation,2025-11,Hyderabad,other,0.16568543,1,6.666666666666667,5.0,10.0,0
+validation,2025-11,Warangal,cyber_fraud,0.1539733,1,1.6666666666666667,2.0,3.0,1
+validation,2025-11,Medak,violent_sexual,0.1230818,1,0.6666666666666666,1.0,0.0,0
+validation,2025-11,Karimnagar,violent_sexual,0.11041917,1,1.6666666666666667,3.0,0.0,0
+validation,2025-11,Ranga Reddy,violent_sexual,0.107638724,1,7.333333333333333,1.0,5.0,0
+validation,2025-11,Nalgonda,violent_sexual,0.105678774,1,1.3333333333333333,1.0,0.0,0
+validation,2025-11,Karimnagar,cyber_fraud,0.08338732,1,1.3333333333333333,3.0,0.0,0
+validation,2025-11,Karimnagar,other,0.07645877,1,0.3333333333333333,0.0,1.0,0
+validation,2025-11,Medak,narcotics,0.065653525,0,0.6666666666666666,1.0,0.0,0
+validation,2025-11,Nalgonda,narcotics,0.05037401,0,0.3333333333333333,0.0,0.0,0
+validation,2025-11,Warangal,other,0.04822817,0,0.3333333333333333,0.0,1.0,0
+validation,2025-11,Hyderabad,violent_sexual,0.043478634,0,12.333333333333334,7.0,7.0,0
+validation,2025-11,Hyderabad,cyber_fraud,0.04164213,0,20.0,13.0,12.0,0
+validation,2025-11,Medak,cyber_fraud,0.03881203,0,0.0,0.0,0.0,0
+validation,2025-11,Nalgonda,cyber_fraud,0.027495524,0,0.3333333333333333,1.0,0.0,0
+validation,2025-11,Hyderabad,narcotics,0.026185758,0,11.333333333333334,12.0,12.0,0
+validation,2025-11,Medak,other,0.022949507,0,0.3333333333333333,0.0,0.0,0
+validation,2025-11,Mahabubnagar,violent_sexual,0.017753778,0,0.0,0.0,0.0,0
+validation,2025-11,Nalgonda,other,0.015729452,0,0.0,0.0,0.0,0
+validation,2025-11,Adilabad,violent_sexual,0.013231902,0,0.3333333333333333,1.0,0.0,0
+validation,2025-11,Adilabad,cyber_fraud,0.011310603,0,0.3333333333333333,0.0,0.0,0
+validation,2025-11,Mahabubnagar,cyber_fraud,0.011091825,0,0.3333333333333333,0.0,0.0,0
+validation,2025-11,Adilabad,other,0.009512048,0,0.0,0.0,0.0,0
+validation,2025-11,Mahabubnagar,other,0.009512048,0,0.0,0.0,0.0,0
+validation,2025-11,Adilabad,narcotics,0.009329261,0,0.0,0.0,0.0,0
+validation,2025-11,Mahabubnagar,narcotics,0.0077058747,0,0.3333333333333333,1.0,0.0,0
+validation,2025-12,Ranga Reddy,cyber_fraud,0.3758657,1,4.0,5.0,0.0,0
+validation,2025-12,Ranga Reddy,other,0.3734811,1,1.6666666666666667,2.0,2.0,0
+validation,2025-12,Ranga Reddy,narcotics,0.34328815,1,2.0,2.0,3.0,0
+validation,2025-12,Ranga Reddy,violent_sexual,0.31965446,1,5.666666666666667,5.0,8.0,0
+validation,2025-12,Warangal,violent_sexual,0.2580943,1,0.6666666666666666,0.0,0.0,0
+validation,2025-12,Warangal,cyber_fraud,0.09776073,1,2.0,3.0,0.0,0
+validation,2025-12,Warangal,narcotics,0.081931315,1,1.0,0.0,0.0,0
+validation,2025-12,Khammam,violent_sexual,0.0794298,1,1.6666666666666667,1.0,1.0,0
+validation,2025-12,Nalgonda,violent_sexual,0.07249879,1,0.6666666666666666,0.0,0.0,0
+validation,2025-12,Khammam,cyber_fraud,0.06823263,1,0.0,0.0,0.0,0
+validation,2025-12,Warangal,other,0.067677215,1,0.3333333333333333,1.0,3.0,1
+validation,2025-12,Hyderabad,other,0.066576004,0,7.666666666666667,10.0,8.0,0
+validation,2025-12,Nizamabad,violent_sexual,0.04900685,0,3.3333333333333335,0.0,0.0,0
+validation,2025-12,Hyderabad,cyber_fraud,0.04361382,0,16.0,12.0,14.0,0
+validation,2025-12,Karimnagar,violent_sexual,0.039964583,0,1.3333333333333333,0.0,1.0,0
+validation,2025-12,Khammam,narcotics,0.038632717,0,2.0,1.0,1.0,0
+validation,2025-12,Adilabad,violent_sexual,0.038241718,0,0.3333333333333333,0.0,0.0,0
+validation,2025-12,Medak,violent_sexual,0.038241718,0,0.3333333333333333,0.0,1.0,0
+validation,2025-12,Khammam,other,0.03797956,0,0.0,0.0,0.0,0
+validation,2025-12,Mahabubnagar,violent_sexual,0.031320944,0,0.0,0.0,2.0,0
+validation,2025-12,Karimnagar,cyber_fraud,0.027758854,0,1.3333333333333333,0.0,0.0,0
+validation,2025-12,Hyderabad,narcotics,0.027590336,0,10.333333333333334,12.0,12.0,0
+validation,2025-12,Hyderabad,violent_sexual,0.02739175,0,11.666666666666666,7.0,21.0,1
+validation,2025-12,Adilabad,other,0.024255246,0,0.0,0.0,0.0,0
+validation,2025-12,Mahabubnagar,other,0.024255246,0,0.0,0.0,0.0,0
+validation,2025-12,Medak,other,0.024255246,0,0.0,0.0,0.0,0
+validation,2025-12,Nalgonda,other,0.024255246,0,0.0,0.0,0.0,0
+validation,2025-12,Nizamabad,other,0.024255246,0,0.0,0.0,0.0,0
+validation,2025-12,Nalgonda,cyber_fraud,0.02381669,0,0.3333333333333333,0.0,0.0,0
+validation,2025-12,Adilabad,cyber_fraud,0.02336174,0,0.3333333333333333,0.0,0.0,0
+validation,2025-12,Karimnagar,other,0.021684214,0,0.3333333333333333,1.0,0.0,0
+validation,2025-12,Mahabubnagar,cyber_fraud,0.021200905,0,0.0,0.0,0.0,0
+validation,2025-12,Medak,cyber_fraud,0.021200905,0,0.0,0.0,0.0,0
+validation,2025-12,Nizamabad,cyber_fraud,0.021200905,0,0.0,0.0,0.0,0
+validation,2025-12,Mahabubnagar,narcotics,0.019512268,0,0.3333333333333333,0.0,0.0,0
+validation,2025-12,Medak,narcotics,0.019512268,0,0.3333333333333333,0.0,0.0,0
+validation,2025-12,Adilabad,narcotics,0.017360829,0,0.0,0.0,0.0,0
+validation,2025-12,Nalgonda,narcotics,0.017360829,0,0.0,0.0,0.0,0
+validation,2025-12,Nizamabad,narcotics,0.017360829,0,0.0,0.0,0.0,0
+validation,2025-12,Karimnagar,narcotics,0.0164558,0,0.0,0.0,0.0,0
+test,2026-01,Ranga Reddy,other,0.3596323,1,2.3333333333333335,2.0,3.0,0
+test,2026-01,Ranga Reddy,violent_sexual,0.33139724,1,4.666666666666667,8.0,1.0,0
+test,2026-01,Ranga Reddy,cyber_fraud,0.17597519,1,3.0,0.0,3.0,0
+test,2026-01,Ranga Reddy,narcotics,0.1404919,1,2.6666666666666665,3.0,3.0,0
+test,2026-01,Hyderabad,other,0.09907813,1,7.666666666666667,8.0,19.0,1
+test,2026-01,Khammam,violent_sexual,0.075152814,1,2.0,1.0,0.0,0
+test,2026-01,Warangal,violent_sexual,0.054498892,0,0.3333333333333333,0.0,4.0,1
+test,2026-01,Mahabubnagar,violent_sexual,0.04859628,0,0.6666666666666666,2.0,0.0,0
+test,2026-01,Hyderabad,violent_sexual,0.048552327,0,11.666666666666666,21.0,4.0,0
+test,2026-01,Hyderabad,narcotics,0.029985396,0,12.0,12.0,14.0,0
+test,2026-01,Hyderabad,cyber_fraud,0.022382427,0,13.0,14.0,16.0,0
+test,2026-01,Khammam,narcotics,0.021163559,0,1.6666666666666667,1.0,0.0,0
+test,2026-01,Nizamabad,violent_sexual,0.019894212,0,3.3333333333333335,0.0,0.0,0
+test,2026-01,Medak,violent_sexual,0.018690992,0,0.6666666666666666,1.0,0.0,0
+test,2026-01,Karimnagar,violent_sexual,0.016116774,0,1.3333333333333333,1.0,0.0,0
+test,2026-01,Warangal,cyber_fraud,0.015368516,0,1.6666666666666667,0.0,2.0,0
+test,2026-01,Mahabubnagar,narcotics,0.014590097,0,0.3333333333333333,0.0,0.0,0
+test,2026-01,Warangal,narcotics,0.014590097,0,0.3333333333333333,0.0,0.0,0
+test,2026-01,Khammam,other,0.01183375,0,0.0,0.0,0.0,0
+test,2026-01,Mahabubnagar,other,0.01183375,0,0.0,0.0,0.0,0
+test,2026-01,Adilabad,violent_sexual,0.01072844,0,0.3333333333333333,0.0,0.0,0
+test,2026-01,Nalgonda,violent_sexual,0.01072844,0,0.3333333333333333,0.0,0.0,0
+test,2026-01,Warangal,other,0.010662833,0,1.3333333333333333,3.0,2.0,0
+test,2026-01,Khammam,cyber_fraud,0.010072337,0,0.0,0.0,2.0,0
+test,2026-01,Mahabubnagar,cyber_fraud,0.010072337,0,0.0,0.0,0.0,0
+test,2026-01,Karimnagar,cyber_fraud,0.006390867,0,1.0,0.0,0.0,0
+test,2026-01,Adilabad,other,0.0060631176,0,0.0,0.0,0.0,0
+test,2026-01,Nalgonda,other,0.0060631176,0,0.0,0.0,1.0,0
+test,2026-01,Nizamabad,other,0.0060631176,0,0.0,0.0,0.0,0
+test,2026-01,Karimnagar,other,0.0059870575,0,0.3333333333333333,0.0,0.0,0
+test,2026-01,Medak,other,0.005677209,0,0.0,0.0,0.0,0
+test,2026-01,Nalgonda,cyber_fraud,0.0050137253,0,0.3333333333333333,0.0,0.0,0
+test,2026-01,Adilabad,cyber_fraud,0.004542089,0,0.0,0.0,0.0,0
+test,2026-01,Nizamabad,cyber_fraud,0.004542089,0,0.0,0.0,0.0,0
+test,2026-01,Medak,narcotics,0.004354116,0,0.3333333333333333,0.0,0.0,0
+test,2026-01,Medak,cyber_fraud,0.0042525777,0,0.0,0.0,0.0,0
+test,2026-01,Adilabad,narcotics,0.0042128945,0,0.0,0.0,1.0,0
+test,2026-01,Nalgonda,narcotics,0.0042128945,0,0.0,0.0,0.0,0
+test,2026-01,Nizamabad,narcotics,0.0042128945,0,0.0,0.0,0.0,0
+test,2026-01,Karimnagar,narcotics,0.003944283,0,0.0,0.0,0.0,0
+test,2026-02,Warangal,other,0.6551258,1,2.0,2.0,0.0,0
+test,2026-02,Warangal,cyber_fraud,0.43942297,1,1.6666666666666667,2.0,0.0,0
+test,2026-02,Ranga Reddy,violent_sexual,0.4068303,1,4.666666666666667,1.0,4.0,0
+test,2026-02,Ranga Reddy,cyber_fraud,0.33238944,1,2.6666666666666665,3.0,6.0,1
+test,2026-02,Ranga Reddy,other,0.32386455,1,2.3333333333333335,3.0,3.0,0
+test,2026-02,Warangal,narcotics,0.28311524,1,0.0,0.0,1.0,0
+test,2026-02,Ranga Reddy,narcotics,0.2223659,1,2.6666666666666665,3.0,2.0,0
+test,2026-02,Warangal,violent_sexual,0.12575367,1,1.3333333333333333,4.0,0.0,0
+test,2026-02,Hyderabad,violent_sexual,0.07202525,1,10.666666666666666,4.0,17.0,1
+test,2026-02,Khammam,narcotics,0.06987993,1,0.6666666666666666,0.0,0.0,0
+test,2026-02,Khammam,violent_sexual,0.057279423,0,0.6666666666666666,0.0,1.0,0
+test,2026-02,Hyderabad,other,0.04621924,0,12.333333333333334,19.0,18.0,0
+test,2026-02,Khammam,cyber_fraud,0.038921997,0,0.6666666666666666,2.0,2.0,0
+test,2026-02,Hyderabad,cyber_fraud,0.030903237,0,14.0,16.0,20.0,0
+test,2026-02,Khammam,other,0.029581426,0,0.0,0.0,0.0,0
+test,2026-02,Hyderabad,narcotics,0.021535786,0,12.666666666666666,14.0,11.0,0
+test,2026-02,Mahabubnagar,violent_sexual,0.018210704,0,0.6666666666666666,0.0,0.0,0
+test,2026-02,Karimnagar,violent_sexual,0.008197701,0,0.3333333333333333,0.0,0.0,0
+test,2026-02,Medak,violent_sexual,0.008197701,0,0.3333333333333333,0.0,3.0,1
+test,2026-02,Karimnagar,other,0.007852444,0,0.3333333333333333,0.0,0.0,0
+test,2026-02,Nalgonda,other,0.0077448,0,0.3333333333333333,1.0,0.0,0
+test,2026-02,Mahabubnagar,other,0.0075942096,0,0.0,0.0,1.0,0
+test,2026-02,Medak,other,0.0075942096,0,0.0,0.0,0.0,0
+test,2026-02,Nizamabad,other,0.0075942096,0,0.0,0.0,0.0,0
+test,2026-02,Adilabad,other,0.007111547,0,0.0,0.0,0.0,0
+test,2026-02,Nizamabad,violent_sexual,0.0066763805,0,0.0,0.0,0.0,0
+test,2026-02,Adilabad,violent_sexual,0.0062516844,0,0.0,0.0,0.0,0
+test,2026-02,Nalgonda,violent_sexual,0.0062516844,0,0.0,0.0,0.0,0
+test,2026-02,Karimnagar,cyber_fraud,0.006018656,0,0.0,0.0,1.0,0
+test,2026-02,Mahabubnagar,cyber_fraud,0.006018656,0,0.0,0.0,0.0,0
+test,2026-02,Medak,cyber_fraud,0.006018656,0,0.0,0.0,0.0,0
+test,2026-02,Nizamabad,cyber_fraud,0.006018656,0,0.0,0.0,0.0,0
+test,2026-02,Adilabad,cyber_fraud,0.0056355614,0,0.0,0.0,0.0,0
+test,2026-02,Nalgonda,cyber_fraud,0.0056355614,0,0.0,0.0,0.0,0
+test,2026-02,Karimnagar,narcotics,0.005574509,0,0.0,0.0,0.0,0
+test,2026-02,Mahabubnagar,narcotics,0.005574509,0,0.0,0.0,0.0,0
+test,2026-02,Medak,narcotics,0.005574509,0,0.0,0.0,0.0,0
+test,2026-02,Nizamabad,narcotics,0.005574509,0,0.0,0.0,0.0,0
+test,2026-02,Adilabad,narcotics,0.0054008313,0,0.3333333333333333,1.0,0.0,0
+test,2026-02,Nalgonda,narcotics,0.0052195364,0,0.0,0.0,1.0,0
+test,2026-03,Ranga Reddy,other,0.5954011,1,2.6666666666666665,3.0,3.0,0
+test,2026-03,Ranga Reddy,violent_sexual,0.41680756,1,4.333333333333333,4.0,1.0,0
+test,2026-03,Ranga Reddy,cyber_fraud,0.33339953,1,3.0,6.0,1.0,0
+test,2026-03,Ranga Reddy,narcotics,0.2999188,1,2.6666666666666665,2.0,0.0,0
+test,2026-03,Khammam,violent_sexual,0.114395745,1,0.6666666666666666,1.0,1.0,0
+test,2026-03,Hyderabad,violent_sexual,0.07195411,1,14.0,17.0,6.0,0
+test,2026-03,Hyderabad,other,0.064099535,0,15.0,18.0,4.0,0
+test,2026-03,Hyderabad,cyber_fraud,0.043126322,0,16.666666666666668,20.0,11.0,0
+test,2026-03,Khammam,cyber_fraud,0.03470613,0,1.3333333333333333,2.0,0.0,0
+test,2026-03,Hyderabad,narcotics,0.033687476,0,12.333333333333334,11.0,11.0,0
+test,2026-03,Khammam,other,0.03251826,0,0.0,0.0,0.0,0
+test,2026-03,Medak,other,0.03251826,0,0.0,0.0,1.0,0
+test,2026-03,Medak,violent_sexual,0.030289322,0,1.3333333333333333,3.0,0.0,0
+test,2026-03,Medak,cyber_fraud,0.029889451,0,0.0,0.0,0.0,0
+test,2026-03,Mahabubnagar,violent_sexual,0.023179665,0,0.6666666666666666,0.0,0.0,0
+test,2026-03,Warangal,violent_sexual,0.020470582,0,1.3333333333333333,0.0,0.0,0
+test,2026-03,Warangal,cyber_fraud,0.0181648,0,0.6666666666666666,0.0,0.0,0
+test,2026-03,Khammam,narcotics,0.016553674,0,0.3333333333333333,0.0,0.0,0
+test,2026-03,Warangal,other,0.011104054,0,1.6666666666666667,0.0,0.0,0
+test,2026-03,Karimnagar,violent_sexual,0.010745052,0,0.3333333333333333,0.0,0.0,0
+test,2026-03,Medak,narcotics,0.010611536,0,0.0,0.0,2.0,0
+test,2026-03,Adilabad,violent_sexual,0.010398712,0,0.0,0.0,1.0,0
+test,2026-03,Nizamabad,violent_sexual,0.010398712,0,0.0,0.0,0.0,0
+test,2026-03,Nalgonda,violent_sexual,0.009739553,0,0.0,0.0,0.0,0
+test,2026-03,Mahabubnagar,other,0.009225996,0,0.3333333333333333,1.0,0.0,0
+test,2026-03,Adilabad,other,0.008432675,0,0.0,0.0,0.0,0
+test,2026-03,Nizamabad,other,0.008432675,0,0.0,0.0,0.0,0
+test,2026-03,Nalgonda,other,0.008327139,0,0.3333333333333333,0.0,0.0,0
+test,2026-03,Karimnagar,other,0.007897146,0,0.0,0.0,0.0,0
+test,2026-03,Karimnagar,cyber_fraud,0.007260416,0,0.3333333333333333,1.0,0.0,0
+test,2026-03,Adilabad,cyber_fraud,0.006983969,0,0.0,0.0,0.0,0
+test,2026-03,Nizamabad,cyber_fraud,0.006983969,0,0.0,0.0,0.0,0
+test,2026-03,Mahabubnagar,cyber_fraud,0.006539835,0,0.0,0.0,0.0,0
+test,2026-03,Nalgonda,cyber_fraud,0.006539835,0,0.0,0.0,0.0,0
+test,2026-03,Nalgonda,narcotics,0.0050438945,0,0.3333333333333333,1.0,0.0,0
+test,2026-03,Warangal,narcotics,0.0050438945,0,0.3333333333333333,1.0,0.0,0
+test,2026-03,Adilabad,narcotics,0.0050385916,0,0.3333333333333333,0.0,0.0,0
+test,2026-03,Nizamabad,narcotics,0.0044757463,0,0.0,0.0,0.0,0
+test,2026-03,Karimnagar,narcotics,0.004190446,0,0.0,0.0,0.0,0
+test,2026-03,Mahabubnagar,narcotics,0.004190446,0,0.0,0.0,0.0,0
+test,2026-04,Ranga Reddy,cyber_fraud,0.12717305,1,3.3333333333333335,1.0,15.0,1
+test,2026-04,Ranga Reddy,violent_sexual,0.10806567,1,2.0,1.0,1.0,0
+test,2026-04,Ranga Reddy,other,0.07817286,1,3.0,3.0,3.0,0
+test,2026-04,Hyderabad,violent_sexual,0.07228451,1,9.0,6.0,19.0,1
+test,2026-04,Hyderabad,other,0.04630428,0,13.666666666666666,4.0,29.0,1
+test,2026-04,Hyderabad,cyber_fraud,0.033001542,0,15.666666666666666,11.0,30.0,1
+test,2026-04,Ranga Reddy,narcotics,0.03250654,0,1.6666666666666667,0.0,7.0,1
+test,2026-04,Medak,violent_sexual,0.02545418,0,1.0,0.0,0.0,0
+test,2026-04,Hyderabad,narcotics,0.020342557,0,12.0,11.0,14.0,0
+test,2026-04,Khammam,violent_sexual,0.015865294,0,0.6666666666666666,1.0,1.0,0
+test,2026-04,Medak,narcotics,0.01577617,0,0.6666666666666666,2.0,0.0,0
+test,2026-04,Warangal,violent_sexual,0.012429023,0,1.3333333333333333,0.0,0.0,0
+test,2026-04,Medak,other,0.011360975,0,0.3333333333333333,1.0,0.0,0
+test,2026-04,Warangal,other,0.011226719,0,0.6666666666666666,0.0,1.0,0
+test,2026-04,Warangal,cyber_fraud,0.010177302,0,0.6666666666666666,0.0,0.0,0
+test,2026-04,Medak,cyber_fraud,0.009275977,0,0.0,0.0,0.0,0
+test,2026-04,Adilabad,violent_sexual,0.006947166,0,0.3333333333333333,1.0,0.0,0
+test,2026-04,Karimnagar,violent_sexual,0.006789665,0,0.0,0.0,0.0,0
+test,2026-04,Mahabubnagar,violent_sexual,0.006789665,0,0.0,0.0,0.0,0
+test,2026-04,Nalgonda,violent_sexual,0.006789665,0,0.0,0.0,0.0,0
+test,2026-04,Nizamabad,violent_sexual,0.006789665,0,0.0,0.0,0.0,0
+test,2026-04,Khammam,cyber_fraud,0.006559655,0,1.3333333333333333,0.0,0.0,0
+test,2026-04,Mahabubnagar,other,0.005493738,0,0.3333333333333333,0.0,0.0,0
+test,2026-04,Nalgonda,other,0.005386864,0,0.3333333333333333,0.0,1.0,0
+test,2026-04,Karimnagar,other,0.005209286,0,0.0,0.0,0.0,0
+test,2026-04,Nizamabad,other,0.005209286,0,0.0,0.0,0.0,0
+test,2026-04,Karimnagar,cyber_fraud,0.004927722,0,0.3333333333333333,0.0,0.0,0
+test,2026-04,Adilabad,other,0.0048774565,0,0.0,0.0,0.0,0
+test,2026-04,Khammam,other,0.0048774565,0,0.0,0.0,0.0,0
+test,2026-04,Mahabubnagar,cyber_fraud,0.0043772073,0,0.0,0.0,0.0,0
+test,2026-04,Nalgonda,cyber_fraud,0.0043772073,0,0.0,0.0,0.0,0
+test,2026-04,Nizamabad,cyber_fraud,0.0043772073,0,0.0,0.0,0.0,0
+test,2026-04,Nalgonda,narcotics,0.004336718,0,0.3333333333333333,0.0,0.0,0
+test,2026-04,Warangal,narcotics,0.004336718,0,0.3333333333333333,0.0,2.0,0
+test,2026-04,Adilabad,cyber_fraud,0.0040981616,0,0.0,0.0,0.0,0
+test,2026-04,Adilabad,narcotics,0.0039811446,0,0.3333333333333333,0.0,0.0,0
+test,2026-04,Karimnagar,narcotics,0.0038519737,0,0.0,0.0,0.0,0
+test,2026-04,Mahabubnagar,narcotics,0.0038519737,0,0.0,0.0,0.0,0
+test,2026-04,Nizamabad,narcotics,0.0038519737,0,0.0,0.0,0.0,0
+test,2026-04,Khammam,narcotics,0.0036062906,0,0.0,0.0,0.0,0
+test,2026-05,Ranga Reddy,other,0.6130127,1,3.0,3.0,4.0,0
+test,2026-05,Ranga Reddy,violent_sexual,0.5388468,1,2.0,1.0,10.0,1
+test,2026-05,Ranga Reddy,narcotics,0.25140423,1,3.0,7.0,6.0,1
+test,2026-05,Ranga Reddy,cyber_fraud,0.11067587,1,7.333333333333333,15.0,13.0,1
+test,2026-05,Hyderabad,other,0.07403991,1,17.0,29.0,17.0,0
+test,2026-05,Warangal,violent_sexual,0.0633865,0,0.0,0.0,1.0,0
+test,2026-05,Warangal,cyber_fraud,0.04510233,0,0.0,0.0,2.0,0
+test,2026-05,Warangal,other,0.038730167,0,0.3333333333333333,1.0,0.0,0
+test,2026-05,Hyderabad,violent_sexual,0.036316916,0,14.0,19.0,53.0,1
+test,2026-05,Warangal,narcotics,0.035023022,0,1.0,2.0,0.0,0
+test,2026-05,Hyderabad,cyber_fraud,0.032636464,0,20.333333333333332,30.0,15.0,0
+test,2026-05,Hyderabad,narcotics,0.030703342,0,12.0,14.0,7.0,0
+test,2026-05,Khammam,violent_sexual,0.023651354,0,1.0,1.0,0.0,0
+test,2026-05,Medak,narcotics,0.019120142,0,0.6666666666666666,0.0,1.0,0
+test,2026-05,Medak,violent_sexual,0.018591609,0,1.0,0.0,1.0,0
+test,2026-05,Khammam,cyber_fraud,0.017400635,0,0.6666666666666666,0.0,0.0,0
+test,2026-05,Adilabad,violent_sexual,0.016739696,0,0.3333333333333333,0.0,0.0,0
+test,2026-05,Karimnagar,violent_sexual,0.014067456,0,0.0,0.0,2.0,0
+test,2026-05,Mahabubnagar,violent_sexual,0.014067456,0,0.0,0.0,0.0,0
+test,2026-05,Nizamabad,violent_sexual,0.014067456,0,0.0,0.0,0.0,0
+test,2026-05,Nalgonda,violent_sexual,0.0131788375,0,0.0,0.0,2.0,0
+test,2026-05,Medak,other,0.010734418,0,0.3333333333333333,0.0,0.0,0
+test,2026-05,Mahabubnagar,other,0.010526672,0,0.3333333333333333,0.0,0.0,0
+test,2026-05,Adilabad,other,0.010181395,0,0.0,0.0,0.0,0
+test,2026-05,Karimnagar,other,0.010181395,0,0.0,0.0,0.0,0
+test,2026-05,Nizamabad,other,0.010181395,0,0.0,0.0,0.0,0
+test,2026-05,Karimnagar,cyber_fraud,0.009728306,0,0.3333333333333333,0.0,0.0,0
+test,2026-05,Adilabad,cyber_fraud,0.009541114,0,0.0,0.0,0.0,0
+test,2026-05,Mahabubnagar,cyber_fraud,0.009541114,0,0.0,0.0,0.0,0
+test,2026-05,Medak,cyber_fraud,0.009541114,0,0.0,0.0,0.0,0
+test,2026-05,Nizamabad,cyber_fraud,0.009541114,0,0.0,0.0,0.0,0
+test,2026-05,Khammam,other,0.00953588,0,0.0,0.0,0.0,0
+test,2026-05,Nalgonda,other,0.0095299855,0,0.3333333333333333,1.0,0.0,0
+test,2026-05,Nalgonda,cyber_fraud,0.008935826,0,0.0,0.0,0.0,0
+test,2026-05,Adilabad,narcotics,0.00885283,0,0.0,0.0,0.0,0
+test,2026-05,Karimnagar,narcotics,0.00885283,0,0.0,0.0,0.0,0
+test,2026-05,Mahabubnagar,narcotics,0.00885283,0,0.0,0.0,0.0,0
+test,2026-05,Nizamabad,narcotics,0.00885283,0,0.0,0.0,0.0,0
+test,2026-05,Nalgonda,narcotics,0.008453713,0,0.3333333333333333,0.0,0.0,0
+test,2026-05,Khammam,narcotics,0.008290842,0,0.0,0.0,0.0,0
+test,2026-06,Ranga Reddy,other,0.601386,1,3.3333333333333335,4.0,4.0,0
+test,2026-06,Ranga Reddy,violent_sexual,0.43788305,1,4.0,10.0,2.0,0
+test,2026-06,Ranga Reddy,narcotics,0.16987343,1,4.333333333333333,6.0,7.0,1
+test,2026-06,Karimnagar,violent_sexual,0.13922021,1,0.6666666666666666,2.0,1.0,0
+test,2026-06,Nalgonda,violent_sexual,0.13922021,1,0.6666666666666666,2.0,1.0,0
+test,2026-06,Hyderabad,other,0.1377916,1,16.666666666666668,17.0,18.0,0
+test,2026-06,Medak,other,0.11116652,1,0.3333333333333333,0.0,0.0,0
+test,2026-06,Nalgonda,other,0.10806645,1,0.3333333333333333,0.0,0.0,0
+test,2026-06,Warangal,other,0.10806645,1,0.3333333333333333,0.0,0.0,0
+test,2026-06,Medak,violent_sexual,0.10286333,1,0.3333333333333333,1.0,1.0,0
+test,2026-06,Warangal,violent_sexual,0.10286333,1,0.3333333333333333,1.0,2.0,0
+test,2026-06,Karimnagar,cyber_fraud,0.09921664,1,0.0,0.0,0.0,0
+test,2026-06,Medak,cyber_fraud,0.09921664,1,0.0,0.0,0.0,0
+test,2026-06,Nalgonda,cyber_fraud,0.09921664,1,0.0,0.0,0.0,0
+test,2026-06,Khammam,violent_sexual,0.09809059,1,0.6666666666666666,0.0,1.0,0
+test,2026-06,Karimnagar,other,0.095928244,1,0.0,0.0,1.0,0
+test,2026-06,Warangal,cyber_fraud,0.0942959,1,0.6666666666666666,2.0,1.0,0
+test,2026-06,Hyderabad,violent_sexual,0.077256106,1,26.0,53.0,13.0,0
+test,2026-06,Ranga Reddy,cyber_fraud,0.07675003,1,9.666666666666666,13.0,5.0,0
+test,2026-06,Warangal,narcotics,0.06607167,0,0.6666666666666666,0.0,0.0,0
+test,2026-06,Hyderabad,cyber_fraud,0.049620517,0,18.666666666666668,15.0,6.0,0
+test,2026-06,Adilabad,violent_sexual,0.049060997,0,0.3333333333333333,0.0,0.0,0
+test,2026-06,Mahabubnagar,violent_sexual,0.04815379,0,0.0,0.0,0.0,0
+test,2026-06,Nizamabad,violent_sexual,0.04815379,0,0.0,0.0,0.0,0
+test,2026-06,Karimnagar,narcotics,0.03259422,0,0.0,0.0,1.0,0
+test,2026-06,Nalgonda,narcotics,0.03259422,0,0.0,0.0,0.0,0
+test,2026-06,Medak,narcotics,0.031045385,0,1.0,1.0,0.0,0
+test,2026-06,Adilabad,cyber_fraud,0.02652398,0,0.0,0.0,0.0,0
+test,2026-06,Khammam,cyber_fraud,0.02652398,0,0.0,0.0,0.0,0
+test,2026-06,Mahabubnagar,cyber_fraud,0.02652398,0,0.0,0.0,0.0,0
+test,2026-06,Nizamabad,cyber_fraud,0.02652398,0,0.0,0.0,0.0,0
+test,2026-06,Adilabad,other,0.02648258,0,0.0,0.0,0.0,0
+test,2026-06,Khammam,other,0.02648258,0,0.0,0.0,1.0,0
+test,2026-06,Mahabubnagar,other,0.02648258,0,0.0,0.0,0.0,0
+test,2026-06,Nizamabad,other,0.02648258,0,0.0,0.0,0.0,0
+test,2026-06,Hyderabad,narcotics,0.026361195,0,10.666666666666666,7.0,5.0,0
+test,2026-06,Adilabad,narcotics,0.017878102,0,0.0,0.0,0.0,0
+test,2026-06,Khammam,narcotics,0.017878102,0,0.0,0.0,1.0,0
+test,2026-06,Mahabubnagar,narcotics,0.017878102,0,0.0,0.0,0.0,0
+test,2026-06,Nizamabad,narcotics,0.017878102,0,0.0,0.0,1.0,0
+test,2026-07,Ranga Reddy,violent_sexual,0.6378342,1,4.333333333333333,2.0,27.0,1
+test,2026-07,Ranga Reddy,other,0.59489614,1,3.6666666666666665,4.0,4.0,0
+test,2026-07,Khammam,violent_sexual,0.16647077,1,0.6666666666666666,1.0,4.0,1
+test,2026-07,Karimnagar,violent_sexual,0.15590447,1,1.0,1.0,2.0,0
+test,2026-07,Ranga Reddy,narcotics,0.09209624,1,6.666666666666667,7.0,4.0,0
+test,2026-07,Warangal,violent_sexual,0.08325705,1,1.0,2.0,5.0,1
+test,2026-07,Warangal,other,0.07749287,1,0.3333333333333333,0.0,1.0,0
+test,2026-07,Hyderabad,other,0.060073335,0,21.333333333333332,18.0,21.0,0
+test,2026-07,Hyderabad,violent_sexual,0.049391598,0,28.333333333333332,13.0,48.0,1
+test,2026-07,Karimnagar,other,0.047338437,0,0.3333333333333333,1.0,0.0,0
+test,2026-07,Khammam,other,0.047338437,0,0.3333333333333333,1.0,1.0,0
+test,2026-07,Warangal,narcotics,0.045915756,0,0.6666666666666666,0.0,0.0,0
+test,2026-07,Medak,violent_sexual,0.044022232,0,0.6666666666666666,1.0,1.0,0
+test,2026-07,Hyderabad,cyber_fraud,0.042036977,0,17.0,6.0,39.0,1
+test,2026-07,Nalgonda,violent_sexual,0.041871008,0,1.0,1.0,3.0,1
+test,2026-07,Ranga Reddy,cyber_fraud,0.037424058,0,11.0,5.0,6.0,0
+test,2026-07,Warangal,cyber_fraud,0.03187856,0,1.0,1.0,0.0,0
+test,2026-07,Adilabad,violent_sexual,0.029369833,0,0.0,0.0,1.0,0
+test,2026-07,Mahabubnagar,violent_sexual,0.029369833,0,0.0,0.0,0.0,0
+test,2026-07,Nizamabad,violent_sexual,0.027856503,0,0.0,0.0,2.0,0
+test,2026-07,Hyderabad,narcotics,0.026672658,0,8.666666666666666,5.0,28.0,1
+test,2026-07,Karimnagar,cyber_fraud,0.023064094,0,0.0,0.0,0.0,0
+test,2026-07,Khammam,cyber_fraud,0.023064094,0,0.0,0.0,0.0,0
+test,2026-07,Adilabad,other,0.017103842,0,0.0,0.0,1.0,0
+test,2026-07,Mahabubnagar,other,0.017103842,0,0.0,0.0,1.0,0
+test,2026-07,Karimnagar,narcotics,0.017028533,0,0.3333333333333333,1.0,0.0,0
+test,2026-07,Khammam,narcotics,0.017028533,0,0.3333333333333333,1.0,6.0,1
+test,2026-07,Nalgonda,other,0.016758313,0,0.3333333333333333,0.0,0.0,0
+test,2026-07,Medak,other,0.016211996,0,0.0,0.0,0.0,0
+test,2026-07,Nizamabad,other,0.016211996,0,0.0,0.0,0.0,0
+test,2026-07,Adilabad,cyber_fraud,0.012208874,0,0.0,0.0,1.0,0
+test,2026-07,Mahabubnagar,cyber_fraud,0.012208874,0,0.0,0.0,0.0,0
+test,2026-07,Medak,cyber_fraud,0.011569246,0,0.0,0.0,1.0,0
+test,2026-07,Nalgonda,cyber_fraud,0.011569246,0,0.0,0.0,0.0,0
+test,2026-07,Nizamabad,cyber_fraud,0.011569246,0,0.0,0.0,0.0,0
+test,2026-07,Medak,narcotics,0.011143068,0,0.3333333333333333,0.0,2.0,0
+test,2026-07,Adilabad,narcotics,0.010770526,0,0.0,0.0,1.0,0
+test,2026-07,Mahabubnagar,narcotics,0.010770526,0,0.0,0.0,0.0,0
+test,2026-07,Nalgonda,narcotics,0.010205476,0,0.0,0.0,0.0,0
+test,2026-07,Nizamabad,narcotics,0.008063307,0,0.3333333333333333,1.0,0.0,0
+test,2026-08,Khammam,other,0.78965324,1,0.6666666666666666,1.0,0.0,0
+test,2026-08,Ranga Reddy,other,0.7428798,1,4.0,4.0,5.0,0
+test,2026-08,Khammam,cyber_fraud,0.5792034,1,0.0,0.0,1.0,0
+test,2026-08,Ranga Reddy,narcotics,0.4052751,1,5.666666666666667,4.0,9.0,1
+test,2026-08,Medak,violent_sexual,0.40002444,1,1.0,1.0,2.0,0
+test,2026-08,Warangal,cyber_fraud,0.31561917,1,1.0,0.0,0.0,0
+test,2026-08,Khammam,violent_sexual,0.30247408,1,1.6666666666666667,4.0,0.0,0
+test,2026-08,Khammam,narcotics,0.25362915,1,2.3333333333333335,6.0,2.0,0
+test,2026-08,Warangal,narcotics,0.23323011,1,0.0,0.0,4.0,1
+test,2026-08,Warangal,other,0.20788886,1,0.3333333333333333,1.0,2.0,0
+test,2026-08,Medak,other,0.19654886,1,0.0,0.0,0.0,0
+test,2026-08,Adilabad,violent_sexual,0.15238096,1,0.3333333333333333,1.0,0.0,0
+test,2026-08,Adilabad,other,0.14279507,1,0.3333333333333333,1.0,0.0,0
+test,2026-08,Medak,narcotics,0.13178283,1,1.0,2.0,0.0,0
+test,2026-08,Adilabad,cyber_fraud,0.12567018,1,0.3333333333333333,1.0,0.0,0
+test,2026-08,Medak,cyber_fraud,0.12567018,1,0.3333333333333333,1.0,0.0,0
+test,2026-08,Ranga Reddy,cyber_fraud,0.11234228,1,8.0,6.0,7.0,0
+test,2026-08,Warangal,violent_sexual,0.11067358,1,2.6666666666666665,5.0,4.0,0
+test,2026-08,Adilabad,narcotics,0.108004436,1,0.3333333333333333,1.0,0.0,0
+test,2026-08,Nizamabad,violent_sexual,0.09195059,1,0.6666666666666666,2.0,0.0,0
+test,2026-08,Hyderabad,narcotics,0.07766598,1,13.333333333333334,28.0,28.0,1
+test,2026-08,Karimnagar,violent_sexual,0.070970036,1,1.6666666666666667,2.0,0.0,0
+test,2026-08,Karimnagar,other,0.066522256,0,0.3333333333333333,0.0,1.0,0
+test,2026-08,Karimnagar,narcotics,0.058274873,0,0.3333333333333333,0.0,0.0,0
+test,2026-08,Nizamabad,narcotics,0.058274873,0,0.3333333333333333,0.0,0.0,0
+test,2026-08,Nalgonda,other,0.057220347,0,0.0,0.0,0.0,0
+test,2026-08,Nizamabad,other,0.057220347,0,0.0,0.0,0.0,0
+test,2026-08,Ranga Reddy,violent_sexual,0.051327113,0,13.0,27.0,7.0,0
+test,2026-08,Karimnagar,cyber_fraud,0.050542112,0,0.0,0.0,0.0,0
+test,2026-08,Nalgonda,cyber_fraud,0.050542112,0,0.0,0.0,0.0,0
+test,2026-08,Nizamabad,cyber_fraud,0.050542112,0,0.0,0.0,0.0,0
+test,2026-08,Nalgonda,narcotics,0.047036543,0,0.0,0.0,0.0,0
+test,2026-08,Hyderabad,other,0.044421837,0,18.666666666666668,21.0,15.0,0
+test,2026-08,Hyderabad,cyber_fraud,0.034660846,0,20.0,39.0,46.0,1
+test,2026-08,Nalgonda,violent_sexual,0.03420678,0,2.0,3.0,1.0,0
+test,2026-08,Hyderabad,violent_sexual,0.031142801,0,38.0,48.0,23.0,0
+test,2026-08,Mahabubnagar,violent_sexual,0.019584453,0,0.0,0.0,0.0,0
+test,2026-08,Mahabubnagar,other,0.011050342,0,0.3333333333333333,1.0,0.0,0
+test,2026-08,Mahabubnagar,cyber_fraud,0.010643961,0,0.0,0.0,0.0,0
+test,2026-08,Mahabubnagar,narcotics,0.009876912,0,0.0,0.0,0.0,0
+test,2026-09,Ranga Reddy,other,0.648072,1,4.333333333333333,5.0,14.0,1
+test,2026-09,Warangal,other,0.61269784,1,1.0,2.0,0.0,0
+test,2026-09,Warangal,cyber_fraud,0.60322386,1,0.3333333333333333,0.0,0.0,0
+test,2026-09,Warangal,violent_sexual,0.42907032,1,3.6666666666666665,4.0,5.0,0
+test,2026-09,Warangal,narcotics,0.21087629,1,1.3333333333333333,4.0,0.0,0
+test,2026-09,Ranga Reddy,cyber_fraud,0.19909126,1,6.0,7.0,4.0,0
+test,2026-09,Ranga Reddy,narcotics,0.16028102,1,6.666666666666667,9.0,12.0,1
+test,2026-09,Khammam,other,0.15593554,1,0.6666666666666666,0.0,0.0,0
+test,2026-09,Khammam,violent_sexual,0.133772,1,1.6666666666666667,0.0,1.0,0
+test,2026-09,Medak,narcotics,0.13171646,1,0.6666666666666666,0.0,1.0,0
+test,2026-09,Ranga Reddy,violent_sexual,0.110413715,1,12.0,7.0,19.0,1
+test,2026-09,Khammam,narcotics,0.07938429,1,3.0,2.0,3.0,0
+test,2026-09,Hyderabad,cyber_fraud,0.07468585,1,30.333333333333332,46.0,24.0,0
+test,2026-09,Medak,violent_sexual,0.06562694,0,1.3333333333333333,2.0,5.0,1
+test,2026-09,Medak,cyber_fraud,0.06256303,0,0.3333333333333333,0.0,0.0,0
+test,2026-09,Hyderabad,other,0.061481927,0,18.0,15.0,58.0,1
+test,2026-09,Hyderabad,narcotics,0.060639832,0,20.333333333333332,28.0,25.0,0
+test,2026-09,Nizamabad,violent_sexual,0.05827995,0,0.6666666666666666,0.0,5.0,1
+test,2026-09,Medak,other,0.057220347,0,0.0,0.0,3.0,1
+test,2026-09,Hyderabad,violent_sexual,0.048165783,0,28.0,23.0,79.0,1
+test,2026-09,Nalgonda,violent_sexual,0.044467825,0,1.6666666666666667,1.0,1.0,0
+test,2026-09,Karimnagar,violent_sexual,0.03840696,0,1.0,0.0,3.0,1
+test,2026-09,Khammam,cyber_fraud,0.035505418,0,0.3333333333333333,1.0,1.0,0
+test,2026-09,Adilabad,violent_sexual,0.025284093,0,0.3333333333333333,0.0,3.0,1
+test,2026-09,Karimnagar,other,0.022026239,0,0.6666666666666666,1.0,1.0,0
+test,2026-09,Mahabubnagar,violent_sexual,0.020657947,0,0.0,0.0,0.0,0
+test,2026-09,Adilabad,other,0.014919687,0,0.3333333333333333,0.0,0.0,0
+test,2026-09,Mahabubnagar,other,0.014919687,0,0.3333333333333333,0.0,0.0,0
+test,2026-09,Nizamabad,other,0.01415413,0,0.0,0.0,0.0,0
+test,2026-09,Nalgonda,other,0.013413979,0,0.0,0.0,1.0,0
+test,2026-09,Adilabad,cyber_fraud,0.0126348315,0,0.3333333333333333,0.0,1.0,0
+test,2026-09,Adilabad,narcotics,0.011726014,0,0.3333333333333333,0.0,5.0,1
+test,2026-09,Nizamabad,narcotics,0.011499294,0,0.3333333333333333,0.0,0.0,0
+test,2026-09,Mahabubnagar,cyber_fraud,0.011233014,0,0.0,0.0,0.0,0
+test,2026-09,Nizamabad,cyber_fraud,0.011233014,0,0.0,0.0,1.0,0
+test,2026-09,Karimnagar,narcotics,0.01089643,0,0.3333333333333333,0.0,0.0,0
+test,2026-09,Karimnagar,cyber_fraud,0.010643961,0,0.0,0.0,1.0,0
+test,2026-09,Nalgonda,cyber_fraud,0.010643961,0,0.0,0.0,0.0,0
+test,2026-09,Mahabubnagar,narcotics,0.010423963,0,0.0,0.0,0.0,0
+test,2026-09,Nalgonda,narcotics,0.009876912,0,0.0,0.0,0.0,0
+test,2026-10,Adilabad,cyber_fraud,0.70165503,1,0.6666666666666666,1.0,5.0,1
+test,2026-10,Adilabad,other,0.6562575,1,0.3333333333333333,0.0,3.0,1
+test,2026-10,Medak,narcotics,0.65003145,1,1.0,1.0,2.0,0
+test,2026-10,Medak,cyber_fraud,0.61207396,1,0.3333333333333333,0.0,0.0,0
+test,2026-10,Ranga Reddy,cyber_fraud,0.5023023,1,5.666666666666667,4.0,7.0,0
+test,2026-10,Khammam,violent_sexual,0.47510228,1,1.6666666666666667,1.0,2.0,0
+test,2026-10,Karimnagar,other,0.4145352,1,0.6666666666666666,1.0,0.0,0
+test,2026-10,Medak,other,0.40265074,1,1.0,3.0,2.0,0
+test,2026-10,Khammam,cyber_fraud,0.38392577,1,0.6666666666666666,1.0,0.0,0
+test,2026-10,Warangal,other,0.3624728,1,1.0,0.0,1.0,0
+test,2026-10,Khammam,narcotics,0.3517925,1,3.6666666666666665,3.0,1.0,0
+test,2026-10,Khammam,other,0.31074247,1,0.3333333333333333,0.0,0.0,0
+test,2026-10,Adilabad,violent_sexual,0.29065996,1,1.3333333333333333,3.0,1.0,0
+test,2026-10,Nizamabad,other,0.2610183,1,0.0,0.0,1.0,0
+test,2026-10,Warangal,narcotics,0.25917575,1,1.3333333333333333,0.0,4.0,1
+test,2026-10,Medak,violent_sexual,0.24520147,1,2.6666666666666665,5.0,3.0,0
+test,2026-10,Warangal,cyber_fraud,0.24294509,1,0.0,0.0,0.0,0
+test,2026-10,Warangal,violent_sexual,0.24055006,1,4.666666666666667,5.0,1.0,0
+test,2026-10,Ranga Reddy,other,0.23129264,1,7.666666666666667,14.0,16.0,1
+test,2026-10,Karimnagar,narcotics,0.21280608,1,0.0,0.0,0.0,0
+test,2026-10,Nizamabad,narcotics,0.21280608,1,0.0,0.0,0.0,0
+test,2026-10,Adilabad,narcotics,0.2009229,1,2.0,5.0,1.0,0
+test,2026-10,Karimnagar,cyber_fraud,0.15442902,1,0.3333333333333333,1.0,0.0,0
+test,2026-10,Nizamabad,cyber_fraud,0.15442902,1,0.3333333333333333,1.0,0.0,0
+test,2026-10,Nalgonda,violent_sexual,0.14750926,1,1.6666666666666667,1.0,1.0,0
+test,2026-10,Karimnagar,violent_sexual,0.096733,1,1.6666666666666667,3.0,0.0,0
+test,2026-10,Ranga Reddy,narcotics,0.08698003,1,8.333333333333334,12.0,14.0,1
+test,2026-10,Nizamabad,violent_sexual,0.077048175,1,2.3333333333333335,5.0,1.0,0
+test,2026-10,Hyderabad,cyber_fraud,0.0558984,0,36.333333333333336,24.0,92.0,1
+test,2026-10,Hyderabad,narcotics,0.05086443,0,27.0,25.0,16.0,0
+test,2026-10,Hyderabad,other,0.04930858,0,31.333333333333332,58.0,46.0,0
+test,2026-10,Nalgonda,cyber_fraud,0.045173608,0,0.0,0.0,0.0,0
+test,2026-10,Nalgonda,narcotics,0.042023912,0,0.0,0.0,1.0,0
+test,2026-10,Nalgonda,other,0.036696162,0,0.3333333333333333,1.0,0.0,0
+test,2026-10,Ranga Reddy,violent_sexual,0.036447644,0,17.666666666666668,19.0,6.0,0
+test,2026-10,Hyderabad,violent_sexual,0.034621675,0,50.0,79.0,79.0,1
+test,2026-10,Mahabubnagar,violent_sexual,0.020317998,0,0.0,0.0,0.0,0
+test,2026-10,Mahabubnagar,other,0.015003871,0,0.3333333333333333,0.0,0.0,0
+test,2026-10,Mahabubnagar,cyber_fraud,0.0115193995,0,0.0,0.0,0.0,0
+test,2026-10,Mahabubnagar,narcotics,0.010689945,0,0.0,0.0,0.0,0
+test,2026-11,Adilabad,violent_sexual,0.6968472,1,1.3333333333333333,1.0,4.0,1
+test,2026-11,Medak,violent_sexual,0.61070824,1,3.3333333333333335,3.0,7.0,1
+test,2026-11,Medak,other,0.59445745,1,1.6666666666666667,2.0,1.0,0
+test,2026-11,Medak,cyber_fraud,0.48032758,1,0.0,0.0,1.0,0
+test,2026-11,Adilabad,narcotics,0.4630349,1,2.0,1.0,3.0,0
+test,2026-11,Warangal,violent_sexual,0.43896136,1,3.3333333333333335,1.0,4.0,0
+test,2026-11,Medak,narcotics,0.35769156,1,1.0,2.0,1.0,0
+test,2026-11,Adilabad,other,0.35741174,1,1.0,3.0,0.0,0
+test,2026-11,Warangal,other,0.31546083,1,1.0,1.0,3.0,1
+test,2026-11,Warangal,cyber_fraud,0.21500382,1,0.0,0.0,1.0,0
+test,2026-11,Ranga Reddy,cyber_fraud,0.1914644,1,6.0,7.0,22.0,1
+test,2026-11,Adilabad,cyber_fraud,0.17930909,1,2.0,5.0,7.0,1
+test,2026-11,Khammam,cyber_fraud,0.12824035,1,0.6666666666666666,0.0,0.0,0
+test,2026-11,Nalgonda,violent_sexual,0.119339876,1,1.0,1.0,1.0,0
+test,2026-11,Nizamabad,violent_sexual,0.10965158,1,2.0,1.0,1.0,0
+test,2026-11,Ranga Reddy,other,0.08462469,1,11.666666666666666,16.0,12.0,0
+test,2026-11,Ranga Reddy,violent_sexual,0.07194432,1,10.666666666666666,6.0,31.0,1
+test,2026-11,Nalgonda,other,0.051283736,0,0.3333333333333333,0.0,0.0,0
+test,2026-11,Warangal,narcotics,0.050965104,0,2.6666666666666665,4.0,3.0,0
+test,2026-11,Khammam,violent_sexual,0.050023403,0,1.0,2.0,4.0,1
+test,2026-11,Khammam,narcotics,0.049806837,0,2.0,1.0,0.0,0
+test,2026-11,Nizamabad,cyber_fraud,0.048184652,0,0.3333333333333333,0.0,1.0,0
+test,2026-11,Khammam,other,0.04401219,0,0.0,0.0,1.0,0
+test,2026-11,Nalgonda,cyber_fraud,0.03881203,0,0.0,0.0,2.0,0
+test,2026-11,Hyderabad,narcotics,0.03790859,0,23.0,16.0,35.0,1
+test,2026-11,Hyderabad,other,0.036733698,0,39.666666666666664,46.0,37.0,0
+test,2026-11,Nizamabad,narcotics,0.036089126,0,0.0,0.0,0.0,0
+test,2026-11,Karimnagar,violent_sexual,0.032841165,0,1.0,0.0,0.0,0
+test,2026-11,Nizamabad,other,0.03282854,0,0.3333333333333333,1.0,1.0,0
+test,2026-11,Karimnagar,other,0.03041408,0,0.6666666666666666,0.0,0.0,0
+test,2026-11,Hyderabad,cyber_fraud,0.02569109,0,54.0,92.0,80.0,0
+test,2026-11,Hyderabad,violent_sexual,0.02569109,0,60.333333333333336,79.0,65.0,0
+test,2026-11,Nalgonda,narcotics,0.025545444,0,0.3333333333333333,1.0,1.0,0
+test,2026-11,Ranga Reddy,narcotics,0.023985835,0,11.666666666666666,14.0,16.0,0
+test,2026-11,Mahabubnagar,violent_sexual,0.018728863,0,0.0,0.0,2.0,0
+test,2026-11,Mahabubnagar,other,0.01337252,0,0.0,0.0,1.0,0
+test,2026-11,Karimnagar,cyber_fraud,0.011936104,0,0.3333333333333333,0.0,0.0,0
+test,2026-11,Mahabubnagar,cyber_fraud,0.010610975,0,0.0,0.0,1.0,0
+test,2026-11,Karimnagar,narcotics,0.009846281,0,0.0,0.0,0.0,0
+test,2026-11,Mahabubnagar,narcotics,0.009846281,0,0.0,0.0,0.0,0

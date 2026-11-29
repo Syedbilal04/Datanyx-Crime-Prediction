@@ -231,3 +231,6 @@ data/raw/_cache/
 
 # Codex extraction run logs (local)
 data/processed/extracted/logs/
+
+# Trained model binaries (rebuilt by ml/train_live_classifier.py)
+ml/outputs/*.joblib

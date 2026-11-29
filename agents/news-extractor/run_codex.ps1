@@ -76,6 +76,11 @@ $running = @()
 foreach ($n in $todo) {
     while (@($running | Where-Object { -not $_.HasExited }).Count -ge $Parallel) { Start-Sleep -Seconds 5 }
     $promptFile = "$logDir\batch_$n.prompt.txt"
+    # Re-check just before starting: another runner may have finished it or be running it (prompt written < 20 min ago).
+    if (Test-Path "$outDir\batch_$n.jsonl") { Write-Host "skip batch $n (output exists)"; continue }
+    if ((Test-Path $promptFile) -and ((Get-Date) - (Get-Item $promptFile).LastWriteTime).TotalMinutes -lt 20) {
+        Write-Host "skip batch $n (in progress elsewhere)"; continue
+    }
     Set-Content -Path $promptFile -Value $prompt.Replace('BATCH_ID', $n) -Encoding UTF8
     $log = "$logDir\batch_$n.log"
     # Prompt is passed on stdin ("-") so no argument quoting issues.

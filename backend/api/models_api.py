@@ -1,7 +1,9 @@
 """Model Lab routes: model comparison, per-model metrics, predictions, features, area performance."""
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -161,6 +163,101 @@ def _plots_for(name: str, rows: list[m.Artifact]) -> list[m.Artifact]:
     other = "xgb" if name == "random_forest" else "rf"
     pattern = re.compile(rf"(^|_){other}(_|$)")
     return [a for a in rows if not pattern.search(a.path.rsplit("/", 1)[-1].rsplit(".", 1)[0])]
+
+
+ML_OUTPUTS = Path(__file__).resolve().parents[2] / "ml" / "outputs"
+
+
+def _read_output(name: str) -> dict[str, Any] | None:
+    """One ml/outputs/<name>_metrics.json file, or None when it has not been generated yet."""
+    path = ML_OUTPUTS / f"{name}_metrics.json"
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _claim(claim: str, metric: str, model: str, model_value: Any, baseline: str, baseline_value: Any, n: Any,
+           period: str | None) -> dict[str, Any]:
+    return {"claim": claim, "metric": metric, "model": model, "model_value": model_value, "baseline": baseline,
+            "baseline_value": baseline_value, "n": n, "period": period}
+
+
+def _claims_extraction(d: dict[str, Any]) -> list[dict[str, Any]]:
+    met, period = d["metrics"], d.get("period")
+    joint, cat = met["is_crime_and_telangana"], met["category"]
+    rows = []
+    for key, label in (("llm_extractor_on_covered_rows", "LLM extractor"), ("live_classifier", "Live classifier (TF-IDF + LR)")):
+        rows.append(_claim("Separates real Telangana crime from noise", "F1", label, joint[key].get("f1"),
+                           "Keyword filter", joint["keyword_baseline"].get("f1"), joint[key].get("n"), period))
+    for key, label in (("llm_extractor_on_covered_rows", "LLM extractor"), ("live_classifier", "Live classifier (TF-IDF + LR)")):
+        rows.append(_claim("Classifies incident type", "Macro-F1", label, cat[key].get("macro_f1"),
+                           "Keyword → category map", cat["keyword_baseline"].get("macro_f1"), cat[key].get("n"), period))
+    return rows
+
+
+def _claims_location(d: dict[str, Any]) -> list[dict[str, Any]]:
+    met, period = d["metrics"], d.get("period")
+    dist, date = met["district_accuracy"], met["incident_date_exact_day"]
+    return [
+        _claim("Locates incidents", "District accuracy", "LLM + geocoder", dist["llm_via_geocoding_resolve"]["rate"],
+               "First district name in headline", dist["baseline_first_district_name"]["rate"],
+               dist["baseline_first_district_name"]["n"], period),
+        _claim("Finds when it happened", "Exact-day accuracy", "LLM incident date", date["llm"]["rate"],
+               "Publish date", date["baseline_publish_date"]["rate"], date["baseline_publish_date"]["n"], period),
+    ]
+
+
+def _claims_early_warning(d: dict[str, Any]) -> list[dict[str, Any]]:
+    met = d["metrics"]
+    split = "test" if (met.get("test", {}).get("xgboost", {}).get("n") or 0) > 0 else "validation"
+    s = met[split]
+    best_base = max(("persistence", "trailing_mean_rule"), key=lambda k: s[k].get("pr_auc") or -1)
+    base_label = {"persistence": "Persistence", "trailing_mean_rule": "Trailing-mean rule"}[best_base]
+    period = f"{split} split" + (f" ({d['period'][split]})" if isinstance(d.get("period"), dict) and split in d["period"] else "")
+    rows = []
+    for key, label in (("xgboost", "XGBoost"), ("poisson_glm", "Poisson GLM")):
+        rows.append(_claim("Warns early of district surges", "PR-AUC", label, s[key].get("pr_auc"), base_label,
+                           s[best_base].get("pr_auc"), s[key].get("n"), period))
+    return rows
+
+
+@router.get("/models/claims")
+def claims() -> dict[str, Any]:
+    """Every measured claim (model vs baseline) read from ml/outputs/*_metrics.json; missing files are 'pending'."""
+    builders = {"extraction": _claims_extraction, "location_date": _claims_location, "early_warning": _claims_early_warning}
+    rows: list[dict[str, Any]] = []
+    pending: list[str] = []
+    generated: dict[str, str | None] = {}
+    for name, build in builders.items():
+        d = _read_output(name)
+        if d is None:
+            pending.append(name)
+            continue
+        generated[name] = d.get("generated_at")
+        try:
+            rows.extend(build(d))
+        except (KeyError, TypeError):
+            pending.append(name)
+    return {"claims": rows, "pending": pending, "generated_at": generated, "reference_labels": _reference_labels()}
+
+
+GOLD_AUDIT = Path(__file__).resolve().parents[2] / "data" / "annotated" / "gold_gemini_audit.json"
+
+
+def _reference_labels() -> dict[str, Any] | None:
+    """Who labelled the gold set and how far two independent passes agreed (from ml/label_gold_with_agy.py)."""
+    if not GOLD_AUDIT.exists():
+        return None
+    a = json.loads(GOLD_AUDIT.read_text(encoding="utf-8"))
+    agree = a.get("agreement_A_vs_B", {})
+    return {
+        "labeller": a.get("model"),
+        "n_articles": a.get("n_articles"),
+        "labelled": a.get("labelled_pass_A"),
+        "kappa_is_crime": agree.get("is_crime", {}).get("kappa"),
+        "kappa_category": agree.get("category", {}).get("kappa"),
+        "isolation": a.get("isolation"),
+    }
 
 
 @router.get("/models/{name}")

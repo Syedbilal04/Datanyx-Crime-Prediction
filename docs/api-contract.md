@@ -75,6 +75,7 @@ Base URL in dev: `http://127.0.0.1:8000`. Every JSON route is under `/api`. Date
 | `GET /api/models/{name}` | name = `random_forest` \| `xgboost` | `{model, class_metrics:[{eval_set,class,precision,recall,f1,support}], auc:[...], calibration:[...], period_performance:[...], plots:[Artifact]}` |
 | `GET /api/models/predictions` | `model` (default selected), `eval_set` (`backtest`\|`validation`\|all) | `[{h3_cell, cell_name, target_year, eval_set, actual, predicted, p_low, p_medium, p_high, risk_score, correct}]` |
 | `GET /api/models/features` | `top` (default 20), `sort` (`rf_impurity`\|`xgb_gain`\|`xgb_mean_abs_shap_high`) | `[{feature, label, group, rf_impurity, xgb_gain, xgb_mean_abs_shap_high, rf_impurity_rank, xgb_gain_rank}]` |
+| `GET /api/models/claims` | | `{claims:[{claim, metric, model, model_value, baseline, baseline_value, n, period}], pending:[name], generated_at:{name: iso}}`, read from `ml/outputs/*_metrics.json` |
 | `GET /api/models/area-performance` | `model` | `[{cell_name, h3_cell, lat, lon, n_predictions, accuracy, macro_f1, high_recall, high_precision, false_alerts_per_100, missed_high}]` |
 | `GET /api/artifacts` | `stage=cleaning\|spatial\|model` | `[Artifact]` with `Artifact = {id, stage, kind:"plot"\|"map", title, caption, url}` |
 | `GET /api/docs` | | `[{slug, title, kind:"adr"\|"report"\|"plan"}]` |

@@ -1,0 +1,56 @@
+{"article_id": "539b82241898824a", "extraction_status": "failed", "file": "batch_021.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "fed81754a72b1282", "extraction_status": "failed", "file": "batch_025.jsonl", "reasons": ["evidence.location does not contain locality"]}
+{"article_id": "b934c6bf98e4d004", "extraction_status": "failed", "file": "batch_029.jsonl", "reasons": ["evidence.crime is not verbatim in the article text", "evidence.location is not verbatim in the article text"]}
+{"article_id": "36c33dc2509c4a35", "extraction_status": "failed", "file": "batch_029.jsonl", "reasons": ["evidence.crime is not verbatim in the article text", "evidence.location is not verbatim in the article text"]}
+{"article_id": "f1ab0d783f33192b", "extraction_status": "failed", "file": "batch_029.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "799c605a39f3e910", "extraction_status": "failed", "file": "batch_040.jsonl", "reasons": ["evidence.location does not contain locality"]}
+{"article_id": "d34d1326961f2099", "extraction_status": "failed", "file": "batch_040.jsonl", "reasons": ["evidence.location does not contain locality"]}
+{"article_id": "2239359ae54abedd", "extraction_status": "failed", "file": "batch_050.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "b3e554a6f44a88ab", "extraction_status": "failed", "file": "batch_050.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "8443fa44e8b8068b", "extraction_status": "failed", "file": "batch_050.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "0c095b2f88a94315", "extraction_status": "failed", "file": "batch_050.jsonl", "reasons": ["evidence.location is not verbatim in the article text"]}
+{"article_id": "8b32a7ca02472338", "extraction_status": "failed", "file": "batch_053.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "f979b458b0fba015", "extraction_status": "failed", "file": "batch_053.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "77f4f494a8c57b25", "extraction_status": "failed", "file": "batch_053.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "3753390a60d5d4b3", "extraction_status": "failed", "file": "batch_053.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "6f734dee8cf117aa", "extraction_status": "failed", "file": "batch_055.jsonl", "reasons": ["date_precision not allowed: 'none'", "incident_date not YYYY-MM-DD: 'unknown'"]}
+{"article_id": "75664598015764cf", "extraction_status": "failed", "file": "batch_055.jsonl", "reasons": ["date_precision not allowed: 'none'", "incident_date not YYYY-MM-DD: 'unknown'"]}
+{"article_id": "bf6932f21f663d21", "extraction_status": "failed", "file": "batch_055.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "b70e633927caf274", "extraction_status": "failed", "file": "batch_055.jsonl", "reasons": ["date_precision not allowed: 'none'", "incident_date not YYYY-MM-DD: 'unknown'"]}
+{"article_id": "745c550eb137eee9", "extraction_status": "failed", "file": "batch_055.jsonl", "reasons": ["date_precision not allowed: 'none'", "incident_date not YYYY-MM-DD: 'unknown'"]}
+{"article_id": "39f2b787def0a04e", "extraction_status": "failed", "file": "batch_055.jsonl", "reasons": ["date_precision not allowed: 'none'", "incident_date not YYYY-MM-DD: 'unknown'"]}
+{"article_id": "c5b25c7d440c367e", "extraction_status": "failed", "file": "batch_055.jsonl", "reasons": ["date_precision not allowed: 'none'", "incident_date not YYYY-MM-DD: 'unknown'"]}
+{"article_id": "33650da627029b75", "extraction_status": "failed", "file": "batch_055.jsonl", "reasons": ["date_precision not allowed: 'none'", "incident_date not YYYY-MM-DD: 'unknown'"]}
+{"article_id": "8c4a1b079a4d564f", "extraction_status": "failed", "file": "batch_055.jsonl", "reasons": ["date_precision not allowed: 'none'", "incident_date not YYYY-MM-DD: 'unknown'"]}
+{"article_id": "c1a1ba771bb39cfc", "extraction_status": "failed", "file": "batch_056.jsonl", "reasons": ["evidence.crime is not verbatim in the article text", "evidence.location is not verbatim in the article text"]}
+{"article_id": "ff2feaffc7ea5baa", "extraction_status": "failed", "file": "batch_056.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "1a72f944b3155f18", "extraction_status": "failed", "file": "batch_056.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "e8ef2a4ae6ab8746", "extraction_status": "failed", "file": "batch_056.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "cef155e4045773da", "extraction_status": "failed", "file": "batch_056.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "4e74da7faf62bd66", "extraction_status": "failed", "file": "batch_056.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "5e9103613938350c", "extraction_status": "failed", "file": "batch_056.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "7ac266926db1e665", "extraction_status": "failed", "file": "batch_056.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "cb03f5486178cd00", "extraction_status": "failed", "file": "batch_056.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "a4adc08ea8770083", "extraction_status": "failed", "file": "batch_072.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "f65c181960f83ab9", "extraction_status": "failed", "file": "batch_078.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "69b74c887910d6b8", "extraction_status": "failed", "file": "batch_078.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "9093b1451553a1fb", "extraction_status": "failed", "file": "batch_102.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "5d4f7086981a8e7e", "extraction_status": "failed", "file": "batch_105.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "df6d41895f512bba", "extraction_status": "failed", "file": "batch_108.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "fc052b394ab50f42", "extraction_status": "failed", "file": "batch_108.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "f44c85f11de93f6a", "extraction_status": "failed", "file": "batch_108.jsonl", "reasons": ["evidence.location is not verbatim in the article text"]}
+{"article_id": "37e2dcb9c1914664", "extraction_status": "failed", "file": "batch_108.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "5432f1851547aaf2", "extraction_status": "failed", "file": "batch_108.jsonl", "reasons": ["evidence.location is not verbatim in the article text"]}
+{"article_id": "b509097da752fecd", "extraction_status": "failed", "file": "batch_118.jsonl", "reasons": ["evidence.location is not verbatim in the article text"]}
+{"article_id": "e836fdbae7120627", "extraction_status": "failed", "file": "batch_124.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "bdb2e68124fbf369", "extraction_status": "failed", "file": "batch_157.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "6d665adb5bfe3b34", "extraction_status": "failed", "file": "batch_157.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "a02420a347353ee8", "extraction_status": "failed", "file": "batch_168.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "edcb7c584dae1103", "extraction_status": "failed", "file": "batch_168.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "394988679dbb80d5", "extraction_status": "failed", "file": "batch_185.jsonl", "reasons": ["evidence.location is not verbatim in the article text"]}
+{"article_id": "f2d00b1da7d26396", "extraction_status": "failed", "file": "batch_187.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
+{"article_id": "dbaa9427fda464df", "extraction_status": "failed", "file": "batch_187.jsonl", "reasons": ["evidence.location does not contain locality"]}
+{"article_id": "e8f7a8bff640cd16", "extraction_status": "failed", "file": "batch_191.jsonl", "reasons": ["evidence.location does not contain locality"]}
+{"article_id": "60c2c473ada81304", "extraction_status": "failed", "file": "batch_199.jsonl", "reasons": ["evidence.date required when date_precision is day/month/relative"]}
+{"article_id": "d82d8492ec6b55e0", "extraction_status": "failed", "file": "batch_199.jsonl", "reasons": ["evidence.date required when date_precision is day/month/relative"]}
+{"article_id": "e0cefd9de5ba2aca", "extraction_status": "failed", "file": "batch_199.jsonl", "reasons": ["evidence.location does not contain locality"]}

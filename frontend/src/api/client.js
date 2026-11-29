@@ -58,6 +58,7 @@ export const deleteWatchZone = (id) => http.delete(`/api/watch-zones/${id}`).the
 
 // Models
 export const getModels = (signal) => get('/api/models', undefined, signal)
+export const getModelClaims = (signal) => get('/api/models/claims', undefined, signal)
 export const getModel = (name, signal) => get(`/api/models/${name}`, undefined, signal)
 export const getPredictions = (params, signal) => get('/api/models/predictions', q(params), signal) // model, eval_set
 export const getFeatures = (params, signal) => get('/api/models/features', q(params), signal) // top, sort

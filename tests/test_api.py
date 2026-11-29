@@ -105,7 +105,7 @@ def test_filters(api: Api) -> None:
 def test_incidents_filters_actually_filter(api: Api) -> None:
     everything = api.get("/api/incidents")
     crime, _ = _incident_counts()
-    assert everything["total"] == crime and len(everything["items"]) == crime
+    assert everything["total"] == crime and len(everything["items"]) == min(crime, 500)  # default page size 500
     dates = [i["occurred_at"] for i in everything["items"]]
     assert dates == sorted(dates, reverse=True)
 
@@ -114,22 +114,22 @@ def test_incidents_filters_actually_filter(api: Api) -> None:
     assert api.get("/api/incidents", geolocated="false")["total"] == _incident_counts()[0] - _incident_counts()[1]
 
     hyd = api.get("/api/incidents", district="Hyderabad")
-    assert 0 < hyd["total"] < 65 and {i["district"] for i in hyd["items"]} == {"Hyderabad"}
+    assert 0 < hyd["total"] < crime and {i["district"] for i in hyd["items"]} == {"Hyderabad"}
     two = api.get("/api/incidents", district="Hyderabad,Adilabad")
     assert {i["district"] for i in two["items"]} == {"Hyderabad", "Adilabad"}
 
     cat = api.get("/api/incidents", category="Narcotics & excise")
-    assert 0 < cat["total"] < 65 and {i["crime_category"] for i in cat["items"]} == {"Narcotics & excise"}
+    assert 0 < cat["total"] < crime and {i["crime_category"] for i in cat["items"]} == {"Narcotics & excise"}
 
     conf = api.get("/api/incidents", reliability="confirmed")
     assert {i["reliability_label"] for i in conf["items"]} == {"confirmed"}
     assert conf["total"] + api.get("/api/incidents", reliability="likely,unverified")["total"] == _incident_counts()[0]
 
     q = api.get("/api/incidents", q="ganja")
-    assert 0 < q["total"] < 65 and all("ganja" in i["title"].lower() for i in q["items"])
+    assert 0 < q["total"] < crime and all("ganja" in i["title"].lower() for i in q["items"])
 
     newest = everything["items"][0]["occurred_at"][:10]
-    assert api.get("/api/incidents", date_from=newest)["total"] < 65
+    assert api.get("/api/incidents", date_from=newest)["total"] < crime
     assert api.get("/api/incidents", date_to="2020-01-01")["total"] == 0
     assert len(api.get("/api/incidents", limit=3)["items"]) == 3
     assert api.get("/api/incidents", limit=3)["total"] == _incident_counts()[0]
@@ -162,7 +162,7 @@ def test_map_hexes_news_and_official(api: Api) -> None:
         p = f["properties"]
         assert p["h3_cell"] and isinstance(p["name"], str) and p["name"] and sum(p["categories"].values()) == p["count"]
     narc = api.get("/api/map/hexes", category="Narcotics & excise")
-    assert 0 < sum(f["properties"]["count"] for f in narc["features"]) < 53
+    assert 0 < sum(f["properties"]["count"] for f in narc["features"]) < sum(f["properties"]["count"] for f in api.get("/api/map/hexes")["features"])
 
     off = api.get("/api/map/hexes", source="official")
     assert len(off["features"]) == 10
@@ -601,7 +601,7 @@ def test_not_crime_incidents_are_excluded_everywhere(api: Api) -> None:
     hexes = api.get("/api/map/hexes?source=news")["features"]
     assert sum(f["properties"]["count"] for f in hexes) == on_map
     if total > crime:  # extraction file present: not-crime rows exist in the DB but never in the API
-        ids = {i["id"] for i in api.get("/api/incidents?limit=500")["items"]}
+        ids = {i["id"] for i in api.get("/api/incidents", limit=5000)["items"]}
         assert len(ids) == crime
 
 

@@ -1,0 +1,1542 @@
+{
+ "model": "gemini-4-hydrogen-high",
+ "started_at": "2026-11-28T23:52:02+00:00",
+ "finished_at": "2026-11-29T00:17:41+00:00",
+ "isolation": "each agent ran in an empty folder under ~/agy_gold with --sandbox --mode plan; prompt held only the article text and docs/gold-labelling-guide.md; no pipeline outputs were provided",
+ "prompt_note": "from the --retry-failed run at ~05:45 IST the prompt gained one line telling the agent to answer directly instead of proposing a plan or asking questions (plan mode made one agent ask questions); labels unchanged",
+ "labelled_pass_A": 50,
+ "labelled_pass_B": 50,
+ "n_articles": 50,
+ "agreement_A_vs_B": {
+  "is_crime": {
+   "n": 50,
+   "agree": 50,
+   "kappa": 1.0
+  },
+  "in_telangana": {
+   "n": 50,
+   "agree": 49,
+   "kappa": 0.933
+  },
+  "category": {
+   "n": 50,
+   "agree": 49,
+   "kappa": 0.976
+  },
+  "locality": {
+   "n": 50,
+   "agree": 29,
+   "kappa": null
+  },
+  "district": {
+   "n": 50,
+   "agree": 46,
+   "kappa": null
+  },
+  "incident_date": {
+   "n": 50,
+   "agree": 38,
+   "kappa": null
+  }
+ },
+ "agents": [
+  {
+   "tag": "passA_agent1",
+   "article_ids": [
+    "fbd5d19de1776676",
+    "acab09342cc4c302",
+    "538cd26c7a76d10d",
+    "7883433f449f6126",
+    "8e59657d872ac9d3",
+    "e6691c06a8fba03d",
+    "23e095965993363c",
+    "58b8f67703881207",
+    "f540af7feb0d1e59",
+    "ae595c2ddb1c845b"
+   ],
+   "answers": [
+    {
+     "article_id": "fbd5d19de1776676",
+     "is_crime": "no",
+     "in_telangana": "yes",
+     "category": "",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "",
+     "reason": "Policy statement by Hyderabad police commissioner, not a specific crime incident."
+    },
+    {
+     "article_id": "acab09342cc4c302",
+     "is_crime": "yes",
+     "in_telangana": "no",
+     "category": "Violent & bodily harm",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "Hyderabad woman’s murder in US",
+     "reason": "Reports a murder that occurred in the US involving a Hyderabad woman."
+    },
+    {
+     "article_id": "538cd26c7a76d10d",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Unclassified",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "FIR Registered for Running Over and Crushing a Puppy to Death",
+     "reason": "FIR registered in Hyderabad for animal cruelty; no listed category matches directly."
+    },
+    {
+     "article_id": "7883433f449f6126",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Cyber crime",
+     "locality": "",
+     "district": "Khammam",
+     "incident_date": "",
+     "evidence_quote": "Khammam Police Arrest 18 For Aiding Rs547-cr Cyber Fraud",
+     "reason": "Khammam police arrested 18 people for aiding a Rs 547-crore cyber fraud."
+    },
+    {
+     "article_id": "8e59657d872ac9d3",
+     "is_crime": "no",
+     "in_telangana": "yes",
+     "category": "",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "",
+     "reason": "Analysis piece on Ponzi frauds in Telangana, not a specific crime incident."
+    },
+    {
+     "article_id": "e6691c06a8fba03d",
+     "is_crime": "no",
+     "in_telangana": "yes",
+     "category": "",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "",
+     "reason": "Reports a Hyderabad conference and cybercrime statistics, not a specific crime incident."
+    },
+    {
+     "article_id": "23e095965993363c",
+     "is_crime": "no",
+     "in_telangana": "yes",
+     "category": "",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "",
+     "reason": "Court ruling upholding Telangana HC directions on arrests, not a specific incident."
+    },
+    {
+     "article_id": "58b8f67703881207",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Economic, fraud & organised",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "ED arrests doctor involved in illegal surrogacy racket, child trafficking in Hyderabad",
+     "reason": "ED arrested a doctor in Hyderabad for an illegal surrogacy and trafficking racket."
+    },
+    {
+     "article_id": "f540af7feb0d1e59",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Property crime",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Nepali gang held for Rs 1.3 crore robbery in Hyderabad",
+     "reason": "Gang arrested for a Rs 1.3 crore robbery in Hyderabad; no violence mentioned."
+    },
+    {
+     "article_id": "ae595c2ddb1c845b",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Rowdy sheeter Mohd Asad, seven associates arrested for attempt to murder",
+     "reason": "Eight people arrested in Hyderabad for attempt to murder."
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "seconds": 476.8,
+     "errors": [],
+     "conversation_id": "869bce57-c574-499c-a9ef-bfcd20633289",
+     "status": "SUCCESS",
+     "num_turns": 1,
+     "usage": {
+      "input_tokens": 38012,
+      "output_tokens": 12498,
+      "thinking_tokens": 11308,
+      "cache_read_tokens": 0,
+      "total_tokens": 50510
+     },
+     "raw_response": "[\n  {\n    \"article_id\": \"fbd5d19de1776676\",\n    \"is_crime\": \"no\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"\",\n    \"reason\": \"Policy statement by Hyderabad police commissioner, not a specific crime incident.\"\n  },\n  {\n    \"article_id\": \"acab09342cc4c302\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"no\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Hyderabad woman’s murder in US\",\n    \"reason\": \"Reports a murder that occurred in the US involving a Hyderabad woman.\"\n  },\n  {\n    \"article_id\": \"538cd26c7a76d10d\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Unclassified\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"FIR Registered for Running Over and Crushing a Puppy to Death\",\n    \"reason\": \"FIR registered in Hyderabad for animal cruelty; no listed category matches directly.\"\n  },\n  {\n    \"article_id\": \"7883433f449f6126\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Cyber crime\",\n    \"locality\": \"\",\n    \"district\": \"Khammam\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Khammam Police Arrest 18 For Aiding Rs547-cr Cyber Fraud\",\n    \"reason\": \"Khammam police arrested 18 people for aiding a Rs 547-crore cyber fraud.\"\n  },\n  {\n    \"article_id\": \"8e59657d872ac9d3\",\n    \"is_crime\": \"no\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"\",\n    \"reason\": \"Analysis piece on Ponzi frauds in Telangana, not a specific crime incident.\"\n  },\n  {\n    \"article_id\": \"e6691c06a8fba03d\",\n    \"is_crime\": \"no\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"\",\n    \"reason\": \"Reports a Hyderabad conference and cybercrime statistics, not a specific crime incident.\"\n  },\n  {\n    \"article_id\": \"23e095965993363c\",\n    \"is_crime\": \"no\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"\",\n    \"reason\": \"Court ruling upholding Telangana HC directions on arrests, not a specific incident.\"\n  },\n  {\n    \"article_id\": \"58b8f67703881207\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Economic, fraud & organised\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"ED arrests doctor involved in illegal surrogacy racket, child trafficking in Hyderabad\",\n    \"reason\": \"ED arrested a doctor in Hyderabad for an illegal surrogacy and trafficking racket.\"\n  },\n  {\n    \"article_id\": \"f540af7feb0d1e59\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Property crime\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Nepali gang held for Rs 1.3 crore robbery in Hyderabad\",\n    \"reason\": \"Gang arrested for a Rs 1.3 crore robbery in Hyderabad; no violence mentioned.\"\n  },\n  {\n    \"article_id\": \"ae595c2ddb1c845b\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Rowdy sheeter Mohd Asad, seven associates arrested for attempt to murder\",\n    \"reason\": \"Eight people arrested in Hyderabad for attempt to murder.\"\n  }\n]\n"
+    }
+   ]
+  },
+  {
+   "tag": "passA_agent2",
+   "article_ids": [
+    "0f4ce5abc40fdd00",
+    "5a23fb848a1bb3cf",
+    "7f8122629f9a0733",
+    "e1fdafba268c272d",
+    "120d1a817e2ccca0",
+    "aea81a81a9d03857",
+    "dfaa08491b83b2c5",
+    "e5cfdec10dff68ad",
+    "c2e074d6450df150",
+    "2a28a58df55d461c"
+   ],
+   "answers": [
+    {
+     "article_id": "0f4ce5abc40fdd00",
+     "is_crime": "yes",
+     "in_telangana": "no",
+     "category": "Narcotics & excise",
+     "locality": "Tatiyakula Gudem",
+     "district": "",
+     "incident_date": "2026-03-05",
+     "evidence_quote": "Police seize 598 kgs ganja worth ₹2.99 crore on AP-Telangana borders, two smugglers arrested",
+     "reason": "Jeelugumilli police seized 598 kg ganja and arrested two smugglers at Tatiyakula Gudem checkpost in Eluru, Andhra Pradesh."
+    },
+    {
+     "article_id": "5a23fb848a1bb3cf",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "Kukatpally",
+     "district": "Cyberabad",
+     "incident_date": "2026-03-16",
+     "evidence_quote": "1 crore hawala cash robbery case solved within 24 hours in Kukatpally",
+     "reason": "Assailants threw chilli powder in victims' eyes and robbed Rs 1 crore hawala cash in Kukatpally, Cyberabad."
+    },
+    {
+     "article_id": "7f8122629f9a0733",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Narcotics & excise",
+     "locality": "Julurupadu",
+     "district": "Bhadradri Kothagudem",
+     "incident_date": "2026-03-18",
+     "evidence_quote": "Three held for transporting 105 kg ganja from AP to Telangana",
+     "reason": "Three arrested with 105 kg ganja smuggled from AP into Julurupadu, Bhadradri Kothagudem district, Telangana."
+    },
+    {
+     "article_id": "e1fdafba268c272d",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Domestic & dowry",
+     "locality": "Madhapur",
+     "district": "Jagtial",
+     "incident_date": "2026-03-17",
+     "evidence_quote": "stabbed to death over 'Rs 5 lakh dowry demand'",
+     "reason": "Pregnant YouTuber stabbed to death by husband over Rs 5 lakh dowry demand in Madhapur, Jagtial."
+    },
+    {
+     "article_id": "120d1a817e2ccca0",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Sexual offences",
+     "locality": "Mominapur",
+     "district": "Narayanpet",
+     "incident_date": "",
+     "evidence_quote": "Two govt school teachers, headmaster arrested in POCSO case in Telangana",
+     "reason": "Teachers and headmaster arrested under POCSO Act for sexual assault and cover-up at Mominapur school, Narayanpet."
+    },
+    {
+     "article_id": "aea81a81a9d03857",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Domestic & dowry",
+     "locality": "Miyapur",
+     "district": "Cyberabad",
+     "incident_date": "2026-04-01",
+     "evidence_quote": "dies by suicide over 'dowry harassment'",
+     "reason": "Software engineer died by suicide over dowry harassment in Miyapur, Cyberabad; case booked against husband."
+    },
+    {
+     "article_id": "dfaa08491b83b2c5",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "Chandanagar",
+     "district": "Cyberabad",
+     "incident_date": "2025-08-12",
+     "evidence_quote": "Khazana Jewellery robbery in Hyderabad: PD Act invoked against accused",
+     "reason": "Cyberabad police invoked PD Act against five accused in the August 2025 Chandanagar Khazana Jewellery armed robbery."
+    },
+    {
+     "article_id": "e5cfdec10dff68ad",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "Punnelu",
+     "district": "Warangal",
+     "incident_date": "2026-04-01",
+     "evidence_quote": "Telangana businessman, 9 others held for murder of pregnan",
+     "reason": "Businessman and nine others arrested for murdering pregnant wife and two daughters at Punnelu, Warangal."
+    },
+    {
+     "article_id": "c2e074d6450df150",
+     "is_crime": "yes",
+     "in_telangana": "no",
+     "category": "Narcotics & excise",
+     "locality": "Nallur",
+     "district": "",
+     "incident_date": "2026-04-26",
+     "evidence_quote": "NCB, Telangana Police bust seizes 200 kg ganja; six arrested",
+     "reason": "NCB and Telangana Police seized 200 kg ganja and arrested six near Nallur Toll Plaza, Tamil Nadu."
+    },
+    {
+     "article_id": "2a28a58df55d461c",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Property crime",
+     "locality": "Mallepally",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Fake number plate racket busted in Hyderabad; stolen bike traced",
+     "reason": "Hyderabad Traffic Police busted fake number plate use in Mallepally and traced stolen bike to Musheerabad."
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "seconds": 579.2,
+     "errors": [],
+     "conversation_id": "95eff20f-96e7-419a-989b-00abb6b985c7",
+     "status": "SUCCESS",
+     "num_turns": 1,
+     "usage": {
+      "input_tokens": 79324,
+      "output_tokens": 13797,
+      "thinking_tokens": 10884,
+      "cache_read_tokens": 228164,
+      "total_tokens": 93121
+     },
+     "raw_response": "[\n  {\n    \"article_id\": \"0f4ce5abc40fdd00\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"no\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"Tatiyakula Gudem\",\n    \"district\": \"\",\n    \"incident_date\": \"2026-03-05\",\n    \"evidence_quote\": \"Police seize 598 kgs ganja worth ₹2.99 crore on AP-Telangana borders, two smugglers arrested\",\n    \"reason\": \"Jeelugumilli police seized 598 kg ganja and arrested two smugglers at Tatiyakula Gudem checkpost in Eluru, Andhra Pradesh.\"\n  },\n  {\n    \"article_id\": \"5a23fb848a1bb3cf\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"Kukatpally\",\n    \"district\": \"Cyberabad\",\n    \"incident_date\": \"2026-03-16\",\n    \"evidence_quote\": \"1 crore hawala cash robbery case solved within 24 hours in Kukatpally\",\n    \"reason\": \"Assailants threw chilli powder in victims' eyes and robbed Rs 1 crore hawala cash in Kukatpally, Cyberabad.\"\n  },\n  {\n    \"article_id\": \"7f8122629f9a0733\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"Julurupadu\",\n    \"district\": \"Bhadradri Kothagudem\",\n    \"incident_date\": \"2026-03-18\",\n    \"evidence_quote\": \"Three held for transporting 105 kg ganja from AP to Telangana\",\n    \"reason\": \"Three arrested with 105 kg ganja smuggled from AP into Julurupadu, Bhadradri Kothagudem district, Telangana.\"\n  },\n  {\n    \"article_id\": \"e1fdafba268c272d\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Domestic & dowry\",\n    \"locality\": \"Madhapur\",\n    \"district\": \"Jagtial\",\n    \"incident_date\": \"2026-03-17\",\n    \"evidence_quote\": \"stabbed to death over 'Rs 5 lakh dowry demand'\",\n    \"reason\": \"Pregnant YouTuber stabbed to death by husband over Rs 5 lakh dowry demand in Madhapur, Jagtial.\"\n  },\n  {\n    \"article_id\": \"120d1a817e2ccca0\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Sexual offences\",\n    \"locality\": \"Mominapur\",\n    \"district\": \"Narayanpet\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Two govt school teachers, headmaster arrested in POCSO case in Telangana\",\n    \"reason\": \"Teachers and headmaster arrested under POCSO Act for sexual assault and cover-up at Mominapur school, Narayanpet.\"\n  },\n  {\n    \"article_id\": \"aea81a81a9d03857\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Domestic & dowry\",\n    \"locality\": \"Miyapur\",\n    \"district\": \"Cyberabad\",\n    \"incident_date\": \"2026-04-01\",\n    \"evidence_quote\": \"dies by suicide over 'dowry harassment'\",\n    \"reason\": \"Software engineer died by suicide over dowry harassment in Miyapur, Cyberabad; case booked against husband.\"\n  },\n  {\n    \"article_id\": \"dfaa08491b83b2c5\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"Chandanagar\",\n    \"district\": \"Cyberabad\",\n    \"incident_date\": \"2025-08-12\",\n    \"evidence_quote\": \"Khazana Jewellery robbery in Hyderabad: PD Act invoked against accused\",\n    \"reason\": \"Cyberabad police invoked PD Act against five accused in the August 2025 Chandanagar Khazana Jewellery armed robbery.\"\n  },\n  {\n    \"article_id\": \"e5cfdec10dff68ad\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"Punnelu\",\n    \"district\": \"Warangal\",\n    \"incident_date\": \"2026-04-01\",\n    \"evidence_quote\": \"Telangana businessman, 9 others held for murder of pregnan\",\n    \"reason\": \"Businessman and nine others arrested for murdering pregnant wife and two daughters at Punnelu, Warangal.\"\n  },\n  {\n    \"article_id\": \"c2e074d6450df150\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"no\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"Nallur\",\n    \"district\": \"\",\n    \"incident_date\": \"2026-04-26\",\n    \"evidence_quote\": \"NCB, Telangana Police bust seizes 200 kg ganja; six arrested\",\n    \"reason\": \"NCB and Telangana Police seized 200 kg ganja and arrested six near Nallur Toll Plaza, Tamil Nadu.\"\n  },\n  {\n    \"article_id\": \"2a28a58df55d461c\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Property crime\",\n    \"locality\": \"Mallepally\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Fake number plate racket busted in Hyderabad; stolen bike traced\",\n    \"reason\": \"Hyderabad Traffic Police busted fake number plate use in Mallepally and traced stolen bike to Musheerabad.\"\n  }\n]\n"
+    }
+   ]
+  },
+  {
+   "tag": "passA_agent3",
+   "article_ids": [
+    "3e71fdc2394ef2b1",
+    "8a5ec77c80c99d07",
+    "aa6ef6d63e27570c",
+    "eb8b1dc2395bb509",
+    "06c1965a21b70b08",
+    "2d561e49079efbf0",
+    "5ceac3ec28b2fb73",
+    "6cc0f1d5505e89f6",
+    "c3d5bc91adcf515a",
+    "64c130ac006445ed"
+   ],
+   "answers": [
+    {
+     "article_id": "3e71fdc2394ef2b1",
+     "is_crime": "no",
+     "in_telangana": "",
+     "category": "",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "",
+     "reason": "Political statement by KTR mocking rival parties over an existing POCSO case, not a specific crime report."
+    },
+    {
+     "article_id": "8a5ec77c80c99d07",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Sexual offences",
+     "locality": "Petbasheerabad",
+     "district": "Cyberabad",
+     "incident_date": "",
+     "evidence_quote": "Bageerath POCSO case: FIR reveals shocking details",
+     "reason": "Reports FIR details of sexual abuse in a POCSO case registered at Petbasheerabad under Cyberabad police."
+    },
+    {
+     "article_id": "aa6ef6d63e27570c",
+     "is_crime": "yes",
+     "in_telangana": "no",
+     "category": "Cyber crime",
+     "locality": "Ernakulam",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "Rs 25-crore cyber fraud case",
+     "reason": "Online trading cyber fraud of Rs 25 crore occurred in Kerala, involving suspects from Hyderabad."
+    },
+    {
+     "article_id": "eb8b1dc2395bb509",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "Masab Tank",
+     "district": "Hyderabad",
+     "incident_date": "2026-05-23",
+     "evidence_quote": "Lawyer probing waqf land encroachment run over by SUV in Hyderabad, murder suspected",
+     "reason": "Targeted fatal SUV attack on a lawyer probing waqf land encroachment in Masab Tank, Hyderabad."
+    },
+    {
+     "article_id": "06c1965a21b70b08",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "Yakutpura",
+     "district": "Hyderabad",
+     "incident_date": "2026-05-24",
+     "evidence_quote": "Bakery worker stabbed to death by his brother, aide in Hyderabad",
+     "reason": "Bakery worker allegedly stabbed to death by his brother and aide in Yakutpura, Hyderabad."
+    },
+    {
+     "article_id": "2d561e49079efbf0",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Property crime",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "2026-06-02",
+     "evidence_quote": "Chain snatcher wanted in over 180 cases arrested in Hyderabad",
+     "reason": "Arrest of a wanted chain snatcher in Hyderabad linked to over 180 theft cases."
+    },
+    {
+     "article_id": "5ceac3ec28b2fb73",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "Kishan Bagh",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Woman, 28, Found Dead At Home In Hyderabad, Allegedly Stabbed By Husband",
+     "reason": "Woman allegedly stabbed to death by her husband at home in Kishan Bagh, Hyderabad."
+    },
+    {
+     "article_id": "6cc0f1d5505e89f6",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Narcotics & excise",
+     "locality": "Chandra Naik Thanda",
+     "district": "Cyberabad",
+     "incident_date": "2026-06-13",
+     "evidence_quote": "Drug peddler arrested with MDMA and OG Kush in Madhapur",
+     "reason": "Arrest of a drug peddler with MDMA and OG Kush in Chandra Naik Thanda, Madhapur."
+    },
+    {
+     "article_id": "c3d5bc91adcf515a",
+     "is_crime": "no",
+     "in_telangana": "yes",
+     "category": "",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "",
+     "reason": "Aggregate cyber fraud statistics and awareness drive for Telangana doctors, not a specific crime incident."
+    },
+    {
+     "article_id": "64c130ac006445ed",
+     "is_crime": "no",
+     "in_telangana": "",
+     "category": "",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "",
+     "reason": "Political allegation by BRS accusing rival parties of shielding a POCSO accused, not a crime incident."
+    }
+   ],
+   "attempts": [
+    {
+     "stdout_tail": "{\"conversation_id\":\"aef36f16-57b8-47f9-98da-c790be778ae9\",\"status\":\"SUCCESS\",\"response\":\"\",\"duration_seconds\":122.8458805,\"num_turns\":1,\"usage\":{\"input_tokens\":38325,\"output_tokens\":9837,\"thinking_tokens\":9636,\"cache_read_tokens\":0,\"total_tokens\":48162},\"denied_actions\":[{\"action\":\"command\",\"display_name\":\"Bash\"}]}\n",
+     "stderr_tail": "jetski: no output produced — a tool required the \"command\" permission that headless mode cannot prompt for, so it was auto-denied. Add an allow-rule under permissions.allow in settings.json (e.g. command(<target>)). Alternatively, re-run with --dangerously-skip-permissions to auto-approve all tools.\n",
+     "attempt": 1,
+     "seconds": 169.7,
+     "errors": [
+      "ValueError: no JSON array in response"
+     ],
+     "conversation_id": null,
+     "status": null,
+     "num_turns": null,
+     "usage": null,
+     "raw_response": null
+    },
+    {
+     "stdout_tail": null,
+     "stderr_tail": null,
+     "attempt": 2,
+     "seconds": 262.9,
+     "errors": [],
+     "conversation_id": "0be2fb9c-5a66-48f8-9d20-64f1b6d964a8",
+     "status": "SUCCESS",
+     "num_turns": 1,
+     "usage": {
+      "input_tokens": 88799,
+      "output_tokens": 17402,
+      "thinking_tokens": 14763,
+      "cache_read_tokens": 567842,
+      "total_tokens": 106201
+     },
+     "raw_response": "[\n  {\n    \"article_id\": \"3e71fdc2394ef2b1\",\n    \"is_crime\": \"no\",\n    \"in_telangana\": \"\",\n    \"category\": \"\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"\",\n    \"reason\": \"Political statement by KTR mocking rival parties over an existing POCSO case, not a specific crime report.\"\n  },\n  {\n    \"article_id\": \"8a5ec77c80c99d07\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Sexual offences\",\n    \"locality\": \"Petbasheerabad\",\n    \"district\": \"Cyberabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Bageerath POCSO case: FIR reveals shocking details\",\n    \"reason\": \"Reports FIR details of sexual abuse in a POCSO case registered at Petbasheerabad under Cyberabad police.\"\n  },\n  {\n    \"article_id\": \"aa6ef6d63e27570c\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"no\",\n    \"category\": \"Cyber crime\",\n    \"locality\": \"Ernakulam\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Rs 25-crore cyber fraud case\",\n    \"reason\": \"Online trading cyber fraud of Rs 25 crore occurred in Kerala, involving suspects from Hyderabad.\"\n  },\n  {\n    \"article_id\": \"eb8b1dc2395bb509\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"Masab Tank\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"2026-05-23\",\n    \"evidence_quote\": \"Lawyer probing waqf land encroachment run over by SUV in Hyderabad, murder suspected\",\n    \"reason\": \"Targeted fatal SUV attack on a lawyer probing waqf land encroachment in Masab Tank, Hyderabad.\"\n  },\n  {\n    \"article_id\": \"06c1965a21b70b08\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"Yakutpura\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"2026-05-24\",\n    \"evidence_quote\": \"Bakery worker stabbed to death by his brother, aide in Hyderabad\",\n    \"reason\": \"Bakery worker allegedly stabbed to death by his brother and aide in Yakutpura, Hyderabad.\"\n  },\n  {\n    \"article_id\": \"2d561e49079efbf0\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Property crime\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"2026-06-02\",\n    \"evidence_quote\": \"Chain snatcher wanted in over 180 cases arrested in Hyderabad\",\n    \"reason\": \"Arrest of a wanted chain snatcher in Hyderabad linked to over 180 theft cases.\"\n  },\n  {\n    \"article_id\": \"5ceac3ec28b2fb73\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"Kishan Bagh\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Woman, 28, Found Dead At Home In Hyderabad, Allegedly Stabbed By Husband\",\n    \"reason\": \"Woman allegedly stabbed to death by her husband at home in Kishan Bagh, Hyderabad.\"\n  },\n  {\n    \"article_id\": \"6cc0f1d5505e89f6\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"Chandra Naik Thanda\",\n    \"district\": \"Cyberabad\",\n    \"incident_date\": \"2026-06-13\",\n    \"evidence_quote\": \"Drug peddler arrested with MDMA and OG Kush in Madhapur\",\n    \"reason\": \"Arrest of a drug peddler with MDMA and OG Kush in Chandra Naik Thanda, Madhapur.\"\n  },\n  {\n    \"article_id\": \"c3d5bc91adcf515a\",\n    \"is_crime\": \"no\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"\",\n    \"reason\": \"Aggregate cyber fraud statistics and awareness drive for Telangana doctors, not a specific crime incident.\"\n  },\n  {\n    \"article_id\": \"64c130ac006445ed\",\n    \"is_crime\": \"no\",\n    \"in_telangana\": \"\",\n    \"category\": \"\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"\",\n    \"reason\": \"Political allegation by BRS accusing rival parties of shielding a POCSO accused, not a crime incident.\"\n  }\n]\n"
+    }
+   ]
+  },
+  {
+   "tag": "passA_agent4",
+   "article_ids": [
+    "26db591dcd312ec6",
+    "57fc2992c5af3565",
+    "1c2ec986d3f30648",
+    "594ae0478092ea8b",
+    "96f51cc49f0f4bff",
+    "083d142521180a26",
+    "62895bc23ea1fe03",
+    "c4c562ddb5063de2",
+    "da4bded1df30dbb1",
+    "2e34e89e9dc41ff3"
+   ],
+   "answers": [
+    {
+     "article_id": "26db591dcd312ec6",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Narcotics & excise",
+     "locality": "Khammam",
+     "district": "Khammam",
+     "incident_date": "",
+     "evidence_quote": "180 kg ganja worth Rs 90 lakh headed to Hyderabad seized in Khammam; one arrested",
+     "reason": "Seizure of 180 kg ganja and arrest in Khammam, Telangana."
+    },
+    {
+     "article_id": "57fc2992c5af3565",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Narcotics & excise",
+     "locality": "Hyderabad",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "EAGLE Force seizes 41 kg ganja, arrests three in Hyderabad",
+     "reason": "Seizure of 41 kg ganja and three arrests in Hyderabad."
+    },
+    {
+     "article_id": "1c2ec986d3f30648",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "Telangana POCSO accused, wanted for slaughtering 6 of 2 families, found dead after 60-hour manhunt",
+     "reason": "Telangana POCSO accused wanted for killing six people found dead."
+    },
+    {
+     "article_id": "594ae0478092ea8b",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Narcotics & excise",
+     "locality": "Hyderabad",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Hyderabad Task Force sleuths bust two hash oil rackets, seize contraband worth over ₹3 crore",
+     "reason": "Two hash oil rackets busted with contraband seized in Hyderabad."
+    },
+    {
+     "article_id": "96f51cc49f0f4bff",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Narcotics & excise",
+     "locality": "University of Hyderabad",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Former University of Hyderabad student held with ganja on campus",
+     "reason": "Former student arrested with ganja on University of Hyderabad campus."
+    },
+    {
+     "article_id": "083d142521180a26",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Cyber crime",
+     "locality": "Hyderabad",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Hyderabad CA duped of Rs 2 crore in stock investment scam",
+     "reason": "Hyderabad CA cheated of Rs 2 crore in stock investment scam."
+    },
+    {
+     "article_id": "62895bc23ea1fe03",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Narcotics & excise",
+     "locality": "Hyderabad",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Six arrested in interstate hashish oil supply network case in Hyderabad",
+     "reason": "Six arrested in hashish oil supply network case in Hyderabad."
+    },
+    {
+     "article_id": "c4c562ddb5063de2",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Narcotics & excise",
+     "locality": "Nacharam",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Four arrested with 3.270 kg ganja in Hyderabad’s Nacharam",
+     "reason": "Four arrested with 3.270 kg ganja in Hyderabad's Nacharam."
+    },
+    {
+     "article_id": "da4bded1df30dbb1",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Property crime",
+     "locality": "Hyderabad",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Man arrested for stealing laptops from study halls in Hyderabad",
+     "reason": "Man arrested in Hyderabad for stealing laptops from study halls."
+    },
+    {
+     "article_id": "2e34e89e9dc41ff3",
+     "is_crime": "yes",
+     "in_telangana": "no",
+     "category": "Sexual offences",
+     "locality": "Bengaluru",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "Bengaluru radiologist booked for alleged rape of woman employee",
+     "reason": "Rape case booked against radiologist in Bengaluru, outside Telangana."
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "seconds": 421.4,
+     "errors": [],
+     "conversation_id": "9fd92c02-f5d9-4918-9802-bc9c91559324",
+     "status": "SUCCESS",
+     "num_turns": 1,
+     "usage": {
+      "input_tokens": 37672,
+      "output_tokens": 9135,
+      "thinking_tokens": 7838,
+      "cache_read_tokens": 0,
+      "total_tokens": 46807
+     },
+     "raw_response": "[\n  {\n    \"article_id\": \"26db591dcd312ec6\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"Khammam\",\n    \"district\": \"Khammam\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"180 kg ganja worth Rs 90 lakh headed to Hyderabad seized in Khammam; one arrested\",\n    \"reason\": \"Seizure of 180 kg ganja and arrest in Khammam, Telangana.\"\n  },\n  {\n    \"article_id\": \"57fc2992c5af3565\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"Hyderabad\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"EAGLE Force seizes 41 kg ganja, arrests three in Hyderabad\",\n    \"reason\": \"Seizure of 41 kg ganja and three arrests in Hyderabad.\"\n  },\n  {\n    \"article_id\": \"1c2ec986d3f30648\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Telangana POCSO accused, wanted for slaughtering 6 of 2 families, found dead after 60-hour manhunt\",\n    \"reason\": \"Telangana POCSO accused wanted for killing six people found dead.\"\n  },\n  {\n    \"article_id\": \"594ae0478092ea8b\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"Hyderabad\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Hyderabad Task Force sleuths bust two hash oil rackets, seize contraband worth over ₹3 crore\",\n    \"reason\": \"Two hash oil rackets busted with contraband seized in Hyderabad.\"\n  },\n  {\n    \"article_id\": \"96f51cc49f0f4bff\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"University of Hyderabad\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Former University of Hyderabad student held with ganja on campus\",\n    \"reason\": \"Former student arrested with ganja on University of Hyderabad campus.\"\n  },\n  {\n    \"article_id\": \"083d142521180a26\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Cyber crime\",\n    \"locality\": \"Hyderabad\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Hyderabad CA duped of Rs 2 crore in stock investment scam\",\n    \"reason\": \"Hyderabad CA cheated of Rs 2 crore in stock investment scam.\"\n  },\n  {\n    \"article_id\": \"62895bc23ea1fe03\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"Hyderabad\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Six arrested in interstate hashish oil supply network case in Hyderabad\",\n    \"reason\": \"Six arrested in hashish oil supply network case in Hyderabad.\"\n  },\n  {\n    \"article_id\": \"c4c562ddb5063de2\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"Nacharam\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Four arrested with 3.270 kg ganja in Hyderabad’s Nacharam\",\n    \"reason\": \"Four arrested with 3.270 kg ganja in Hyderabad's Nacharam.\"\n  },\n  {\n    \"article_id\": \"da4bded1df30dbb1\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Property crime\",\n    \"locality\": \"Hyderabad\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Man arrested for stealing laptops from study halls in Hyderabad\",\n    \"reason\": \"Man arrested in Hyderabad for stealing laptops from study halls.\"\n  },\n  {\n    \"article_id\": \"2e34e89e9dc41ff3\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"no\",\n    \"category\": \"Sexual offences\",\n    \"locality\": \"Bengaluru\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Bengaluru radiologist booked for alleged rape of woman employee\",\n    \"reason\": \"Rape case booked against radiologist in Bengaluru, outside Telangana.\"\n  }\n]\n"
+    }
+   ]
+  },
+  {
+   "tag": "passA_agent5",
+   "article_ids": [
+    "67b6912ca57ea6ab",
+    "5a27e40db4c00606",
+    "2cd7c604fbba6c66",
+    "a49ec412389434c6",
+    "69b46a13f0a176b1",
+    "1ea4e464177f9695",
+    "5d5af21af38ca819",
+    "7195dd746505ca26",
+    "6149b2454f8106f9",
+    "6e3004d239e6ca52"
+   ],
+   "answers": [
+    {
+     "article_id": "67b6912ca57ea6ab",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Nine arrested in Hyderabad rowdy-sheeter Nayeem murder case",
+     "reason": "Reports arrest of nine people in a murder case in Hyderabad."
+    },
+    {
+     "article_id": "5a27e40db4c00606",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Narcotics & excise",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "28 kg ganja seized in Hyderabad; 2 women among three held",
+     "reason": "Reports seizure of 28 kg ganja and three arrests in Hyderabad."
+    },
+    {
+     "article_id": "2cd7c604fbba6c66",
+     "is_crime": "no",
+     "in_telangana": "yes",
+     "category": "",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "",
+     "reason": "Awareness march for cyber safety in Hyderabad, not a specific crime incident."
+    },
+    {
+     "article_id": "a49ec412389434c6",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "",
+     "district": "Jayashankar Bhupalpally",
+     "incident_date": "",
+     "evidence_quote": "Woman Hires Lover to Kill Husband, Three Arrested",
+     "reason": "Reports arrest of three people for killing husband in Jayashankar Bhupalpally."
+    },
+    {
+     "article_id": "69b46a13f0a176b1",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Sexual offences",
+     "locality": "Jubilee Hills",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Woman Assaulted at Isolated Place in Jubilee Hills",
+     "reason": "Reports sexual assault of a woman in Jubilee Hills, Hyderabad."
+    },
+    {
+     "article_id": "1ea4e464177f9695",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Public order & security",
+     "locality": "Shamshabad",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Chennai man arrested for bomb threat calls to Hyderabad airport",
+     "reason": "Reports arrest of a man for bomb threat calls to Hyderabad airport."
+    },
+    {
+     "article_id": "5d5af21af38ca819",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Narcotics & excise",
+     "locality": "Patancheru",
+     "district": "Sangareddy",
+     "incident_date": "",
+     "evidence_quote": "EAGLE Force seizes 1.15 kg of ganja at dairy farm in Patancheru",
+     "reason": "Reports seizure of 1.15 kg of ganja in Patancheru."
+    },
+    {
+     "article_id": "7195dd746505ca26",
+     "is_crime": "no",
+     "in_telangana": "",
+     "category": "",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "",
+     "reason": "Editorial opinion piece on digital fraud accountability, not a specific crime incident."
+    },
+    {
+     "article_id": "6149b2454f8106f9",
+     "is_crime": "no",
+     "in_telangana": "yes",
+     "category": "",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "",
+     "reason": "High Court legal ruling on procedural lapse in out-of-state arrest, not a crime incident."
+    },
+    {
+     "article_id": "6e3004d239e6ca52",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "Umri",
+     "district": "Adilabad",
+     "incident_date": "2026-11-24",
+     "evidence_quote": "an 18-year-old woman was allegedly strangled to death by her father",
+     "reason": "Reports arrest of father for allegedly strangling daughter to death in Adilabad."
+    }
+   ],
+   "attempts": [
+    {
+     "stdout_tail": null,
+     "stderr_tail": null,
+     "attempt": 1,
+     "seconds": 169.1,
+     "errors": [],
+     "conversation_id": "76e9f0d8-aff4-4128-983a-aaadd5648f69",
+     "status": "SUCCESS",
+     "num_turns": 1,
+     "usage": {
+      "input_tokens": 54515,
+      "output_tokens": 16259,
+      "thinking_tokens": 14772,
+      "cache_read_tokens": 180127,
+      "total_tokens": 70774
+     },
+     "raw_response": "[\n  {\n    \"article_id\": \"67b6912ca57ea6ab\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Nine arrested in Hyderabad rowdy-sheeter Nayeem murder case\",\n    \"reason\": \"Reports arrest of nine people in a murder case in Hyderabad.\"\n  },\n  {\n    \"article_id\": \"5a27e40db4c00606\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"28 kg ganja seized in Hyderabad; 2 women among three held\",\n    \"reason\": \"Reports seizure of 28 kg ganja and three arrests in Hyderabad.\"\n  },\n  {\n    \"article_id\": \"2cd7c604fbba6c66\",\n    \"is_crime\": \"no\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"\",\n    \"reason\": \"Awareness march for cyber safety in Hyderabad, not a specific crime incident.\"\n  },\n  {\n    \"article_id\": \"a49ec412389434c6\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"\",\n    \"district\": \"Jayashankar Bhupalpally\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Woman Hires Lover to Kill Husband, Three Arrested\",\n    \"reason\": \"Reports arrest of three people for killing husband in Jayashankar Bhupalpally.\"\n  },\n  {\n    \"article_id\": \"69b46a13f0a176b1\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Sexual offences\",\n    \"locality\": \"Jubilee Hills\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Woman Assaulted at Isolated Place in Jubilee Hills\",\n    \"reason\": \"Reports sexual assault of a woman in Jubilee Hills, Hyderabad.\"\n  },\n  {\n    \"article_id\": \"1ea4e464177f9695\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Public order & security\",\n    \"locality\": \"Shamshabad\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Chennai man arrested for bomb threat calls to Hyderabad airport\",\n    \"reason\": \"Reports arrest of a man for bomb threat calls to Hyderabad airport.\"\n  },\n  {\n    \"article_id\": \"5d5af21af38ca819\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"Patancheru\",\n    \"district\": \"Sangareddy\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"EAGLE Force seizes 1.15 kg of ganja at dairy farm in Patancheru\",\n    \"reason\": \"Reports seizure of 1.15 kg of ganja in Patancheru.\"\n  },\n  {\n    \"article_id\": \"7195dd746505ca26\",\n    \"is_crime\": \"no\",\n    \"in_telangana\": \"\",\n    \"category\": \"\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"\",\n    \"reason\": \"Editorial opinion piece on digital fraud accountability, not a specific crime incident.\"\n  },\n  {\n    \"article_id\": \"6149b2454f8106f9\",\n    \"is_crime\": \"no\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"\",\n    \"reason\": \"High Court legal ruling on procedural lapse in out-of-state arrest, not a crime incident.\"\n  },\n  {\n    \"article_id\": \"6e3004d239e6ca52\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"Umri\",\n    \"district\": \"Adilabad\",\n    \"incident_date\": \"2026-11-24\",\n    \"evidence_quote\": \"an 18-year-old woman was allegedly strangled to death by her father\",\n    \"reason\": \"Reports arrest of father for allegedly strangling daughter to death in Adilabad.\"\n  }\n]\n"
+    }
+   ]
+  },
+  {
+   "tag": "passB_agent1",
+   "article_ids": [
+    "fbd5d19de1776676",
+    "acab09342cc4c302",
+    "538cd26c7a76d10d",
+    "7883433f449f6126",
+    "8e59657d872ac9d3",
+    "e6691c06a8fba03d",
+    "23e095965993363c",
+    "58b8f67703881207",
+    "f540af7feb0d1e59",
+    "ae595c2ddb1c845b"
+   ],
+   "answers": [
+    {
+     "article_id": "fbd5d19de1776676",
+     "is_crime": "no",
+     "in_telangana": "yes",
+     "category": "",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "",
+     "reason": "Policy statement by Hyderabad police commissioner on food adulteration penalties, not a specific crime incident."
+    },
+    {
+     "article_id": "acab09342cc4c302",
+     "is_crime": "yes",
+     "in_telangana": "no",
+     "category": "Violent & bodily harm",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "Hyderabad woman’s murder in US",
+     "reason": "Reports the murder of a Hyderabad woman in the US; occurred outside Telangana."
+    },
+    {
+     "article_id": "538cd26c7a76d10d",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Unclassified",
+     "locality": "Saroornagar",
+     "district": "Hyderabad",
+     "incident_date": "2026-01-02",
+     "evidence_quote": "FIR Registered for Running Over and Crushing a Puppy to Death",
+     "reason": "FIR registered under BNS Section 325 in Hyderabad for running over and killing a puppy."
+    },
+    {
+     "article_id": "7883433f449f6126",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Cyber crime",
+     "locality": "",
+     "district": "Khammam",
+     "incident_date": "",
+     "evidence_quote": "Khammam Police Arrest 18 For Aiding Rs547-cr Cyber Fraud",
+     "reason": "Khammam police arrested 18 people for aiding a Rs 547-crore cyber fraud."
+    },
+    {
+     "article_id": "8e59657d872ac9d3",
+     "is_crime": "no",
+     "in_telangana": "yes",
+     "category": "",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "",
+     "reason": "Analytical feature explaining how Ponzi fraud networks operate in Telangana rather than a specific crime incident."
+    },
+    {
+     "article_id": "e6691c06a8fba03d",
+     "is_crime": "no",
+     "in_telangana": "yes",
+     "category": "",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "",
+     "reason": "Reports Hyderabad hosting the SHIELD 2026 conference and cybercrime statistics, not a specific crime incident."
+    },
+    {
+     "article_id": "23e095965993363c",
+     "is_crime": "no",
+     "in_telangana": "yes",
+     "category": "",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "",
+     "reason": "Supreme Court ruling upholding Telangana High Court directions on social media arrests, not a specific crime incident."
+    },
+    {
+     "article_id": "58b8f67703881207",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Economic, fraud & organised",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "ED arrests doctor involved in illegal surrogacy racket, child trafficking in Hyderabad",
+     "reason": "ED arrested a Hyderabad doctor under PMLA for an illegal surrogacy and child trafficking racket."
+    },
+    {
+     "article_id": "f540af7feb0d1e59",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "Nandagiri Hills",
+     "district": "Hyderabad",
+     "incident_date": "2026-02-05",
+     "evidence_quote": "Nepali gang held for Rs 1.3 crore robbery in Hyderabad",
+     "reason": "Gang arrested in Hyderabad for drugging staff and robbing Rs 1.3 crore in valuables."
+    },
+    {
+     "article_id": "ae595c2ddb1c845b",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Rowdy sheeter Mohd Asad, seven associates arrested for attempt to murder",
+     "reason": "Police arrested rowdy sheeter Mohd Asad and seven associates in Hyderabad for attempt to murder."
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "seconds": 453.6,
+     "errors": [],
+     "conversation_id": "f1bcc59b-8d55-4fea-b415-baf7bd8a294e",
+     "status": "SUCCESS",
+     "num_turns": 1,
+     "usage": {
+      "input_tokens": 48042,
+      "output_tokens": 14633,
+      "thinking_tokens": 13233,
+      "cache_read_tokens": 38008,
+      "total_tokens": 62675
+     },
+     "raw_response": "[\n  {\n    \"article_id\": \"fbd5d19de1776676\",\n    \"is_crime\": \"no\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"\",\n    \"reason\": \"Policy statement by Hyderabad police commissioner on food adulteration penalties, not a specific crime incident.\"\n  },\n  {\n    \"article_id\": \"acab09342cc4c302\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"no\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Hyderabad woman’s murder in US\",\n    \"reason\": \"Reports the murder of a Hyderabad woman in the US; occurred outside Telangana.\"\n  },\n  {\n    \"article_id\": \"538cd26c7a76d10d\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Unclassified\",\n    \"locality\": \"Saroornagar\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"2026-01-02\",\n    \"evidence_quote\": \"FIR Registered for Running Over and Crushing a Puppy to Death\",\n    \"reason\": \"FIR registered under BNS Section 325 in Hyderabad for running over and killing a puppy.\"\n  },\n  {\n    \"article_id\": \"7883433f449f6126\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Cyber crime\",\n    \"locality\": \"\",\n    \"district\": \"Khammam\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Khammam Police Arrest 18 For Aiding Rs547-cr Cyber Fraud\",\n    \"reason\": \"Khammam police arrested 18 people for aiding a Rs 547-crore cyber fraud.\"\n  },\n  {\n    \"article_id\": \"8e59657d872ac9d3\",\n    \"is_crime\": \"no\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"\",\n    \"reason\": \"Analytical feature explaining how Ponzi fraud networks operate in Telangana rather than a specific crime incident.\"\n  },\n  {\n    \"article_id\": \"e6691c06a8fba03d\",\n    \"is_crime\": \"no\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"\",\n    \"reason\": \"Reports Hyderabad hosting the SHIELD 2026 conference and cybercrime statistics, not a specific crime incident.\"\n  },\n  {\n    \"article_id\": \"23e095965993363c\",\n    \"is_crime\": \"no\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"\",\n    \"reason\": \"Supreme Court ruling upholding Telangana High Court directions on social media arrests, not a specific crime incident.\"\n  },\n  {\n    \"article_id\": \"58b8f67703881207\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Economic, fraud & organised\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"ED arrests doctor involved in illegal surrogacy racket, child trafficking in Hyderabad\",\n    \"reason\": \"ED arrested a Hyderabad doctor under PMLA for an illegal surrogacy and child trafficking racket.\"\n  },\n  {\n    \"article_id\": \"f540af7feb0d1e59\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"Nandagiri Hills\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"2026-02-05\",\n    \"evidence_quote\": \"Nepali gang held for Rs 1.3 crore robbery in Hyderabad\",\n    \"reason\": \"Gang arrested in Hyderabad for drugging staff and robbing Rs 1.3 crore in valuables.\"\n  },\n  {\n    \"article_id\": \"ae595c2ddb1c845b\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Rowdy sheeter Mohd Asad, seven associates arrested for attempt to murder\",\n    \"reason\": \"Police arrested rowdy sheeter Mohd Asad and seven associates in Hyderabad for attempt to murder.\"\n  }\n]\n"
+    }
+   ]
+  },
+  {
+   "tag": "passB_agent2",
+   "article_ids": [
+    "0f4ce5abc40fdd00",
+    "5a23fb848a1bb3cf",
+    "7f8122629f9a0733",
+    "e1fdafba268c272d",
+    "120d1a817e2ccca0",
+    "aea81a81a9d03857",
+    "dfaa08491b83b2c5",
+    "e5cfdec10dff68ad",
+    "c2e074d6450df150",
+    "2a28a58df55d461c"
+   ],
+   "answers": [
+    {
+     "article_id": "0f4ce5abc40fdd00",
+     "is_crime": "yes",
+     "in_telangana": "no",
+     "category": "Narcotics & excise",
+     "locality": "Jeelugumilli",
+     "district": "",
+     "incident_date": "2026-03-05",
+     "evidence_quote": "Police seize 598 kgs ganja worth ₹2.99 crore on AP-Telangana borders, two smugglers arrested",
+     "reason": "Jeelugumilli police in Eluru district, AP seized 598 kg ganja at the border checkpost; outside Telangana."
+    },
+    {
+     "article_id": "5a23fb848a1bb3cf",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "Kukatpally",
+     "district": "Cyberabad",
+     "incident_date": "2026-03-16",
+     "evidence_quote": "1 crore hawala cash robbery case solved within 24 hours in Kukatpally",
+     "reason": "Assailants threw chilli powder at victims and robbed ₹1 crore cash in Kukatpally; Cyberabad police arrested four."
+    },
+    {
+     "article_id": "7f8122629f9a0733",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Narcotics & excise",
+     "locality": "Julurupadu",
+     "district": "Bhadradri Kothagudem",
+     "incident_date": "2026-03-18",
+     "evidence_quote": "Three held for transporting 105 kg ganja from AP to Telangana",
+     "reason": "Police intercepted two cars at Julurupadu in Bhadradri Kothagudem on March 18, seizing 105 kg ganja and arresting three."
+    },
+    {
+     "article_id": "e1fdafba268c272d",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Domestic & dowry",
+     "locality": "Madhapur",
+     "district": "Jagtial",
+     "incident_date": "2026-03-17",
+     "evidence_quote": "Pregnant Telangana YouTuber with 50K followers stabbed to death over 'Rs 5 lakh dowry demand'",
+     "reason": "Husband arrested for stabbing pregnant wife to death over ₹5 lakh dowry demand in Madhapur, Jagtial."
+    },
+    {
+     "article_id": "120d1a817e2ccca0",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Sexual offences",
+     "locality": "Maddur",
+     "district": "Narayanpet",
+     "incident_date": "2026-03-29",
+     "evidence_quote": "Two govt school teachers, headmaster arrested in POCSO case in Telangana",
+     "reason": "Narayanpet police arrested seven, including school staff, under POCSO Act in Maddur mandal for sexual assault and cover-up."
+    },
+    {
+     "article_id": "aea81a81a9d03857",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Domestic & dowry",
+     "locality": "Miyapur",
+     "district": "Cyberabad",
+     "incident_date": "2026-04-01",
+     "evidence_quote": "Hyderabad techie dies by suicide over 'dowry harassment'",
+     "reason": "Software engineer died by suicide in Miyapur on April 1; police booked husband for dowry harassment."
+    },
+    {
+     "article_id": "dfaa08491b83b2c5",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "Chandanagar",
+     "district": "Cyberabad",
+     "incident_date": "",
+     "evidence_quote": "Khazana Jewellery robbery in Hyderabad: PD Act invoked against accused",
+     "reason": "Cyberabad police invoked the PD Act against five accused in the armed Khazana Jewellery robbery in Chandanagar."
+    },
+    {
+     "article_id": "e5cfdec10dff68ad",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "Punnelu",
+     "district": "Warangal",
+     "incident_date": "2026-04-01",
+     "evidence_quote": "Telangana businessman, 9 others held for murder of pregnan",
+     "reason": "Warangal police arrested a businessman and nine others for murdering his pregnant wife and two daughters."
+    },
+    {
+     "article_id": "c2e074d6450df150",
+     "is_crime": "yes",
+     "in_telangana": "no",
+     "category": "Narcotics & excise",
+     "locality": "Nallur Toll Plaza",
+     "district": "",
+     "incident_date": "2026-04-26",
+     "evidence_quote": "NCB, Telangana Police bust seizes 200 kg ganja; six arrested",
+     "reason": "NCB and Telangana Police seized 200 kg ganja and arrested six at Nallur Toll Plaza near Chennai; not Telangana."
+    },
+    {
+     "article_id": "2a28a58df55d461c",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Property crime",
+     "locality": "Mallepally",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Fake number plate racket busted in Hyderabad; stolen bike traced",
+     "reason": "Hyderabad Traffic Police caught a Mallepally man using a fake number plate on a bike stolen in Musheerabad."
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "seconds": 467.3,
+     "errors": [
+      "JSONDecodeError: Expecting value: line 1 column 2 (char 1)"
+     ],
+     "conversation_id": null,
+     "status": null,
+     "num_turns": null,
+     "usage": null,
+     "raw_response": null
+    },
+    {
+     "attempt": 2,
+     "seconds": 402.2,
+     "errors": [],
+     "conversation_id": "1b3acfef-e439-4587-9ad7-543317ac45e4",
+     "status": "SUCCESS",
+     "num_turns": 1,
+     "usage": {
+      "input_tokens": 112063,
+      "output_tokens": 24196,
+      "thinking_tokens": 20219,
+      "cache_read_tokens": 432144,
+      "total_tokens": 136259
+     },
+     "raw_response": "[\n  {\n    \"article_id\": \"0f4ce5abc40fdd00\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"no\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"Jeelugumilli\",\n    \"district\": \"\",\n    \"incident_date\": \"2026-03-05\",\n    \"evidence_quote\": \"Police seize 598 kgs ganja worth ₹2.99 crore on AP-Telangana borders, two smugglers arrested\",\n    \"reason\": \"Jeelugumilli police in Eluru district, AP seized 598 kg ganja at the border checkpost; outside Telangana.\"\n  },\n  {\n    \"article_id\": \"5a23fb848a1bb3cf\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"Kukatpally\",\n    \"district\": \"Cyberabad\",\n    \"incident_date\": \"2026-03-16\",\n    \"evidence_quote\": \"1 crore hawala cash robbery case solved within 24 hours in Kukatpally\",\n    \"reason\": \"Assailants threw chilli powder at victims and robbed ₹1 crore cash in Kukatpally; Cyberabad police arrested four.\"\n  },\n  {\n    \"article_id\": \"7f8122629f9a0733\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"Julurupadu\",\n    \"district\": \"Bhadradri Kothagudem\",\n    \"incident_date\": \"2026-03-18\",\n    \"evidence_quote\": \"Three held for transporting 105 kg ganja from AP to Telangana\",\n    \"reason\": \"Police intercepted two cars at Julurupadu in Bhadradri Kothagudem on March 18, seizing 105 kg ganja and arresting three.\"\n  },\n  {\n    \"article_id\": \"e1fdafba268c272d\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Domestic & dowry\",\n    \"locality\": \"Madhapur\",\n    \"district\": \"Jagtial\",\n    \"incident_date\": \"2026-03-17\",\n    \"evidence_quote\": \"Pregnant Telangana YouTuber with 50K followers stabbed to death over 'Rs 5 lakh dowry demand'\",\n    \"reason\": \"Husband arrested for stabbing pregnant wife to death over ₹5 lakh dowry demand in Madhapur, Jagtial.\"\n  },\n  {\n    \"article_id\": \"120d1a817e2ccca0\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Sexual offences\",\n    \"locality\": \"Maddur\",\n    \"district\": \"Narayanpet\",\n    \"incident_date\": \"2026-03-29\",\n    \"evidence_quote\": \"Two govt school teachers, headmaster arrested in POCSO case in Telangana\",\n    \"reason\": \"Narayanpet police arrested seven, including school staff, under POCSO Act in Maddur mandal for sexual assault and cover-up.\"\n  },\n  {\n    \"article_id\": \"aea81a81a9d03857\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Domestic & dowry\",\n    \"locality\": \"Miyapur\",\n    \"district\": \"Cyberabad\",\n    \"incident_date\": \"2026-04-01\",\n    \"evidence_quote\": \"Hyderabad techie dies by suicide over 'dowry harassment'\",\n    \"reason\": \"Software engineer died by suicide in Miyapur on April 1; police booked husband for dowry harassment.\"\n  },\n  {\n    \"article_id\": \"dfaa08491b83b2c5\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"Chandanagar\",\n    \"district\": \"Cyberabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Khazana Jewellery robbery in Hyderabad: PD Act invoked against accused\",\n    \"reason\": \"Cyberabad police invoked the PD Act against five accused in the armed Khazana Jewellery robbery in Chandanagar.\"\n  },\n  {\n    \"article_id\": \"e5cfdec10dff68ad\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"Punnelu\",\n    \"district\": \"Warangal\",\n    \"incident_date\": \"2026-04-01\",\n    \"evidence_quote\": \"Telangana businessman, 9 others held for murder of pregnan\",\n    \"reason\": \"Warangal police arrested a businessman and nine others for murdering his pregnant wife and two daughters.\"\n  },\n  {\n    \"article_id\": \"c2e074d6450df150\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"no\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"Nallur Toll Plaza\",\n    \"district\": \"\",\n    \"incident_date\": \"2026-04-26\",\n    \"evidence_quote\": \"NCB, Telangana Police bust seizes 200 kg ganja; six arrested\",\n    \"reason\": \"NCB and Telangana Police seized 200 kg ganja and arrested six at Nallur Toll Plaza near Chennai; not Telangana.\"\n  },\n  {\n    \"article_id\": \"2a28a58df55d461c\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Property crime\",\n    \"locality\": \"Mallepally\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Fake number plate racket busted in Hyderabad; stolen bike traced\",\n    \"reason\": \"Hyderabad Traffic Police caught a Mallepally man using a fake number plate on a bike stolen in Musheerabad.\"\n  }\n]\n"
+    }
+   ]
+  },
+  {
+   "tag": "passB_agent3",
+   "article_ids": [
+    "3e71fdc2394ef2b1",
+    "8a5ec77c80c99d07",
+    "aa6ef6d63e27570c",
+    "eb8b1dc2395bb509",
+    "06c1965a21b70b08",
+    "2d561e49079efbf0",
+    "5ceac3ec28b2fb73",
+    "6cc0f1d5505e89f6",
+    "c3d5bc91adcf515a",
+    "64c130ac006445ed"
+   ],
+   "answers": [
+    {
+     "article_id": "3e71fdc2394ef2b1",
+     "is_crime": "no",
+     "in_telangana": "",
+     "category": "",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "",
+     "reason": "Reports political mockery by KTR over a POCSO case, not a specific crime incident."
+    },
+    {
+     "article_id": "8a5ec77c80c99d07",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Sexual offences",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "POCSO case: FIR reveals shocking details",
+     "reason": "Reports FIR details in a specific POCSO case covered by Telangana Today."
+    },
+    {
+     "article_id": "aa6ef6d63e27570c",
+     "is_crime": "yes",
+     "in_telangana": "no",
+     "category": "Cyber crime",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "Rs 25-crore cyber fraud case",
+     "reason": "Reports a Rs 25-crore cyber fraud case investigated by Kerala police involving Hyderabad residents."
+    },
+    {
+     "article_id": "eb8b1dc2395bb509",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "run over by SUV in Hyderabad, murder suspected",
+     "reason": "Reports a suspected murder where a lawyer was run over by an SUV in Hyderabad."
+    },
+    {
+     "article_id": "06c1965a21b70b08",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "stabbed to death by his brother, aide in Hyderabad",
+     "reason": "Reports a murder where a bakery worker was stabbed to death in Hyderabad."
+    },
+    {
+     "article_id": "2d561e49079efbf0",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Property crime",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Chain snatcher wanted in over 180 cases arrested in Hyderabad",
+     "reason": "Reports the arrest of a chain snatcher in Hyderabad."
+    },
+    {
+     "article_id": "5ceac3ec28b2fb73",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Found Dead At Home In Hyderabad, Allegedly Stabbed By Husband",
+     "reason": "Reports a woman's suspected murder by stabbing by her husband in Hyderabad."
+    },
+    {
+     "article_id": "6cc0f1d5505e89f6",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Narcotics & excise",
+     "locality": "Madhapur",
+     "district": "Cyberabad",
+     "incident_date": "",
+     "evidence_quote": "Drug peddler arrested with MDMA and OG Kush in Madhapur",
+     "reason": "Reports the arrest of a drug peddler with MDMA and OG Kush in Madhapur."
+    },
+    {
+     "article_id": "c3d5bc91adcf515a",
+     "is_crime": "no",
+     "in_telangana": "yes",
+     "category": "",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "",
+     "reason": "Reports aggregate cyber fraud statistics affecting 735 Telangana doctors, not a specific incident."
+    },
+    {
+     "article_id": "64c130ac006445ed",
+     "is_crime": "no",
+     "in_telangana": "",
+     "category": "",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "",
+     "reason": "Reports a political allegation by BRS against rival parties, not a specific crime incident."
+    }
+   ],
+   "attempts": [
+    {
+     "stdout_tail": "{\"conversation_id\":\"22437f62-caf2-4d39-b504-27433aae4c45\",\"status\":\"SUCCESS\",\"response\":\"I have created the implementation plan in [implementation_plan.md](file:///C:/Users/DELL/.gemini/antigravity-cli/brain/22437f62-caf2-4d39-b504-27433aae4c45/implementation_plan.md).\\n\\nBefore I proceed with labelling the 10 articles, please review the plan and clarify the open questions:\\n1. Should I look up the linked articles (via `search_web` / URLs) when `title` and `summary` lack `locality`, `district`, `incident_date`, or crime/location context, or label strictly from the provided text?\\n2. For non-crime articles (`is_crime: \\\"no\\\"`) that mention Telangana or Telangana locations/figures, should `in_telangana` be `\\\"\\\"` or `\\\"yes\\\"`?\\n3. Should `evidence_quote` always be copied verbatim from the provided `title`/`summary` fields (since `full_text` is empty)?\\n\\nPlease let me know your preferences and approve the plan to begin.\\n\",\"duration_seconds\":107.5783101,\"num_turns\":1,\"usage\":{\"input_tokens\":14433,\"output_tokens\":6791,\"thinking_tokens\":4897,\"cache_read_tokens\":68693,\"total_tokens\":21224}}\n",
+     "stderr_tail": "",
+     "attempt": 1,
+     "seconds": 144.1,
+     "errors": [
+      "JSONDecodeError: Expecting value: line 1 column 2 (char 1)"
+     ],
+     "conversation_id": null,
+     "status": null,
+     "num_turns": null,
+     "usage": null,
+     "raw_response": null
+    },
+    {
+     "stdout_tail": null,
+     "stderr_tail": null,
+     "attempt": 2,
+     "seconds": 124.9,
+     "errors": [],
+     "conversation_id": "96a13e04-5dab-483d-8047-5979a24c5264",
+     "status": "SUCCESS",
+     "num_turns": 1,
+     "usage": {
+      "input_tokens": 38331,
+      "output_tokens": 16327,
+      "thinking_tokens": 15130,
+      "cache_read_tokens": 0,
+      "total_tokens": 54658
+     },
+     "raw_response": "[\n  {\n    \"article_id\": \"3e71fdc2394ef2b1\",\n    \"is_crime\": \"no\",\n    \"in_telangana\": \"\",\n    \"category\": \"\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"\",\n    \"reason\": \"Reports political mockery by KTR over a POCSO case, not a specific crime incident.\"\n  },\n  {\n    \"article_id\": \"8a5ec77c80c99d07\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Sexual offences\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"POCSO case: FIR reveals shocking details\",\n    \"reason\": \"Reports FIR details in a specific POCSO case covered by Telangana Today.\"\n  },\n  {\n    \"article_id\": \"aa6ef6d63e27570c\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"no\",\n    \"category\": \"Cyber crime\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Rs 25-crore cyber fraud case\",\n    \"reason\": \"Reports a Rs 25-crore cyber fraud case investigated by Kerala police involving Hyderabad residents.\"\n  },\n  {\n    \"article_id\": \"eb8b1dc2395bb509\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"run over by SUV in Hyderabad, murder suspected\",\n    \"reason\": \"Reports a suspected murder where a lawyer was run over by an SUV in Hyderabad.\"\n  },\n  {\n    \"article_id\": \"06c1965a21b70b08\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"stabbed to death by his brother, aide in Hyderabad\",\n    \"reason\": \"Reports a murder where a bakery worker was stabbed to death in Hyderabad.\"\n  },\n  {\n    \"article_id\": \"2d561e49079efbf0\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Property crime\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Chain snatcher wanted in over 180 cases arrested in Hyderabad\",\n    \"reason\": \"Reports the arrest of a chain snatcher in Hyderabad.\"\n  },\n  {\n    \"article_id\": \"5ceac3ec28b2fb73\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Found Dead At Home In Hyderabad, Allegedly Stabbed By Husband\",\n    \"reason\": \"Reports a woman's suspected murder by stabbing by her husband in Hyderabad.\"\n  },\n  {\n    \"article_id\": \"6cc0f1d5505e89f6\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"Madhapur\",\n    \"district\": \"Cyberabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Drug peddler arrested with MDMA and OG Kush in Madhapur\",\n    \"reason\": \"Reports the arrest of a drug peddler with MDMA and OG Kush in Madhapur.\"\n  },\n  {\n    \"article_id\": \"c3d5bc91adcf515a\",\n    \"is_crime\": \"no\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"\",\n    \"reason\": \"Reports aggregate cyber fraud statistics affecting 735 Telangana doctors, not a specific incident.\"\n  },\n  {\n    \"article_id\": \"64c130ac006445ed\",\n    \"is_crime\": \"no\",\n    \"in_telangana\": \"\",\n    \"category\": \"\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"\",\n    \"reason\": \"Reports a political allegation by BRS against rival parties, not a specific crime incident.\"\n  }\n]\n"
+    }
+   ]
+  },
+  {
+   "tag": "passB_agent4",
+   "article_ids": [
+    "26db591dcd312ec6",
+    "57fc2992c5af3565",
+    "1c2ec986d3f30648",
+    "594ae0478092ea8b",
+    "96f51cc49f0f4bff",
+    "083d142521180a26",
+    "62895bc23ea1fe03",
+    "c4c562ddb5063de2",
+    "da4bded1df30dbb1",
+    "2e34e89e9dc41ff3"
+   ],
+   "answers": [
+    {
+     "article_id": "26db591dcd312ec6",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Narcotics & excise",
+     "locality": "",
+     "district": "Khammam",
+     "incident_date": "",
+     "evidence_quote": "180 kg ganja worth Rs 90 lakh headed to Hyderabad seized in Khammam; one arrested",
+     "reason": "Police seized 180 kg ganja in Khammam and arrested one person, a narcotics offence in Telangana."
+    },
+    {
+     "article_id": "57fc2992c5af3565",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Narcotics & excise",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "seizes 41 kg ganja, arrests three in Hyderabad",
+     "reason": "EAGLE Force seized 41 kg ganja and arrested three people in Hyderabad, Telangana."
+    },
+    {
+     "article_id": "1c2ec986d3f30648",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "Telangana POCSO accused, wanted for slaughtering 6 of 2 families, found dead after 60-hour manhunt",
+     "reason": "Reports manhunt outcome for a Telangana POCSO accused wanted for murdering six people across two families."
+    },
+    {
+     "article_id": "594ae0478092ea8b",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Narcotics & excise",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "bust two hash oil rackets, seize contraband worth over ₹3 crore",
+     "reason": "Hyderabad Task Force busted two hash oil rackets and seized contraband worth over Rs 3 crore."
+    },
+    {
+     "article_id": "96f51cc49f0f4bff",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Narcotics & excise",
+     "locality": "University of Hyderabad",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "held with ganja on campus",
+     "reason": "Former University of Hyderabad student arrested with ganja on campus, a narcotics offence in Telangana."
+    },
+    {
+     "article_id": "083d142521180a26",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Cyber crime",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Hyderabad CA duped of Rs 2 crore in stock investment scam",
+     "reason": "A chartered accountant in Hyderabad was cheated of Rs 2 crore in a stock investment scam."
+    },
+    {
+     "article_id": "62895bc23ea1fe03",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Narcotics & excise",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Six arrested in interstate hashish oil supply network case in Hyderabad",
+     "reason": "Six people were arrested in Hyderabad in an interstate hashish oil supply network case."
+    },
+    {
+     "article_id": "c4c562ddb5063de2",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Narcotics & excise",
+     "locality": "Nacharam",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Four arrested with 3.270 kg ganja in Hyderabad’s Nacharam",
+     "reason": "Four individuals were arrested with 3.270 kg ganja in Nacharam, Hyderabad."
+    },
+    {
+     "article_id": "da4bded1df30dbb1",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Property crime",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Man arrested for stealing laptops from study halls in Hyderabad",
+     "reason": "A man was arrested in Hyderabad for stealing laptops from study halls."
+    },
+    {
+     "article_id": "2e34e89e9dc41ff3",
+     "is_crime": "yes",
+     "in_telangana": "no",
+     "category": "Sexual offences",
+     "locality": "Bengaluru",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "Bengaluru radiologist booked for alleged rape of woman employee",
+     "reason": "A radiologist in Bengaluru, outside Telangana, was booked for alleged rape of a woman employee."
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "seconds": 435.3,
+     "errors": [],
+     "conversation_id": "9c04bebc-e5f3-4d91-b8c4-8356542a9b31",
+     "status": "SUCCESS",
+     "num_turns": 1,
+     "usage": {
+      "input_tokens": 43440,
+      "output_tokens": 13370,
+      "thinking_tokens": 12006,
+      "cache_read_tokens": 37651,
+      "total_tokens": 56810
+     },
+     "raw_response": "[\n  {\n    \"article_id\": \"26db591dcd312ec6\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"\",\n    \"district\": \"Khammam\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"180 kg ganja worth Rs 90 lakh headed to Hyderabad seized in Khammam; one arrested\",\n    \"reason\": \"Police seized 180 kg ganja in Khammam and arrested one person, a narcotics offence in Telangana.\"\n  },\n  {\n    \"article_id\": \"57fc2992c5af3565\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"seizes 41 kg ganja, arrests three in Hyderabad\",\n    \"reason\": \"EAGLE Force seized 41 kg ganja and arrested three people in Hyderabad, Telangana.\"\n  },\n  {\n    \"article_id\": \"1c2ec986d3f30648\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Telangana POCSO accused, wanted for slaughtering 6 of 2 families, found dead after 60-hour manhunt\",\n    \"reason\": \"Reports manhunt outcome for a Telangana POCSO accused wanted for murdering six people across two families.\"\n  },\n  {\n    \"article_id\": \"594ae0478092ea8b\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"bust two hash oil rackets, seize contraband worth over ₹3 crore\",\n    \"reason\": \"Hyderabad Task Force busted two hash oil rackets and seized contraband worth over Rs 3 crore.\"\n  },\n  {\n    \"article_id\": \"96f51cc49f0f4bff\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"University of Hyderabad\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"held with ganja on campus\",\n    \"reason\": \"Former University of Hyderabad student arrested with ganja on campus, a narcotics offence in Telangana.\"\n  },\n  {\n    \"article_id\": \"083d142521180a26\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Cyber crime\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Hyderabad CA duped of Rs 2 crore in stock investment scam\",\n    \"reason\": \"A chartered accountant in Hyderabad was cheated of Rs 2 crore in a stock investment scam.\"\n  },\n  {\n    \"article_id\": \"62895bc23ea1fe03\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Six arrested in interstate hashish oil supply network case in Hyderabad\",\n    \"reason\": \"Six people were arrested in Hyderabad in an interstate hashish oil supply network case.\"\n  },\n  {\n    \"article_id\": \"c4c562ddb5063de2\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"Nacharam\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Four arrested with 3.270 kg ganja in Hyderabad’s Nacharam\",\n    \"reason\": \"Four individuals were arrested with 3.270 kg ganja in Nacharam, Hyderabad.\"\n  },\n  {\n    \"article_id\": \"da4bded1df30dbb1\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Property crime\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Man arrested for stealing laptops from study halls in Hyderabad\",\n    \"reason\": \"A man was arrested in Hyderabad for stealing laptops from study halls.\"\n  },\n  {\n    \"article_id\": \"2e34e89e9dc41ff3\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"no\",\n    \"category\": \"Sexual offences\",\n    \"locality\": \"Bengaluru\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Bengaluru radiologist booked for alleged rape of woman employee\",\n    \"reason\": \"A radiologist in Bengaluru, outside Telangana, was booked for alleged rape of a woman employee.\"\n  }\n]\n"
+    }
+   ]
+  },
+  {
+   "tag": "passB_agent5",
+   "article_ids": [
+    "67b6912ca57ea6ab",
+    "5a27e40db4c00606",
+    "2cd7c604fbba6c66",
+    "a49ec412389434c6",
+    "69b46a13f0a176b1",
+    "1ea4e464177f9695",
+    "5d5af21af38ca819",
+    "7195dd746505ca26",
+    "6149b2454f8106f9",
+    "6e3004d239e6ca52"
+   ],
+   "answers": [
+    {
+     "article_id": "67b6912ca57ea6ab",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "Bandlaguda",
+     "district": "Hyderabad",
+     "incident_date": "2026-09-14",
+     "evidence_quote": "Nine arrested in Hyderabad rowdy-sheeter Nayeem murder case",
+     "reason": "Nine people arrested in connection with the murder of rowdy-sheeter Mohammed Nayeem in Bandlaguda, Hyderabad."
+    },
+    {
+     "article_id": "5a27e40db4c00606",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Narcotics & excise",
+     "locality": "Malkajgiri",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "28 kg ganja seized in Hyderabad; 2 women among three held",
+     "reason": "Excise officials seized 28 kg of ganja and arrested three people in Hyderabad."
+    },
+    {
+     "article_id": "2cd7c604fbba6c66",
+     "is_crime": "no",
+     "in_telangana": "yes",
+     "category": "",
+     "locality": "",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "",
+     "reason": "Reports an awareness march for cyber safety in Hyderabad, not a specific crime incident."
+    },
+    {
+     "article_id": "a49ec412389434c6",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "Buddharam",
+     "district": "Jayashankar Bhupalpally",
+     "incident_date": "2026-09-17",
+     "evidence_quote": "Woman Hires Lover to Kill Husband, Three Arrested",
+     "reason": "Woman, her lover, and an accomplice arrested for murdering her husband in Jayashankar Bhupalpally."
+    },
+    {
+     "article_id": "69b46a13f0a176b1",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Sexual offences",
+     "locality": "Jubilee Hills",
+     "district": "Hyderabad",
+     "incident_date": "2026-10-16",
+     "evidence_quote": "Woman Assaulted at Isolated Place in Jubilee Hills",
+     "reason": "Woman allegedly sexually assaulted at an isolated spot in Jubilee Hills, Hyderabad; police investigating."
+    },
+    {
+     "article_id": "1ea4e464177f9695",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Public order & security",
+     "locality": "Shamshabad",
+     "district": "Hyderabad",
+     "incident_date": "",
+     "evidence_quote": "Chennai man arrested for bomb threat calls to Hyderabad airport",
+     "reason": "Chennai man arrested by Shamshabad airport police for hoax bomb threats to Hyderabad airport."
+    },
+    {
+     "article_id": "5d5af21af38ca819",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Narcotics & excise",
+     "locality": "Kardanoor",
+     "district": "Sangareddy",
+     "incident_date": "2026-10-31",
+     "evidence_quote": "EAGLE Force seizes 1.15 kg of ganja at dairy farm in Patancheru",
+     "reason": "EAGLE Force and Patancheru police seized 1.15 kg ganja at a dairy farm in Kardanoor."
+    },
+    {
+     "article_id": "7195dd746505ca26",
+     "is_crime": "no",
+     "in_telangana": "",
+     "category": "",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "",
+     "reason": "Editorial opinion piece on digital fraud accountability, not a specific crime incident."
+    },
+    {
+     "article_id": "6149b2454f8106f9",
+     "is_crime": "no",
+     "in_telangana": "",
+     "category": "",
+     "locality": "",
+     "district": "",
+     "incident_date": "",
+     "evidence_quote": "",
+     "reason": "Legal report on a High Court order releasing an NDPS accused for lack of transit remand."
+    },
+    {
+     "article_id": "6e3004d239e6ca52",
+     "is_crime": "yes",
+     "in_telangana": "yes",
+     "category": "Violent & bodily harm",
+     "locality": "Umri",
+     "district": "Adilabad",
+     "incident_date": "2026-11-24",
+     "evidence_quote": "18-year-old woman was allegedly strangled to death by her father",
+     "reason": "Father arrested in Umri, Adilabad for allegedly strangling his 18-year-old daughter in an honour killing."
+    }
+   ],
+   "attempts": [
+    {
+     "stdout_tail": null,
+     "stderr_tail": null,
+     "attempt": 1,
+     "seconds": 280.7,
+     "errors": [],
+     "conversation_id": "cefcb5eb-c4ce-4cf7-bbd6-8126d8e64cc3",
+     "status": "SUCCESS",
+     "num_turns": 1,
+     "usage": {
+      "input_tokens": 77511,
+      "output_tokens": 17617,
+      "thinking_tokens": 15055,
+      "cache_read_tokens": 424931,
+      "total_tokens": 95128
+     },
+     "raw_response": "[\n  {\n    \"article_id\": \"67b6912ca57ea6ab\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"Bandlaguda\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"2026-09-14\",\n    \"evidence_quote\": \"Nine arrested in Hyderabad rowdy-sheeter Nayeem murder case\",\n    \"reason\": \"Nine people arrested in connection with the murder of rowdy-sheeter Mohammed Nayeem in Bandlaguda, Hyderabad.\"\n  },\n  {\n    \"article_id\": \"5a27e40db4c00606\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"Malkajgiri\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"28 kg ganja seized in Hyderabad; 2 women among three held\",\n    \"reason\": \"Excise officials seized 28 kg of ganja and arrested three people in Hyderabad.\"\n  },\n  {\n    \"article_id\": \"2cd7c604fbba6c66\",\n    \"is_crime\": \"no\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"\",\n    \"locality\": \"\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"\",\n    \"reason\": \"Reports an awareness march for cyber safety in Hyderabad, not a specific crime incident.\"\n  },\n  {\n    \"article_id\": \"a49ec412389434c6\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"Buddharam\",\n    \"district\": \"Jayashankar Bhupalpally\",\n    \"incident_date\": \"2026-09-17\",\n    \"evidence_quote\": \"Woman Hires Lover to Kill Husband, Three Arrested\",\n    \"reason\": \"Woman, her lover, and an accomplice arrested for murdering her husband in Jayashankar Bhupalpally.\"\n  },\n  {\n    \"article_id\": \"69b46a13f0a176b1\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Sexual offences\",\n    \"locality\": \"Jubilee Hills\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"2026-10-16\",\n    \"evidence_quote\": \"Woman Assaulted at Isolated Place in Jubilee Hills\",\n    \"reason\": \"Woman allegedly sexually assaulted at an isolated spot in Jubilee Hills, Hyderabad; police investigating.\"\n  },\n  {\n    \"article_id\": \"1ea4e464177f9695\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Public order & security\",\n    \"locality\": \"Shamshabad\",\n    \"district\": \"Hyderabad\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"Chennai man arrested for bomb threat calls to Hyderabad airport\",\n    \"reason\": \"Chennai man arrested by Shamshabad airport police for hoax bomb threats to Hyderabad airport.\"\n  },\n  {\n    \"article_id\": \"5d5af21af38ca819\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Narcotics & excise\",\n    \"locality\": \"Kardanoor\",\n    \"district\": \"Sangareddy\",\n    \"incident_date\": \"2026-10-31\",\n    \"evidence_quote\": \"EAGLE Force seizes 1.15 kg of ganja at dairy farm in Patancheru\",\n    \"reason\": \"EAGLE Force and Patancheru police seized 1.15 kg ganja at a dairy farm in Kardanoor.\"\n  },\n  {\n    \"article_id\": \"7195dd746505ca26\",\n    \"is_crime\": \"no\",\n    \"in_telangana\": \"\",\n    \"category\": \"\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"\",\n    \"reason\": \"Editorial opinion piece on digital fraud accountability, not a specific crime incident.\"\n  },\n  {\n    \"article_id\": \"6149b2454f8106f9\",\n    \"is_crime\": \"no\",\n    \"in_telangana\": \"\",\n    \"category\": \"\",\n    \"locality\": \"\",\n    \"district\": \"\",\n    \"incident_date\": \"\",\n    \"evidence_quote\": \"\",\n    \"reason\": \"Legal report on a High Court order releasing an NDPS accused for lack of transit remand.\"\n  },\n  {\n    \"article_id\": \"6e3004d239e6ca52\",\n    \"is_crime\": \"yes\",\n    \"in_telangana\": \"yes\",\n    \"category\": \"Violent & bodily harm\",\n    \"locality\": \"Umri\",\n    \"district\": \"Adilabad\",\n    \"incident_date\": \"2026-11-24\",\n    \"evidence_quote\": \"18-year-old woman was allegedly strangled to death by her father\",\n    \"reason\": \"Father arrested in Umri, Adilabad for allegedly strangling his 18-year-old daughter in an honour killing.\"\n  }\n]\n"
+    }
+   ]
+  }
+ ]
+}
