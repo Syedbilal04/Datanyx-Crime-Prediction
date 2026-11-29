@@ -3,6 +3,7 @@
 Hackathon problem 1702 (MJCET / IEEE SMC, UrbanTech): a website that turns **news** into a **live safety map**. It collects crime reports, extracts what/where/when, classifies them, removes duplicate stories, scores reliability (confirmed vs rumour), maps incidents, compares with official NCRB figures over time, and offers filters, watch zones and alerts. Users: police leadership, municipal bodies, residents. The judges want it "trustworthy, up-to-date" and free of unverified claims.
 
 ## Read first, in this order
+0. `docs/PITCH.md`: **the single source of truth for the pitch**: what is built, measured, partial or roadmap, with every number and its source. Use it for any demo, slide, video, README or judge answer.
 1. `docs/HANDOVER.md`: **current state and what to do next** (start here)
 2. `docs/PLAN.md`: master plan, verified state, workstreams A–K
 3. `docs/tasks.md`: task board (claim a task before you start)
@@ -11,6 +12,7 @@ Hackathon problem 1702 (MJCET / IEEE SMC, UrbanTech): a website that turns **new
 6. `docs/architecture.md`, `docs/conventions.md`, `docs/workflow.md`, `docs/api-contract.md`, `docs/adr/`
 
 ## Hard rules
+- **`docs/PITCH.md` is protected.** Follow the editing rules at its top: change a number only after re-running the script that produces it (its section 12) and updating its "last verified" line. Never turn a loss into a win, drop an inconvenient row, move a roadmap item to done without running code, or make light or cosmetic rewordings of claims or caveats. For metrics, `docs/evaluation.md` (generated) wins; fix PITCH.md to match it. Every PITCH.md change gets a commit message that says what changed and the evidence for it.
 - **No AI attribution anywhere:** no `Co-Authored-By` lines, no "Generated with…", nothing mentioning an assistant in commits, PRs, code, comments or docs. Commits use the human's own git identity.
 - **Verify before claiming.** Every number you write (docs, UI copy, PR, chat) must come from a file or command you ran this session. Label estimates as estimates, and never present a placeholder as done. Follow `.claude/skills/project-guardrails`.
 - **Data rules:** never sum total heads with their sub-heads, never sum across NCRB datasets, and never sum all units when the state-total row exists. Missing years (2015, 2016, 2023) stay missing. The problem-sheet figures are a cited police review, not our computation. Details: `docs/data-rules.md`.
