@@ -399,6 +399,16 @@
    "type": "secondary"
   }
  ],
+ "Bawarchi Hotel, Hyderabad, Telangana, India": [
+  {
+   "category": "amenity",
+   "display_name": "bawarchi hotel, Inner Ring Road, Rambagh Colony, Attapur, Ward 61 Attapur, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Rajendranagar mandal, Ranga Reddy, Telangana, 500048, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3690988",
+   "lon": "78.4295724",
+   "type": "restaurant"
+  }
+ ],
  "Begum Bazaar, Hyderabad, Telangana": [
   {
    "category": "place",
@@ -469,6 +479,16 @@
    "lat": "17.7166633",
    "lon": "80.5712609",
    "type": "administrative"
+  }
+ ],
+ "Bhadradri Thermal Power Plant, Kothagudem, Telangana, India": [
+  {
+   "category": "landuse",
+   "display_name": "Bhadradri Thermal Power Plant, Pinapaka mandal, Bhadradri Kothagudem, Telangana, India",
+   "importance": 0.2521482229732802,
+   "lat": "18.0285467",
+   "lon": "80.7388511",
+   "type": "industrial"
   }
  ],
  "Bhongir, Telangana, India": [
@@ -697,6 +717,8 @@
    "type": "cemetery"
   }
  ],
+ "CII Junction, Hitec City, Telangana, India": [],
+ "CII Junction, Telangana, India": [],
  "Chandanagar, Hyderabad, Telangana": [
   {
    "category": "railway",
@@ -792,6 +814,32 @@
    "type": "suburb"
   }
  ],
+ "Chintalkunta, Vanasthalipuram, Telangana, India": [
+  {
+   "category": "highway",
+   "display_name": "Chintalkunta, Vijaywada Highway, Vijayashree Colony, LB Nagar, Hayathnagar mandal, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500070, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3408353",
+   "lon": "78.5625858",
+   "type": "bus_stop"
+  },
+  {
+   "category": "highway",
+   "display_name": "Chintalkunta Underpass, LB Nagar, Ward 15 Vanasthalipuram, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500074, India",
+   "importance": 0.040068362706950474,
+   "lat": "17.3420692",
+   "lon": "78.5554787",
+   "type": "trunk_link"
+  },
+  {
+   "category": "highway",
+   "display_name": "Chintalkunta Underpass, LB Nagar, Ward 12 Mansoorabad, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500074, India",
+   "importance": 0.040068362706950474,
+   "lat": "17.3415312",
+   "lon": "78.5584416",
+   "type": "trunk_link"
+  }
+ ],
  "Dabeerpura, Hyderabad, Telangana": [
   {
    "category": "place",
@@ -800,6 +848,18 @@
    "lat": "17.3678430",
    "lon": "78.4871899",
    "type": "suburb"
+  }
+ ],
+ "Danjeenaik Thanda, Nirmal, Telangana, India": [],
+ "Danjeenaik Thanda, Telangana, India": [],
+ "Devarakonda Basti, Hyderabad, Telangana, India": [
+  {
+   "category": "amenity",
+   "display_name": "Devarakonda basti, Devarkonda Basti Road, Nagarjuna Hills, Banjara Hills, Ward 92 Venkateshwara Colony, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Shaikpet mandal, Hyderabad, Telangana, 500034, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4247716",
+   "lon": "78.4440062",
+   "type": "childcare"
   }
  ],
  "Dhoolpet, Hyderabad, Telangana": [
@@ -1258,6 +1318,17 @@
    "type": "administrative"
   }
  ],
+ "Himayatsagar, Hyderabad, Telangana, India": [],
+ "Himayatsagar, Telangana, India": [
+  {
+   "category": "office",
+   "display_name": "Andhra Pradesh Engineering Research Centre, Himayatsagar, Outer Ring Road, Moinabad mandal, Ranga Reddy, Telangana, 500030, India",
+   "importance": 3.750133516437045e-05,
+   "lat": "17.3245622",
+   "lon": "78.3721516",
+   "type": "government"
+  }
+ ],
  "Humayun Nagar, Hyderabad, Telangana": [
   {
    "category": "place",
@@ -1276,6 +1347,16 @@
    "lat": "17.3618860",
    "lon": "78.4667506",
    "type": "suburb"
+  }
+ ],
+ "Hyderabad airport, Hyderabad, Telangana, India": [
+  {
+   "category": "aeroway",
+   "display_name": "Begumpet Airport, Brigadier Sayeed Road, Tar Bund, Gunrock Enclave, Tirumalagiri mandal, Hyderabad, Telangana, 500011, India",
+   "importance": 0.44999143904345706,
+   "lat": "17.4540314",
+   "lon": "78.4696730",
+   "type": "aerodrome"
   }
  ],
  "Ibrahimpatnam, Hyderabad, Telangana": [],
@@ -1634,6 +1715,8 @@
    "type": "administrative"
   }
  ],
+ "Kinnerasani Wildlife Sanctuary, Kothagudem, Telangana, India": [],
+ "Kinnerasani Wildlife Sanctuary, Telangana, India": [],
  "Kodad, Telangana, India": [
   {
    "category": "place",
@@ -1642,6 +1725,25 @@
    "lat": "16.9947802",
    "lon": "79.9749826",
    "type": "town"
+  }
+ ],
+ "Kodurupaka village, Nizamabad, Telangana, India": [],
+ "Kodurupaka village, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Kodurupaka, Sultanabad mandal, Peddapalli, Telangana, 505185, India",
+   "importance": 0.2636224323479305,
+   "lat": "18.5833158",
+   "lon": "79.3283249",
+   "type": "village"
+  },
+  {
+   "category": "place",
+   "display_name": "Kodurupaka, Boinpalli mandal, Rajanna Sircilla, Telangana, 505524, India",
+   "importance": 0.14670416800183103,
+   "lat": "18.4179078",
+   "lon": "78.9300710",
+   "type": "village"
   }
  ],
  "Kokapet, Hyderabad, Telangana": [],
@@ -1896,6 +1998,8 @@
    "type": "station"
   }
  ],
+ "Kumram Bheem Asifabad, Kumram Bheem Asifabad, Telangana, India": [],
+ "Kumram Bheem Asifabad, Telangana, India": [],
  "Kumram Bheem, Hyderabad, Telangana": [],
  "Kumuram Bheem Asifabad, Telangana, India": [
   {
@@ -2033,6 +2137,35 @@
    "type": "neighbourhood"
   }
  ],
+ "MGM Hospital, Warangal, Telangana, India": [
+  {
+   "category": "amenity",
+   "display_name": "MGM Hospital, MG road, Warangal, Warangal mandal, Warangal, Telangana, 506007, India",
+   "importance": 0.2432038182346074,
+   "lat": "17.9898970",
+   "lon": "79.5931904",
+   "type": "hospital"
+  }
+ ],
+ "Madgul, Jadcherla, Telangana, India": [],
+ "Madgul, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Madgul, Madgul mandal, Ranga Reddy, Telangana, 509327, India",
+   "importance": 0.14670416800183103,
+   "lat": "16.8505235",
+   "lon": "78.6889185",
+   "type": "village"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Madgul mandal, Ranga Reddy, Telangana, 509327, India",
+   "importance": 0.26922332516764147,
+   "lat": "16.8443455",
+   "lon": "78.6978124",
+   "type": "administrative"
+  }
+ ],
  "Madhapur, Hyderabad, Telangana": [
   {
    "category": "place",
@@ -2135,6 +2268,8 @@
    "type": "town"
   }
  ],
+ "Mangaru Basthi, Hyderabad, Telangana, India": [],
+ "Mangaru Basthi, Telangana, India": [],
  "Manikonda, Hyderabad, Telangana": [
   {
    "category": "landuse",
@@ -3442,6 +3577,8 @@
    "type": "confectionery"
   }
  ],
+ "Teegalapalli, Nagarkurnool, Telangana, India": [],
+ "Teegalapalli, Telangana, India": [],
  "Tolichowki, Hyderabad, Telangana": [
   {
    "category": "place",
@@ -3504,6 +3641,48 @@
    "lat": "19.6069955",
    "lon": "78.3496964",
    "type": "village"
+  }
+ ],
+ "Umri, Adilabad, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Umri, Utnur mandal, Adilabad, Telangana, India",
+   "importance": 0.14670666742961772,
+   "lat": "19.4408411",
+   "lon": "78.7419212",
+   "type": "village"
+  },
+  {
+   "category": "place",
+   "display_name": "Umri, Jainad Mandal, Adilabad, Telangana, 504309, India",
+   "importance": 0.14670416800183103,
+   "lat": "19.7532341",
+   "lon": "78.7116337",
+   "type": "village"
+  },
+  {
+   "category": "place",
+   "display_name": "Umri, Narnoor mandal, Adilabad, Telangana, 504311, India",
+   "importance": 0.14670416800183103,
+   "lat": "19.5310659",
+   "lon": "78.9201540",
+   "type": "village"
+  },
+  {
+   "category": "place",
+   "display_name": "Umri (B), Gudihathnur mandal, Adilabad, Telangana, 504308, India",
+   "importance": 0.14670416800183103,
+   "lat": "19.4817193",
+   "lon": "78.5538179",
+   "type": "village"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Umri (N), Narnoor, Narnoor mandal, Adilabad, Telangana, 504311, India",
+   "importance": 3.750133516437045e-05,
+   "lat": "19.5016359",
+   "lon": "78.8520787",
+   "type": "childcare"
   }
  ],
  "Uppal, Hyderabad, Telangana": [

@@ -88,7 +88,10 @@ def _gazetteer() -> tuple[dict[str, dict], re.Pattern[str] | None]:
     with GAZETTEER_PATH.open(encoding="utf-8", newline="") as fh:
         for row in csv.DictReader(fh):
             for name in [row["place"], *[a for a in row["aliases"].split("|") if a]]:
-                index.setdefault(_norm(name), row)
+                old = index.get(_norm(name))
+                # Same name twice (e.g. a district row and its town node): keep the more precise one.
+                if old is None or _RANK[_precision(row)] > _RANK[_precision(old)]:
+                    index[_norm(name)] = row
     if not index:
         return index, None
     alts = sorted(index, key=len, reverse=True)
