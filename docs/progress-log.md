@@ -86,3 +86,10 @@ Newest entries at the bottom. Each entry: what was done, why, and what's next.
 - Checked in headless Chrome against the dev server: video metadata loads (200.8 s, 1920×1080), chapter seek lands on the scene, no console errors, no horizontal scroll at 375 px.
 - `scripts/check.ps1`: frontend lint, build and attribution scan pass; pytest 112 passed, 1 failed (`tests/test_geocoding.py::test_centroid_fallback_rows_are_never_locality`, known, workstream D); ruff skipped.
 - If the figures in `docs/PITCH.md` change, re-render the video in `datanyx-demo-video` and replace the file in `frontend/public/demo/`.
+
+### 2026-11-29 — Free Render deployment
+- Deployed the React frontend and FastAPI API together as the free Singapore Docker web service at `https://datanyx-crime-prediction.onrender.com`. The container builds the frontend, seeds the committed SQLite data at image build time and serves both UI and API from one origin.
+- Render's HTTP health-check path is `/api/health`. External verification returned HTTP 200, `status: "ok"`, 4,895 incidents and 62,640 official-stat rows.
+- Added `.github/workflows/render-health.yml` to the default branch: GitHub Actions requests `/api/health` every ten minutes and validates the health status and required data counts. The schedule is best-effort; GitHub can delay scheduled workflows and may disable them after public-repository inactivity.
+- Deployment checks: `pytest tests/test_deployment.py -q` passed (3 tests). The project-wide `scripts/check.ps1` retained the existing `Kothapet` geocoding failure; frontend lint, build and attribution checks passed, while Ruff is unavailable locally.
+- Free-tier caveat: Render's filesystem is ephemeral, so runtime-created watch zones reset after a restart/redeploy. Live ingestion and extraction are not wired into the web deployment.

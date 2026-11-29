@@ -3,7 +3,10 @@
 The deployment uses one free Docker web service in the **Datanyx Crime Prediction**
 Hobby workspace, in Singapore. The Docker image serves the built React frontend,
 FastAPI API, research plots, model metrics and demo video from the same origin.
-The deployment status and live URL are recorded below after verification.
+The live site is <https://datanyx-crime-prediction.onrender.com>. It was verified
+on 29 November 2026 at `/api/health`, which returned `status: "ok"`, 4,895
+incidents and 62,640 official-stat rows. Render's service-level health check also
+uses `/api/health`.
 
 ## Build and runtime
 
@@ -32,11 +35,11 @@ frontend environment variables or the repository.
 
 ## External health checks
 
-The chosen setup is free services only. A GitHub Actions workflow on the public
-repository's default branch will send `GET /api/health` on a ten-minute schedule
-and verify the JSON `status` is `ok`. It must be on the default branch for scheduled
-runs to execute. Installation and a successful run must be verified before this
-is described as active. Render cron services are not provisioned.
+The chosen setup is free services only. GitHub Actions workflow
+`.github/workflows/render-health.yml` on the public repository's default branch
+sends `GET /api/health` every ten minutes, offset from the hour, and verifies the
+JSON `status` is `ok` plus nonzero incident and official-stat counts. It also
+supports a manual run. Render cron services are not provisioned.
 
 GitHub can delay scheduled runs or disable inactive public-repository schedules;
 this is best-effort monitoring, not a guarantee that Render never sleeps.
@@ -61,4 +64,4 @@ not change that limitation. Deploying newer committed datasets rebuilds the snap
   Kothapet. Ruff is absent in the development environment and is skipped by the script.
 - `pytest tests/test_deployment.py -q`: production page routes, asset serving, API
   routing, private-file isolation and missing-build checks pass.
-- Live service and scheduler: pending deployment.
+- Live verification: `GET /api/health` returned HTTP 200 and the expected data counts.
