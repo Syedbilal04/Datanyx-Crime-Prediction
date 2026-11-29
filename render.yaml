@@ -1,0 +1,17 @@
+# Reproducible free service configuration. Health scheduling runs externally.
+services:
+  - type: web
+    name: datanyx-crime-prediction
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_DB_URL
+        value: sqlite:////app/data/app.db
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: PYTHONDONTWRITEBYTECODE
+        value: "1"

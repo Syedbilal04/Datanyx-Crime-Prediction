@@ -1,0 +1,10 @@
+# Serving and offline database seeding only; research dependencies remain in requirements.txt.
+fastapi==0.165.0
+uvicorn==0.55.0
+pandas==3.1.1
+numpy==2.5.5
+h3==4.5.1
+rapidfuzz==3.14.6
+sqlalchemy==2.1.9
+pydantic==2.14.4
+starlette==1.10.0
