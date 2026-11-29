@@ -1,0 +1,248 @@
+{
+  "collection": "Datanyx Civic Atlas v1",
+  "date": "2026-11-29",
+  "geography": "Fictional decorative geography; not a crime or risk visualization.",
+  "assets": [
+    {
+      "file": "evidence-panel.avif",
+      "role": "Preferred opaque evidence illustration",
+      "format": "AVIF",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 48185,
+      "alpha_range": null,
+      "sha256": "fd0688259a24ac3160d89c111e6ca5983a3eb61e6352fe7b803df171172398c0",
+      "illustrative_only": true,
+      "delivery_status": "ready-for-layout"
+    },
+    {
+      "file": "evidence-panel.jpg",
+      "role": "Preferred opaque evidence illustration",
+      "format": "JPEG",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 192313,
+      "alpha_range": null,
+      "sha256": "2fefb46ba6ddd43c38d8a628c3b9cc3320c50478be35cde077fd137a3e65b1f1",
+      "illustrative_only": true,
+      "delivery_status": "ready-for-layout"
+    },
+    {
+      "file": "evidence-panel.png",
+      "role": "Preferred opaque evidence illustration",
+      "format": "PNG",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2023748,
+      "alpha_range": null,
+      "sha256": "9b477d7587c6cf91b3f9d3c320c34887364f2d7c44a729e7c66fb272a39f9910",
+      "illustrative_only": true,
+      "delivery_status": "ready-for-layout"
+    },
+    {
+      "file": "evidence-panel.webp",
+      "role": "Preferred opaque evidence illustration",
+      "format": "WEBP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 86478,
+      "alpha_range": null,
+      "sha256": "14e071c45914cc61f442652f131e58caafb6cd2b50179ae6c5c18f468883a391",
+      "illustrative_only": true,
+      "delivery_status": "ready-for-layout"
+    },
+    {
+      "file": "evidence-panel-640.webp",
+      "role": "Preferred opaque evidence illustration",
+      "format": "WEBP",
+      "width": 640,
+      "height": 640,
+      "bytes": 27192,
+      "alpha_range": null,
+      "sha256": "cbff86c1a4c05ad4cebc2a9f4f1d688211db694ad3defb774f65befcaf359747",
+      "illustrative_only": true,
+      "delivery_status": "ready-for-layout"
+    },
+    {
+      "file": "civic-atlas-hero.avif",
+      "role": "Decorative landscape hero",
+      "format": "AVIF",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 39415,
+      "alpha_range": null,
+      "sha256": "11b5f6c22446898a679330da93946283f4ff7f6547ae76c178f22a4b399dd065",
+      "illustrative_only": true,
+      "delivery_status": "ready-for-layout"
+    },
+    {
+      "file": "civic-atlas-hero.jpg",
+      "role": "Decorative landscape hero",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 158505,
+      "alpha_range": null,
+      "sha256": "0190d2e31919e5275861f8e82ba6a9b23459049823aceac13a5373117c5cf9f5",
+      "illustrative_only": true,
+      "delivery_status": "ready-for-layout"
+    },
+    {
+      "file": "civic-atlas-hero.png",
+      "role": "Decorative landscape hero",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1862180,
+      "alpha_range": null,
+      "sha256": "d62c84a591b91f3139eeb39e22d64047061806616255440df7c408a7c8d65073",
+      "illustrative_only": true,
+      "delivery_status": "ready-for-layout"
+    },
+    {
+      "file": "civic-atlas-hero.webp",
+      "role": "Decorative landscape hero",
+      "format": "WEBP",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 67148,
+      "alpha_range": null,
+      "sha256": "eaa7f7efa776b3d49f45de57edfa9337ad3edad6b00cca02f8f9a6edbd18b4ec",
+      "illustrative_only": true,
+      "delivery_status": "ready-for-layout"
+    },
+    {
+      "file": "civic-atlas-hero-960.webp",
+      "role": "Decorative landscape hero",
+      "format": "WEBP",
+      "width": 960,
+      "height": 640,
+      "bytes": 32734,
+      "alpha_range": null,
+      "sha256": "45ce4367163822b1cd0b4a70d42182ea06a0304050b7793d255a61b973fbc5f1",
+      "illustrative_only": true,
+      "delivery_status": "ready-for-layout"
+    },
+    {
+      "file": "evidence-lens.avif",
+      "role": "Decorative evidence illustration",
+      "format": "AVIF",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 85266,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "sha256": "0d0a0e3fe2f9b75443e33a32143f8781499c877f7a2f0bcd5fa856943c8ac9f3",
+      "illustrative_only": true,
+      "delivery_status": "review-alpha-edges"
+    },
+    {
+      "file": "evidence-lens.png",
+      "role": "Decorative evidence illustration",
+      "format": "PNG",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1503747,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "sha256": "3e9184f67c1426f6adc7a31e32eb248be21867b1729f0344645eeaba331c71d4",
+      "illustrative_only": true,
+      "delivery_status": "review-alpha-edges"
+    },
+    {
+      "file": "evidence-lens.webp",
+      "role": "Decorative evidence illustration",
+      "format": "WEBP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 166432,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "sha256": "6f30c73b380e52326191bffc2c1b0ece1ca5c2a9c4ce62d4a42e38fd01be6034",
+      "illustrative_only": true,
+      "delivery_status": "review-alpha-edges"
+    },
+    {
+      "file": "evidence-lens-640.webp",
+      "role": "Decorative evidence illustration",
+      "format": "WEBP",
+      "width": 640,
+      "height": 640,
+      "bytes": 51694,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "sha256": "8ff1203f6471468364f83139e3d9f39d0dbeffe4b45f944d58d151a892607402",
+      "illustrative_only": true,
+      "delivery_status": "review-alpha-edges"
+    },
+    {
+      "file": "civic-atlas-portrait.avif",
+      "role": "Decorative portrait cover",
+      "format": "AVIF",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 50812,
+      "alpha_range": null,
+      "sha256": "21fd4cfbdf67e9cb88f33e6cb8cf8b1c8a60bf39e30e45d300bdf4a792b7da05",
+      "illustrative_only": true,
+      "delivery_status": "ready-for-layout"
+    },
+    {
+      "file": "civic-atlas-portrait.jpg",
+      "role": "Decorative portrait cover",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 189734,
+      "alpha_range": null,
+      "sha256": "1a353445ddfb45e66b4b4d32aaa446d29defedc925f25fa737656ed544485901",
+      "illustrative_only": true,
+      "delivery_status": "ready-for-layout"
+    },
+    {
+      "file": "civic-atlas-portrait.png",
+      "role": "Decorative portrait cover",
+      "format": "PNG",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1977989,
+      "alpha_range": null,
+      "sha256": "002681959ddf2c370eb3982598b7f5e542f096a1a98fd4a182cda195a7f370e8",
+      "illustrative_only": true,
+      "delivery_status": "ready-for-layout"
+    },
+    {
+      "file": "civic-atlas-portrait.webp",
+      "role": "Decorative portrait cover",
+      "format": "WEBP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 79136,
+      "alpha_range": null,
+      "sha256": "71bcd9b925e5ecb8f9d00b471d038803d8f3360efd3b070d660766eedbdfdb0c",
+      "illustrative_only": true,
+      "delivery_status": "ready-for-layout"
+    },
+    {
+      "file": "civic-atlas-portrait-640.webp",
+      "role": "Decorative portrait cover",
+      "format": "WEBP",
+      "width": 640,
+      "height": 960,
+      "bytes": 36790,
+      "alpha_range": null,
+      "sha256": "2f1d9be1955f7aa578aca3e0941f57ad536b8d949b78b86faec7be2c78035315",
+      "illustrative_only": true,
+      "delivery_status": "ready-for-layout"
+    }
+  ],
+  "vector_companion": "contour-field.svg"
+}

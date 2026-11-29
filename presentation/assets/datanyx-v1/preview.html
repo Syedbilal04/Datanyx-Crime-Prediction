@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datanyx Civic Atlas — asset preview</title>
+  <style>
+    :root{font-family:Inter,system-ui,sans-serif;color:#172033;background:#f6f7f9}
+    *{box-sizing:border-box}body{margin:0}main{max-width:1200px;margin:auto;padding:48px 24px}
+    h1{font-size:clamp(32px,6vw,64px);letter-spacing:-.06em;margin:12px 0}h2{font-size:24px;letter-spacing:-.03em}
+    p{line-height:1.6;max-width:70ch;color:#526078}header{margin-bottom:32px}.label{color:#1d4ed8;font-weight:600}
+    .hero{position:relative;overflow:hidden;background:#efebe5;border-radius:24px}.hero img{width:100%;height:auto;display:block}
+    .copy{position:absolute;left:5%;top:8%;max-width:48%}.copy h2{font-size:clamp(26px,5vw,56px);line-height:1.05;margin:0}
+    .copy p{color:#334155;max-width:29ch}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}
+    .card{padding:24px;border-radius:24px;background:white;overflow:hidden}.card img{max-width:100%;height:auto;display:block}
+    .dark{background:#182336;color:white}.dark p{color:#cbd5e1}.cutout{width:100%;aspect-ratio:1;object-fit:contain}
+    .portrait{max-height:560px;object-fit:contain;margin:auto}.formats{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+    a{color:#1d4ed8;text-underline-offset:4px}.dark a{color:#a5c3ff}a:focus-visible{outline:3px solid #3b82f6;outline-offset:4px}
+    .motion-demo:hover .cutout{transform:translateY(-8px)}.cutout{transition:transform .45s ease}
+    .contours{width:100%;display:block;border:1px solid #dbe3ef;border-radius:16px;background:#f8fafc}
+    @media(max-width:650px){main{padding:24px 16px}.grid{grid-template-columns:1fr}.copy p{display:none}.copy{max-width:60%}.card{padding:18px}}
+    @media(prefers-reduced-motion:reduce){.cutout{transition:none}.motion-demo:hover .cutout{transform:none}}
+  </style>
+</head>
+<body><main>
+  <header><span class="label">Datanyx · Civic Atlas v1</span><h1>A visual language for evidence.</h1><p>Original illustrative assets in ivory, slate and cobalt. Fictional terrain, no plotted incidents. This local gallery demonstrates composition and format delivery; it is not the application UI.</p></header>
+  <section aria-labelledby="hero-heading"><h2 id="hero-heading">Landscape hero</h2>
+    <div class="hero"><picture><source srcset="civic-atlas-hero.avif" type="image/avif"><source srcset="civic-atlas-hero.webp" type="image/webp"><img src="civic-atlas-hero.png" width="1536" height="1024" alt="" fetchpriority="high"></picture><div class="copy"><h2>News.<br>Evidence.<br>Perspective.</h2><p>Example HTML copy layered over artwork. Keep real labels and numbers in the interface.</p></div></div>
+    <div class="formats"><a href="civic-atlas-hero.png">PNG original</a><a href="civic-atlas-hero.webp">WebP</a><a href="civic-atlas-hero.avif">AVIF</a><a href="civic-atlas-hero.jpg">JPEG</a></div>
+  </section>
+  <section class="card" style="margin-top:24px"><h2>Evidence panel · recommended delivery</h2><img class="portrait" src="evidence-panel.webp" width="1254" height="1254" alt="Ivory document sculptures and a blue glass lens on an ivory studio background."><div class="formats"><a href="evidence-panel.png">PNG</a><a href="evidence-panel.webp">WebP</a><a href="evidence-panel.avif">AVIF</a><a href="evidence-panel.jpg">JPEG</a></div></section>
+  <section aria-labelledby="alpha-heading"><h2 id="alpha-heading">Evidence lens · optional cutout</h2><p>Fine alpha fringes remain around the glass and paper edges, especially on dark backgrounds. Prefer the opaque evidence panel for deployment.</p><div class="grid">
+    <div class="card motion-demo"><img class="cutout" src="evidence-lens.webp" width="1254" height="1254" alt="Ivory document sculptures converge around a blue glass magnifying lens."><p>Light surface. Hover demonstrates a subtle transform; reduced motion disables it.</p><div class="formats"><a href="evidence-lens.png">Transparent PNG</a><a href="evidence-lens.webp">WebP</a><a href="evidence-lens.avif">AVIF</a></div></div>
+    <div class="card dark"><img class="cutout" src="evidence-lens.avif" width="1254" height="1254" alt="The same transparent evidence illustration on a dark surface."><p>Dark surface for checking the exported alpha edges. The pack is intended primarily for light civic surfaces.</p></div>
+  </div></section>
+  <div class="grid"><section class="card"><h2>Portrait cover</h2><img class="portrait" src="civic-atlas-portrait.webp" width="1024" height="1536" alt="An imaginary ivory civic landscape with a pale blue glass river."><div class="formats"><a href="civic-atlas-portrait.png">PNG</a><a href="civic-atlas-portrait.webp">WebP</a><a href="civic-atlas-portrait.avif">AVIF</a><a href="civic-atlas-portrait.jpg">JPEG</a></div></section>
+  <section class="card"><h2>Editable vector companion</h2><img class="contours" src="contour-field.svg" width="1600" height="900" alt="Abstract cobalt curves on a transparent field."><p>Native SVG paths, not a raster embedded in an SVG. Use behind explanatory sections, with no claim that the contours represent measured geography.</p><div class="formats"><a href="contour-field.svg">SVG source</a><a href="manifest.json">File manifest</a><a href="README.md">Usage guide</a></div></section></div>
+</main></body></html>
