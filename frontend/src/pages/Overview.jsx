@@ -12,6 +12,7 @@ import LoadingState from '../components/LoadingState.jsx'
 import ErrorState from '../components/ErrorState.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import DotMap from '../components/DotMap.jsx'
+import PipelineExplorer from '../components/pipeline/PipelineExplorer.jsx'
 import { formatDate, formatNumber, formatPercent, formatPeriod, formatRelative } from '../utils/format.js'
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v)
@@ -191,53 +192,12 @@ function Hero({ data }) {
 
 /* ------------------------------------------------------------- pipeline */
 
-function Stage({ step, img, title, children, to, linkLabel, delay }) {
+/** Each stage of the pipeline gets its own panel, illustrated with one real report. */
+function Pipeline() {
   return (
-    <li className="rise flex min-w-0 flex-col" style={{ '--d': `${delay}ms` }}>
-      <div className="flex items-center justify-between gap-3">
-        <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-50">
-          <img src={img} alt="" width="56" height="56" loading="lazy" className="h-full w-full scale-[1.3] object-cover mix-blend-multiply" />
-        </span>
-        <span className="text-xs font-medium text-slate-400 tabular-nums">Step {step}</span>
-      </div>
-      <h3 className="mt-4 text-base font-semibold text-slate-900">{title}</h3>
-      <div className="mt-1 flex-1 text-sm text-slate-600">{children}</div>
-      <Link to={to} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent-700 hover:text-accent-800">
-        {linkLabel}
-        <ArrowRight size={14} aria-hidden="true" />
-      </Link>
-    </li>
-  )
-}
-
-const Big = ({ children }) => (
-  <span className="mb-0.5 block font-display text-[1.75rem] font-semibold leading-tight text-slate-900">{children}</span>
-)
-
-/** Each stage of the pipeline with its live count. Stages count different things, so this is not drawn as a funnel. */
-function Pipeline({ k }) {
-  return (
-    <section aria-labelledby="pipeline" className="mt-14">
-      <SectionHead id="pipeline" title="From headline to alert" lede="Live counts. Each stage counts something different, so this is not a funnel." />
-      <Card padded={false}>
-        <ol className="grid grid-cols-1 divide-y divide-slate-100 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-5 lg:divide-x [&>li]:p-5">
-          <Stage step={1} img="/atlas/stages/collect.webp" title="Collect" to="/methodology" linkLabel="Sources" delay={0}>
-            <Big>{num(k.news_incidents)}</Big>crime reports
-          </Stage>
-          <Stage step={2} img="/atlas/stages/merge.webp" title="Merge" to="/map" linkLabel="Merged stories" delay={80}>
-            <Big>{num(k.clusters)}</Big>distinct events
-          </Stage>
-          <Stage step={3} img="/atlas/stages/place.webp" title="Place" to="/map" linkLabel="Open map" delay={160}>
-            <Big>{num(k.geolocated)}</Big>reports on the map
-          </Stage>
-          <Stage step={4} img="/atlas/stages/verify.webp" title="Score" to="/methodology" linkLabel="How scoring works" delay={240}>
-            <Big>{num(k.confirmed)}</Big>reports rated confirmed
-          </Stage>
-          <Stage step={5} img="/atlas/stages/alert.webp" title="Flag" to="/alerts" linkLabel="Review alerts" delay={320}>
-            <Big>{num(k.active_alerts)}</Big>active alerts, {num(k.high_alerts)} high
-          </Stage>
-        </ol>
-      </Card>
+    <section aria-labelledby="pipeline" className="mt-16">
+      <SectionHead id="pipeline" title="From headline to alert" lede="Follow one real report through the five steps." />
+      <PipelineExplorer />
     </section>
   )
 }
@@ -503,7 +463,7 @@ export default function Overview() {
 
       {data && (
         <>
-          <Pipeline k={data.kpis ?? {}} />
+          <Pipeline />
           <SurgeSection surges={data.surges} />
         </>
       )}
