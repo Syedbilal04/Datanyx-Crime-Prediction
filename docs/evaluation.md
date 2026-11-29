@@ -9,16 +9,35 @@ Every score is on data the method never trained on, and a result is listed even 
 | Separates real Telangana crime from noise | F1 | Live classifier (TF-IDF + LR) | 0.92 | Keyword filter | 0.82 | 50 | gold articles published 2026-01-07 to 2026-11-27 |
 | Classifies incident type | Macro-F1 | LLM extractor | 0.60 | Keyword → category map | 0.46 | 36 | gold articles published 2026-01-07 to 2026-11-27 |
 | Classifies incident type | Macro-F1 | Live classifier (TF-IDF + LR) | 0.60 | Keyword → category map | 0.46 | 40 | gold articles published 2026-01-07 to 2026-11-27 |
-| Locates incidents | District accuracy | LLM + geocoder | 0.73 | First district name in headline | 0.68 | 34 | gold articles published 2026-01-07 to 2026-11-27 |
+| Classifies incident type | Accuracy | LLM extractor | 0.81 | Keyword → category map | 0.70 | 36 | gold articles published 2026-01-07 to 2026-11-27 |
+| Classifies incident type | Accuracy | Live classifier (TF-IDF + LR) | 0.82 | Keyword → category map | 0.70 | 40 | gold articles published 2026-01-07 to 2026-11-27 |
+| Locates incidents | District accuracy | LLM + geocoder | 0.62 | First district name in headline | 0.68 | 34 | gold articles published 2026-01-07 to 2026-11-27 |
 | Finds when it happened | Exact-day accuracy | LLM incident date | 0.09 | Publish date | 0.18 | 11 | gold articles published 2026-01-07 to 2026-11-27 |
-| Warns early of district surges | PR-AUC | XGBoost | 0.25 | Trailing-mean rule | 0.31 | 440 | test split (2026-01..2026-12; target months actually evaluated: ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11']) |
-| Warns early of district surges | PR-AUC | Poisson GLM | 0.19 | Trailing-mean rule | 0.31 | 440 | test split (2026-01..2026-12; target months actually evaluated: ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11']) |
+| Warns early of district surges | PR-AUC | XGBoost | 0.25 | Trailing-mean rule | 0.33 | 440 | test split (2026-01..2026-12; target months actually evaluated: ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11']) |
+| Warns early of district surges | PR-AUC | Poisson GLM | 0.21 | Trailing-mean rule | 0.33 | 440 | test split (2026-01..2026-12; target months actually evaluated: ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11']) |
 
 **Reference labels:** 50 of 50 articles from 2026, labelled blind by gemini-4-hydrogen-high (a different model from the Codex extractor; it never saw pipeline output). Two independent passes agreed with Cohen κ = 1.00 on crime vs not and κ = 0.98 on category. These are model-made reference labels, not human labels. Isolation: each agent ran in an empty folder under ~/agy_gold with --sandbox --mode plan; prompt held only the article text and docs/gold-labelling-guide.md; no pipeline outputs were provided.
 
+## Before and after giving the extractor the full article text
+
+Before: most articles were extracted from title and summary only. After: every article whose full text was fetched (corpus-wide, not only test articles) was re-extracted and the newer record replaced the old one. Same reference labels, same baselines, same scripts.
+
+| Claim | Our method | Metric | Before | After | Baseline |
+|---|---|---|---|---|---|
+| Separates real Telangana crime from noise | LLM extractor | F1 | 0.96 | 0.96 | 0.82 |
+| Separates real Telangana crime from noise | Live classifier (TF-IDF + LR) | F1 | 0.92 | 0.92 | 0.82 |
+| Classifies incident type | LLM extractor | Macro-F1 | 0.60 | 0.60 | 0.46 |
+| Classifies incident type | Live classifier (TF-IDF + LR) | Macro-F1 | 0.60 | 0.60 | 0.46 |
+| Classifies incident type | LLM extractor | Accuracy | 0.81 | 0.81 | 0.70 |
+| Classifies incident type | Live classifier (TF-IDF + LR) | Accuracy | 0.82 | 0.82 | 0.70 |
+| Locates incidents | LLM + geocoder | District accuracy | 0.73 | 0.62 | 0.68 |
+| Finds when it happened | LLM incident date | Exact-day accuracy | 0.09 | 0.09 | 0.18 |
+
+Reading this table: full text did not raise these scores. The LLM's own district field is unchanged; the geocoder variant fell because, with full text, the LLM names more specific places (for example Gachibowli, Malkajgiri, Shamshabad) that the geocoder resolves to their own districts, while the reference labels were made mostly from headlines and say 'Hyderabad'. Part of the drop is therefore a limit of headline-based reference labels, not only of the system. Date accuracy is unchanged: few reference articles state a date.
+
 ## Notes from each script
 
-### extraction (generated 2026-11-29T00:18:05+00:00)
+### extraction (generated 2026-11-29T01:10:11+00:00)
 - Model: LLM extractor records; TF-IDF + logistic regression live classifier (trained <= 2025-12-31, gold excluded)
 - Baseline: keyword filter backend/ingestion/common.py (is_relevant / find_crime_terms); keyword->category map
 - n: 50; period: gold articles published 2026-01-07 to 2026-11-27
@@ -26,19 +45,19 @@ Every score is on data the method never trained on, and a result is listed even 
 - positive class for the joint target = is_crime yes AND in_telangana yes
 - category evaluated on 40 gold crime rows with a category label; LLM category on the 36 of those with an extraction record
 - KEYWORD_CATEGORY read with ast from notebooks/build_spatiotemporal_notebook.py (not copied)
-- classifier training meta: {"n_train_is_crime": 2069, "n_positive": 1564, "n_train_category": 1564, "train_cutoff": "2025-12-31", "train_min_published": "2024-01-01", "train_max_published": "2025-12-31", "gold_ids_excluded": 50, "trained_at": "2026-11-29T00:18:00+00:00"}
+- classifier training meta: {"n_train_is_crime": 2069, "n_positive": 1564, "n_train_category": 1564, "train_cutoff": "2025-12-31", "train_min_published": "2024-01-01", "train_max_published": "2025-12-31", "gold_ids_excluded": 50, "trained_at": "2026-11-29T01:10:06+00:00"}
 
-### location_date (generated 2026-11-29T00:18:08+00:00)
+### location_date (generated 2026-11-29T01:10:14+00:00)
 - Model: LLM extraction fields (district_or_city, locality, incident_date); geocoding.resolve on LLM place
 - Baseline: first Telangana district/commissionerate name in title+summary (gazetteer.csv); publish date as incident date
 - n: 35; period: gold articles published 2026-01-07 to 2026-11-27
 - rows with no LLM extraction record count as misses for the LLM; coverage is listed per metric
 - geocoding variant compares the gold district with the resolved place, parent district or police unit
 
-### early_warning (generated 2026-11-29T00:17:02+00:00)
-- Model: {'chosen': 'xgboost', 'poisson_glm': {'n': 440, 'n_positive': 53, 'base_rate': 0.12045454545454545, 'pr_auc': 0.18800384918741342, 'k': 10, 'precision_at_k': 0.3, 'recall_at_k': 0.05660377358490566}, 'xgboost': {'n': 440, 'n_positive': 53, 'base_rate': 0.12045454545454545, 'pr_auc': 0.2494040890261465, 'k': 10, 'precision_at_k': 0.5, 'recall_at_k': 0.09433962264150944}}
-- Baseline: {'persistence': {'n': 440, 'n_positive': 53, 'base_rate': 0.12045454545454545, 'pr_auc': 0.2390410197177116, 'k': 10, 'precision_at_k': 0.2, 'recall_at_k': 0.03773584905660377}, 'trailing_mean_rule': {'n': 440, 'n_positive': 53, 'base_rate': 0.12045454545454545, 'pr_auc': 0.30516156938255923, 'k': 10, 'precision_at_k': 0.4, 'recall_at_k': 0.07547169811320754}}
-- n: {'incidents_used': 3130, 'panel_rows': 1040, 'train': 360, 'validation': 240, 'test': 440}; period: {'train': '<= 2025-06', 'validation': '2025-07..2025-12', 'test': "2026-01..2026-12; target months actually evaluated: ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11']", 'headline_split': 'test'}
+### early_warning (generated 2026-11-29T01:10:25+00:00)
+- Model: {'chosen': 'xgboost', 'poisson_glm': {'n': 440, 'n_positive': 60, 'base_rate': 0.13636363636363635, 'pr_auc': 0.21207092722724333, 'k': 10, 'precision_at_k': 0.3, 'recall_at_k': 0.05}, 'xgboost': {'n': 440, 'n_positive': 60, 'base_rate': 0.13636363636363635, 'pr_auc': 0.24741911159241198, 'k': 10, 'precision_at_k': 0.3, 'recall_at_k': 0.05}}
+- Baseline: {'persistence': {'n': 440, 'n_positive': 60, 'base_rate': 0.13636363636363635, 'pr_auc': 0.25847338330618497, 'k': 10, 'precision_at_k': 0.2, 'recall_at_k': 0.03333333333333333}, 'trailing_mean_rule': {'n': 440, 'n_positive': 60, 'base_rate': 0.13636363636363635, 'pr_auc': 0.3271262843025661, 'k': 10, 'precision_at_k': 0.4, 'recall_at_k': 0.06666666666666667}}
+- n: {'incidents_used': 3219, 'panel_rows': 1040, 'train': 360, 'validation': 240, 'test': 440}; period: {'train': '<= 2025-06', 'validation': '2025-07..2025-12', 'test': "2026-01..2026-12; target months actually evaluated: ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11']", 'headline_split': 'test'}
 - extraction_records_parsed
 - incidents_crime_telangana_resolved
 - incidents_dropped_unresolved_district

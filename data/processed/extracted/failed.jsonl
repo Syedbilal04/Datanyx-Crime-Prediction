@@ -43,10 +43,7 @@
 {"article_id": "5432f1851547aaf2", "extraction_status": "failed", "file": "batch_108.jsonl", "reasons": ["evidence.location is not verbatim in the article text"]}
 {"article_id": "b509097da752fecd", "extraction_status": "failed", "file": "batch_118.jsonl", "reasons": ["evidence.location is not verbatim in the article text"]}
 {"article_id": "e836fdbae7120627", "extraction_status": "failed", "file": "batch_124.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
-{"article_id": "bdb2e68124fbf369", "extraction_status": "failed", "file": "batch_157.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
 {"article_id": "6d665adb5bfe3b34", "extraction_status": "failed", "file": "batch_157.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
-{"article_id": "a02420a347353ee8", "extraction_status": "failed", "file": "batch_168.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
-{"article_id": "edcb7c584dae1103", "extraction_status": "failed", "file": "batch_168.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
 {"article_id": "394988679dbb80d5", "extraction_status": "failed", "file": "batch_185.jsonl", "reasons": ["evidence.location is not verbatim in the article text"]}
 {"article_id": "f2d00b1da7d26396", "extraction_status": "failed", "file": "batch_187.jsonl", "reasons": ["evidence.crime is not verbatim in the article text"]}
 {"article_id": "dbaa9427fda464df", "extraction_status": "failed", "file": "batch_187.jsonl", "reasons": ["evidence.location does not contain locality"]}

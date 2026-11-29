@@ -506,12 +506,12 @@
       }
     }
   },
-  "generated_at": "2026-11-29T00:18:05+00:00",
+  "generated_at": "2026-11-29T01:10:11+00:00",
   "notes": [
     "LLM extraction coverage of gold rows: 50 of 50",
     "positive class for the joint target = is_crime yes AND in_telangana yes",
     "category evaluated on 40 gold crime rows with a category label; LLM category on the 36 of those with an extraction record",
     "KEYWORD_CATEGORY read with ast from notebooks/build_spatiotemporal_notebook.py (not copied)",
-    "classifier training meta: {\"n_train_is_crime\": 2069, \"n_positive\": 1564, \"n_train_category\": 1564, \"train_cutoff\": \"2025-12-31\", \"train_min_published\": \"2024-01-01\", \"train_max_published\": \"2025-12-31\", \"gold_ids_excluded\": 50, \"trained_at\": \"2026-11-29T00:18:00+00:00\"}"
+    "classifier training meta: {\"n_train_is_crime\": 2069, \"n_positive\": 1564, \"n_train_category\": 1564, \"train_cutoff\": \"2025-12-31\", \"train_min_published\": \"2024-01-01\", \"train_max_published\": \"2025-12-31\", \"gold_ids_excluded\": 50, \"trained_at\": \"2026-11-29T01:10:06+00:00\"}"
   ]
 }

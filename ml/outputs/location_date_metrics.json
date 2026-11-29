@@ -12,9 +12,9 @@
         "rate": 0.706
       },
       "llm_via_geocoding_resolve": {
-        "correct": 25,
+        "correct": 21,
         "n": 34,
-        "rate": 0.735
+        "rate": 0.618
       },
       "baseline_first_district_name": {
         "correct": 23,
@@ -26,9 +26,9 @@
     "locality_match": {
       "scored_on": "gold crime+Telangana rows with a locality label; case-insensitive containment either way",
       "llm": {
-        "correct": 12,
+        "correct": 10,
         "n": 25,
-        "rate": 0.48
+        "rate": 0.4
       },
       "baseline": "not applicable (a district-name baseline cannot return a locality)",
       "llm_coverage_rows": 25
@@ -61,7 +61,7 @@
       "llm_coverage_rows": 11
     }
   },
-  "generated_at": "2026-11-29T00:18:08+00:00",
+  "generated_at": "2026-11-29T01:10:14+00:00",
   "notes": [
     "rows with no LLM extraction record count as misses for the LLM; coverage is listed per metric",
     "geocoding variant compares the gold district with the resolved place, parent district or police unit"

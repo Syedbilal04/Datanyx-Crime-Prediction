@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-29T00:16:53+00:00",
+  "generated_at": "2026-11-29T01:09:48+00:00",
   "input_articles": 4974,
-  "accepted_total": 4891,
-  "failed_total": 56,
+  "accepted_total": 4895,
+  "failed_total": 53,
   "not_extracted": [
     "062f50036f19c90b",
     "090245b9889698f9",
@@ -29,13 +29,573 @@
     "c2e421b27c577a53",
     "d3d8aa0d9e9eaf2a",
     "e717cfa695882ca9",
-    "ec156f96551fbda7",
-    "f5d1eea8a340ad4e"
+    "ec156f96551fbda7"
   ],
   "files": [
     {
-      "file": "batch_154.jsonl",
-      "accepted": 25,
+      "file": "batch_201.jsonl",
+      "accepted": 10,
+      "rejected": []
+    },
+    {
+      "file": "batch_202.jsonl",
+      "accepted": 11,
+      "rejected": [
+        {
+          "file": "batch_202.jsonl",
+          "line": 1,
+          "article_id": "5027d6270df03165",
+          "reasons": [
+            "evidence.crime is not verbatim in the article text"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "batch_203.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_204.jsonl",
+      "accepted": 11,
+      "rejected": [
+        {
+          "file": "batch_204.jsonl",
+          "line": 5,
+          "article_id": "f616eef5f54b2a9c",
+          "reasons": [
+            "evidence.crime is not verbatim in the article text"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "batch_205.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_206.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_207.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_208.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_209.jsonl",
+      "accepted": 10,
+      "rejected": [
+        {
+          "file": "batch_209.jsonl",
+          "line": 1,
+          "article_id": "d7cdbd928b6c4f3d",
+          "reasons": [
+            "evidence.crime is not verbatim in the article text"
+          ]
+        },
+        {
+          "file": "batch_209.jsonl",
+          "line": 10,
+          "article_id": "ea139ca7b101ca73",
+          "reasons": [
+            "evidence.crime is not verbatim in the article text"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "batch_210.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_211.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_212.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_213.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_214.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_215.jsonl",
+      "accepted": 11,
+      "rejected": [
+        {
+          "file": "batch_215.jsonl",
+          "line": 6,
+          "article_id": "97cac92274363284",
+          "reasons": [
+            "evidence.location does not contain locality"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "batch_216.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_217.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_218.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_219.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_220.jsonl",
+      "accepted": 11,
+      "rejected": [
+        {
+          "file": "batch_220.jsonl",
+          "line": 6,
+          "article_id": "d08db187360e4dc9",
+          "reasons": [
+            "evidence.location is not verbatim in the article text"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "batch_221.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_222.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_223.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_224.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_225.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_226.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_227.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_228.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_229.jsonl",
+      "accepted": 11,
+      "rejected": [
+        {
+          "file": "batch_229.jsonl",
+          "line": 5,
+          "article_id": "e557edf94fb53f90",
+          "reasons": [
+            "evidence.crime is not verbatim in the article text"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "batch_230.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_231.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_232.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_233.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_234.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_235.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_236.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_237.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_238.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_239.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_240.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_241.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_242.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_243.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_244.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_245.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_246.jsonl",
+      "accepted": 11,
+      "rejected": [
+        {
+          "file": "batch_246.jsonl",
+          "line": 8,
+          "article_id": "e76b5fec2924501e",
+          "reasons": [
+            "evidence.location does not contain locality"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "batch_247.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_248.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_249.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_250.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_251.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_252.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_253.jsonl",
+      "accepted": 11,
+      "rejected": [
+        {
+          "file": "batch_253.jsonl",
+          "line": 2,
+          "article_id": "1c7a687178a013b8",
+          "reasons": [
+            "evidence.crime is not verbatim in the article text"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "batch_254.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_255.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_256.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_257.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_258.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_259.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_260.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_261.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_262.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_263.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_264.jsonl",
+      "accepted": 10,
+      "rejected": [
+        {
+          "file": "batch_264.jsonl",
+          "line": 5,
+          "article_id": "16864c3ea71b8ca0",
+          "reasons": [
+            "evidence.crime is not verbatim in the article text"
+          ]
+        },
+        {
+          "file": "batch_264.jsonl",
+          "line": 10,
+          "article_id": "62eb93c390df521a",
+          "reasons": [
+            "evidence.crime is not verbatim in the article text"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "batch_265.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_266.jsonl",
+      "accepted": 11,
+      "rejected": []
+    },
+    {
+      "file": "batch_267.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_268.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_269.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_270.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_271.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_272.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_273.jsonl",
+      "accepted": 9,
+      "rejected": [
+        {
+          "file": "batch_273.jsonl",
+          "line": 2,
+          "article_id": "b8b661f596b521cf",
+          "reasons": [
+            "evidence.location does not contain locality"
+          ]
+        },
+        {
+          "file": "batch_273.jsonl",
+          "line": 3,
+          "article_id": "dd948fadbb6f9d02",
+          "reasons": [
+            "evidence.crime is not verbatim in the article text"
+          ]
+        },
+        {
+          "file": "batch_273.jsonl",
+          "line": 12,
+          "article_id": "db0b4988f0f9bb76",
+          "reasons": [
+            "evidence.location does not contain locality"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "batch_274.jsonl",
+      "accepted": 0,
+      "rejected": [
+        {
+          "file": "batch_274.jsonl",
+          "line": 1,
+          "article_id": null,
+          "reasons": [
+            "invalid JSON: Extra data"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "batch_275.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_276.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_277.jsonl",
+      "accepted": 11,
+      "rejected": []
+    },
+    {
+      "file": "batch_278.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_279.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_280.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_281.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_282.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_283.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_284.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_285.jsonl",
+      "accepted": 12,
+      "rejected": []
+    },
+    {
+      "file": "batch_286.jsonl",
+      "accepted": 9,
+      "rejected": []
+    },
+    {
+      "file": "batch_287.jsonl",
+      "accepted": 2,
       "rejected": []
     }
   ]

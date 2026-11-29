@@ -1,0 +1,69 @@
+{
+  "n": 35,
+  "period": "gold articles published 2026-01-07 to 2026-11-27",
+  "baseline": "first Telangana district/commissionerate name in title+summary (gazetteer.csv); publish date as incident date",
+  "model": "LLM extraction fields (district_or_city, locality, incident_date); geocoding.resolve on LLM place",
+  "metrics": {
+    "district_accuracy": {
+      "scored_on": "gold crime+Telangana rows with a district label",
+      "llm_district_or_city": {
+        "correct": 24,
+        "n": 34,
+        "rate": 0.706
+      },
+      "llm_via_geocoding_resolve": {
+        "correct": 25,
+        "n": 34,
+        "rate": 0.735
+      },
+      "baseline_first_district_name": {
+        "correct": 23,
+        "n": 34,
+        "rate": 0.676
+      },
+      "llm_coverage_rows": 34
+    },
+    "locality_match": {
+      "scored_on": "gold crime+Telangana rows with a locality label; case-insensitive containment either way",
+      "llm": {
+        "correct": 12,
+        "n": 25,
+        "rate": 0.48
+      },
+      "baseline": "not applicable (a district-name baseline cannot return a locality)",
+      "llm_coverage_rows": 25
+    },
+    "placed_at_locality": {
+      "llm": {
+        "correct": 33,
+        "n": 35,
+        "rate": 0.943
+      },
+      "baseline": {
+        "correct": 0,
+        "n": 35,
+        "rate": 0.0
+      },
+      "note": "share of gold crime+Telangana rows where a locality is returned (not checked for correctness)"
+    },
+    "incident_date_exact_day": {
+      "scored_on": "gold crime+Telangana rows where gold has an incident_date",
+      "llm": {
+        "correct": 1,
+        "n": 11,
+        "rate": 0.091
+      },
+      "baseline_publish_date": {
+        "correct": 2,
+        "n": 11,
+        "rate": 0.182
+      },
+      "llm_coverage_rows": 11
+    }
+  },
+  "generated_at": "2026-11-29T00:18:08+00:00",
+  "notes": [
+    "rows with no LLM extraction record count as misses for the LLM; coverage is listed per metric",
+    "geocoding variant compares the gold district with the resolved place, parent district or police unit"
+  ]
+}

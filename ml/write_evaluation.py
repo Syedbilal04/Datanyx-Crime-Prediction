@@ -46,6 +46,40 @@ def main() -> None:
         ]
     if c["pending"]:
         lines += ["", "**Not measured yet:** " + ", ".join(c["pending"]) + "."]
+    before_dir = OUTPUTS / "before_fulltext"
+    if before_dir.exists():
+        from backend.api import models_api
+
+        saved = models_api.ML_OUTPUTS
+        models_api.ML_OUTPUTS = before_dir
+        try:
+            before = {(r["claim"], r["model"], r["metric"]): r for r in claims()["claims"]}
+        finally:
+            models_api.ML_OUTPUTS = saved
+        lines += [
+            "",
+            "## Before and after giving the extractor the full article text",
+            "",
+            "Before: most articles were extracted from title and summary only. After: every article whose full text was "
+            "fetched (corpus-wide, not only test articles) was re-extracted and the newer record replaced the old one. "
+            "Same reference labels, same baselines, same scripts.",
+            "",
+            "| Claim | Our method | Metric | Before | After | Baseline |",
+            "|---|---|---|---|---|---|",
+        ]
+        for r in c["claims"]:
+            b = before.get((r["claim"], r["model"], r["metric"]))
+            if b and r["claim"] != "Warns early of district surges":
+                lines.append(f"| {r['claim']} | {r['model']} | {r['metric']} | {fmt(b['model_value'])} | "
+                             f"{fmt(r['model_value'])} | {fmt(r['baseline_value'])} |")
+        lines += [
+            "",
+            "Reading this table: full text did not raise these scores. The LLM's own district field is unchanged; the "
+            "geocoder variant fell because, with full text, the LLM names more specific places (for example Gachibowli, "
+            "Malkajgiri, Shamshabad) that the geocoder resolves to their own districts, while the reference labels were "
+            "made mostly from headlines and say 'Hyderabad'. Part of the drop is therefore a limit of headline-based "
+            "reference labels, not only of the system. Date accuracy is unchanged: few reference articles state a date.",
+        ]
     lines += ["", "## Notes from each script", ""]
     for name in ("extraction", "location_date", "early_warning"):
         path = OUTPUTS / f"{name}_metrics.json"

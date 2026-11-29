@@ -192,6 +192,9 @@ def _claims_extraction(d: dict[str, Any]) -> list[dict[str, Any]]:
     for key, label in (("llm_extractor_on_covered_rows", "LLM extractor"), ("live_classifier", "Live classifier (TF-IDF + LR)")):
         rows.append(_claim("Classifies incident type", "Macro-F1", label, cat[key].get("macro_f1"),
                            "Keyword → category map", cat["keyword_baseline"].get("macro_f1"), cat[key].get("n"), period))
+    for key, label in (("llm_extractor_on_covered_rows", "LLM extractor"), ("live_classifier", "Live classifier (TF-IDF + LR)")):
+        rows.append(_claim("Classifies incident type", "Accuracy", label, cat[key].get("accuracy"),
+                           "Keyword → category map", cat["keyword_baseline"].get("accuracy"), cat[key].get("n"), period))
     return rows
 
 

@@ -1,8 +1,8 @@
 {
   "task": "M-7",
-  "generated_at": "2026-11-29T00:17:02+00:00",
+  "generated_at": "2026-11-29T01:10:25+00:00",
   "n": {
-    "incidents_used": 3130,
+    "incidents_used": 3219,
     "panel_rows": 1040,
     "train": 360,
     "validation": 240,
@@ -17,42 +17,42 @@
   "baseline": {
     "persistence": {
       "n": 440,
-      "n_positive": 53,
-      "base_rate": 0.12045454545454545,
-      "pr_auc": 0.2390410197177116,
+      "n_positive": 60,
+      "base_rate": 0.13636363636363635,
+      "pr_auc": 0.25847338330618497,
       "k": 10,
       "precision_at_k": 0.2,
-      "recall_at_k": 0.03773584905660377
+      "recall_at_k": 0.03333333333333333
     },
     "trailing_mean_rule": {
       "n": 440,
-      "n_positive": 53,
-      "base_rate": 0.12045454545454545,
-      "pr_auc": 0.30516156938255923,
+      "n_positive": 60,
+      "base_rate": 0.13636363636363635,
+      "pr_auc": 0.3271262843025661,
       "k": 10,
       "precision_at_k": 0.4,
-      "recall_at_k": 0.07547169811320754
+      "recall_at_k": 0.06666666666666667
     }
   },
   "model": {
     "chosen": "xgboost",
     "poisson_glm": {
       "n": 440,
-      "n_positive": 53,
-      "base_rate": 0.12045454545454545,
-      "pr_auc": 0.18800384918741342,
+      "n_positive": 60,
+      "base_rate": 0.13636363636363635,
+      "pr_auc": 0.21207092722724333,
       "k": 10,
       "precision_at_k": 0.3,
-      "recall_at_k": 0.05660377358490566
+      "recall_at_k": 0.05
     },
     "xgboost": {
       "n": 440,
-      "n_positive": 53,
-      "base_rate": 0.12045454545454545,
-      "pr_auc": 0.2494040890261465,
+      "n_positive": 60,
+      "base_rate": 0.13636363636363635,
+      "pr_auc": 0.24741911159241198,
       "k": 10,
-      "precision_at_k": 0.5,
-      "recall_at_k": 0.09433962264150944
+      "precision_at_k": 0.3,
+      "recall_at_k": 0.05
     }
   },
   "metrics": {
@@ -97,39 +97,39 @@
     "test": {
       "poisson_glm": {
         "n": 440,
-        "n_positive": 53,
-        "base_rate": 0.12045454545454545,
-        "pr_auc": 0.18800384918741342,
+        "n_positive": 60,
+        "base_rate": 0.13636363636363635,
+        "pr_auc": 0.21207092722724333,
         "k": 10,
         "precision_at_k": 0.3,
-        "recall_at_k": 0.05660377358490566
+        "recall_at_k": 0.05
       },
       "xgboost": {
         "n": 440,
-        "n_positive": 53,
-        "base_rate": 0.12045454545454545,
-        "pr_auc": 0.2494040890261465,
+        "n_positive": 60,
+        "base_rate": 0.13636363636363635,
+        "pr_auc": 0.24741911159241198,
         "k": 10,
-        "precision_at_k": 0.5,
-        "recall_at_k": 0.09433962264150944
+        "precision_at_k": 0.3,
+        "recall_at_k": 0.05
       },
       "persistence": {
         "n": 440,
-        "n_positive": 53,
-        "base_rate": 0.12045454545454545,
-        "pr_auc": 0.2390410197177116,
+        "n_positive": 60,
+        "base_rate": 0.13636363636363635,
+        "pr_auc": 0.25847338330618497,
         "k": 10,
         "precision_at_k": 0.2,
-        "recall_at_k": 0.03773584905660377
+        "recall_at_k": 0.03333333333333333
       },
       "trailing_mean_rule": {
         "n": 440,
-        "n_positive": 53,
-        "base_rate": 0.12045454545454545,
-        "pr_auc": 0.30516156938255923,
+        "n_positive": 60,
+        "base_rate": 0.13636363636363635,
+        "pr_auc": 0.3271262843025661,
         "k": 10,
         "precision_at_k": 0.4,
-        "recall_at_k": 0.07547169811320754
+        "recall_at_k": 0.06666666666666667
       }
     }
   },
@@ -172,11 +172,11 @@
     }
   ],
   "notes": {
-    "extraction_records_parsed": 4947,
-    "incidents_crime_telangana_resolved": 3130,
-    "incidents_dropped_unresolved_district": 624,
+    "extraction_records_parsed": 4948,
+    "incidents_crime_telangana_resolved": 3219,
+    "incidents_dropped_unresolved_district": 546,
     "incidents_dropped_no_metadata_or_date": 0,
-    "incidents_dated_by_incident_date": 95,
+    "incidents_dated_by_incident_date": 554,
     "unit": "district (pre-2016 parent district from backend.analytics.geocoding; 10 districts), not police unit",
     "period_choice": "monthly, not weekly: weekly district x group counts are almost all zero in this corpus",
     "target": "count in month t+1 > 1.5 x mean of months t-2..t AND >= 3 (the plan's weekly 1.5x/>=3 rule, rescaled to monthly with a 3-month trailing mean)",
