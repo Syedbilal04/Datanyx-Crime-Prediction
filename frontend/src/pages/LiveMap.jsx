@@ -24,7 +24,7 @@ import IncidentList from './map/IncidentList.jsx'
 import IncidentDrawer from './map/IncidentDrawer.jsx'
 import { countByReliability, featureRange, groupAreaIncidents, headLabel, placeIncidents, sortNewest } from './map/mapUtils.js'
 
-const INCIDENT_LIMIT = 500
+const INCIDENT_LIMIT = 5000 // API maximum; the full corpus (~3.7k crime incidents) fits, so counts are not capped
 /** Unverified reports are opt-in: the map leads with what has been corroborated or is plausible. */
 const DEFAULT_FILTERS = { ...EMPTY_FILTERS, reliability: ['confirmed', 'likely'] }
 const isBlank = (f) => !f.district && !f.category && !f.date_from && !f.date_to && !f.reliability?.length
