@@ -31,4 +31,4 @@ Open http://localhost:5173. Keep a screen recording of this flow as a fallback.
 ## Questions to expect
 - **"Did you train a model?"** We trained a live classifier (TF-IDF + logistic regression) and an early-warning model (XGBoost and Poisson). The LLM extractor is prompted, not trained; we built and measured the verification around it.
 - **"Who labelled the test set?"** A different model (Gemini) in isolated sandboxes, in two independent passes, with the agreement reported. It is not human gold, and we say so.
-- **"Why does the date score lose?"** Most articles only had a headline when they were extracted; full text raises it (see the before/after in `docs/evaluation.md`).
+- **"Why does the date score lose?"** Few articles state the incident date, and only 11 of the 50 reference articles have one, so the test is tiny. Re-extracting with full text did not change it (0.09 → 0.09, see the before/after in `docs/evaluation.md`). Every incident still carries its publish date; the app uses the stated incident date when there is one and the publish date otherwise.
