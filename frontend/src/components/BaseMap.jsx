@@ -26,7 +26,7 @@ export default function BaseMap({
 }) {
   return (
     <div
-      className={`isolate overflow-hidden rounded-xl border border-slate-200 shadow-card ${className}`}
+      className={`isolate overflow-hidden rounded-2xl border border-slate-200/80 shadow-lift ${className}`}
       style={{ height: typeof height === 'number' ? `${height}px` : height }}
       role="region"
       aria-label={ariaLabel}

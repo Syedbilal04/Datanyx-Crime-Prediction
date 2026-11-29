@@ -32,8 +32,9 @@ export default function Methodology() {
   return (
     <>
       <PageHeader
+        art="/atlas/civic-atlas-hero-960.webp"
         title="How it works"
-        subtitle="From raw headlines and yearly official tables to a verified map and early warnings: what each step does, what it is built on, and where it is still simple."
+        subtitle="Each step from headline to alert, what it is built on, and where it is still simple."
       />
 
       <Section id="pipeline" kicker="Pipeline" title="From source to screen" className="mt-0">

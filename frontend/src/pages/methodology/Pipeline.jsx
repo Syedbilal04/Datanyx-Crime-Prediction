@@ -91,7 +91,7 @@ export default function Pipeline() {
                 {idx < STEPS.length - 1 && <span className="mt-2 w-px flex-1 bg-slate-200 xl:ml-2 xl:mt-0 xl:h-px xl:w-auto" aria-hidden="true" />}
               </div>
               <div className="min-w-0 flex-1 pb-3 xl:pb-0 xl:pt-3">
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Step {idx + 1}</p>
+                <p className="text-xs font-medium text-slate-400 tabular-nums">Step {idx + 1}</p>
                 <h3 className="mt-0.5 text-sm font-semibold leading-snug text-slate-900">{title}</h3>
                 <Pill tone={s.tone} className="mt-1.5">
                   {s.label}

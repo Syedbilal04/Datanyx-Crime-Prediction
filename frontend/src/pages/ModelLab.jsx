@@ -24,8 +24,9 @@ export default function ModelLab() {
   return (
     <>
       <PageHeader
-        title="Model Lab: next-year risk classification"
-        subtitle="Can last years' crime data predict which district will be Low, Medium or High risk next year? Here is how we tested that, and the answer."
+        art="/atlas/headers/model.webp"
+        title="Model Lab"
+        subtitle="Can past crime data predict next year's risk level per district? How we tested it, and the honest answer."
       />
 
       <Section id="claims" kicker="News pipeline" title="Measured accuracy: our methods vs simple baselines">

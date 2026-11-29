@@ -2,12 +2,11 @@ import { useId } from 'react'
 import { formatNumber } from '../../../utils/format.js'
 
 /** Page section with a heading, matching the Overview rhythm. */
-export function Section({ id, kicker, title, badge, children, className = 'mt-10' }) {
+export function Section({ id, title, badge, children, className = 'mt-10' }) {
   return (
     <section aria-labelledby={id} className={className}>
       <div className="mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
         <div>
-          {kicker && <p className="text-xs font-semibold uppercase tracking-wide text-accent-700">{kicker}</p>}
           <h2 id={id} className="text-xl font-semibold tracking-tight text-slate-900">{title}</h2>
         </div>
         {badge && <p className="text-xs font-medium text-slate-500">{badge}</p>}

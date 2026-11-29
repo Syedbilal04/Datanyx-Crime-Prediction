@@ -47,7 +47,7 @@ export default function Documents() {
         {grouped.map((g) =>
           g.items.length ? (
             <div key={g.kind} className="mb-4 last:mb-0">
-              <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">{g.title}</h3>
+              <h3 className="mb-1.5 text-sm font-semibold text-slate-900">{g.title}</h3>
               <ul className="space-y-0.5">
                 {g.items.map((d) => {
                   const active = d.slug === slug

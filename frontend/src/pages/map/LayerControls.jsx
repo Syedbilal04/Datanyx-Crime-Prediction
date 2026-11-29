@@ -38,7 +38,7 @@ export default function LayerControls({ layers, onToggle, year, years, onYear, h
   return (
     <Card as="section" aria-label="Map layers" padded={false} className="p-3 sm:p-4">
       <div className="flex flex-wrap items-start gap-x-6 gap-y-3">
-        <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <p className="flex items-center gap-1.5 text-sm font-semibold text-slate-900">
           <Layers size={14} aria-hidden="true" />
           Layers
         </p>

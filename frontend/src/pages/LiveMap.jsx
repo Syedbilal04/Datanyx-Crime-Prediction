@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Info, SearchX } from 'lucide-react'
 import { getIncidents, getMapDistricts, getMapHexes } from '../api/client.js'
 import { useApi } from '../hooks/useApi.js'
@@ -31,7 +32,15 @@ const isBlank = (f) => !f.district && !f.category && !f.date_from && !f.date_to 
 
 /** Live safety map: filtered news incidents, hotspot grid and official district totals with a detail panel. */
 export default function LiveMap() {
-  const [filters, setFilters] = useState(DEFAULT_FILTERS)
+  // ?district=Name (from the jump palette or the Overview dot map) opens the map filtered to that district.
+  const [params] = useSearchParams()
+  const linkedDistrict = params.get('district') || ''
+  const [filters, setFilters] = useState(() => ({ ...DEFAULT_FILTERS, district: linkedDistrict }))
+  const [seenDistrict, setSeenDistrict] = useState(linkedDistrict)
+  if (linkedDistrict !== seenDistrict) {
+    setSeenDistrict(linkedDistrict)
+    if (linkedDistrict) setFilters((f) => ({ ...f, district: linkedDistrict }))
+  }
   const [layers, setLayers] = useState({ incidents: true, hexes: false, districts: true })
   const [yearChoice, setYearChoice] = useState(null)
   const [selectedId, setSelectedId] = useState(null)
@@ -80,7 +89,7 @@ export default function LiveMap() {
     <>
       <PageHeader
         title="Live safety map"
-        subtitle="Crime reports from Telangana news, placed by district, scored for reliability and merged when several outlets cover the same event."
+        subtitle="Every crime report from Telangana news, placed, scored for reliability and merged across outlets."
       />
 
       <FilterBar value={filters} onChange={changeFilters} className="mb-2" />
@@ -121,7 +130,7 @@ export default function LiveMap() {
 
               <div className="relative isolate">
                 <BaseMap
-                  height="clamp(22rem, 62vh, 38rem)"
+                  height="clamp(24rem, 70vh, 46rem)"
                   ariaLabel="Map of crime reports in Telangana. Use the incident list for keyboard access."
                 >
                   {layers.districts && districts.data && <DistrictLayer data={districts.data} headName={districtHeadLabel} />}
@@ -133,7 +142,7 @@ export default function LiveMap() {
                 </BaseMap>
 
                 {firstLoad && (
-                  <div className="absolute inset-0 z-[1000] flex items-center justify-center rounded-xl bg-white/70">
+                  <div className="absolute inset-0 z-[1000] flex items-center justify-center rounded-2xl bg-white/70 backdrop-blur-sm">
                     <LoadingState label="Loading incidents…" />
                   </div>
                 )}
@@ -172,6 +181,7 @@ export default function LiveMap() {
                   {firstLoad && <LoadingState label="Loading incidents…" height="min-h-48" />}
                   {noMatches && (
                     <EmptyState
+                      illustrated
                       title="No incidents match"
                       message="Try a wider date range or clear a filter."
                       icon={SearchX}

@@ -5,7 +5,7 @@
 export default function Card({ as: Tag = 'div', padded = true, className = '', children, ...rest }) {
   return (
     <Tag
-      className={`rounded-xl border border-slate-200 bg-white shadow-card ${padded ? 'p-4 sm:p-5' : ''} ${className}`}
+      className={`rounded-2xl border border-slate-200/80 bg-white shadow-card ${padded ? 'p-4 sm:p-5' : ''} ${className}`}
       {...rest}
     >
       {children}

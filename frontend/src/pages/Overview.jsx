@@ -1,133 +1,278 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  ArrowRight,
-  BookMarked,
-  Calculator,
-  Building2,
-  CircleCheck,
-  CircleHelp,
-  Database,
-  GitMerge,
-  Map as MapIcon,
-  MapPin,
-  Newspaper,
-  Radar,
-  Rss,
-  ScanSearch,
-  Siren,
-  TriangleAlert,
-} from 'lucide-react'
+import { ArrowRight, BookMarked, Calculator, Layers, Map as MapIcon, MapPin } from 'lucide-react'
 import { getOfficialReference, getOverview } from '../api/client.js'
 import { useApi } from '../hooks/useApi.js'
 import Card from '../components/Card.jsx'
-import KpiCard from '../components/KpiCard.jsx'
 import SurgeCard from '../components/SurgeCard.jsx'
 import ReliabilityBadge from '../components/ReliabilityBadge.jsx'
-import SeverityBadge from '../components/SeverityBadge.jsx'
 import CitedBadge from '../components/CitedBadge.jsx'
 import Disclaimer from '../components/Disclaimer.jsx'
 import LoadingState from '../components/LoadingState.jsx'
 import ErrorState from '../components/ErrorState.jsx'
 import EmptyState from '../components/EmptyState.jsx'
+import DotMap from '../components/DotMap.jsx'
 import { formatDate, formatNumber, formatPercent, formatPeriod, formatRelative } from '../utils/format.js'
 
-const STEPS = [
-  { icon: Rss, title: 'Collect news', text: 'Telangana crime reports from RSS feeds and GDELT, every day.' },
-  { icon: ScanSearch, title: 'Extract what, where, when', text: 'Crime type, place and time pulled from each article.' },
-  { icon: GitMerge, title: 'Verify and de-duplicate', text: 'Reports are scored for reliability and merged when several outlets cover one event.' },
-  { icon: MapIcon, title: 'Map and compare', text: 'Plotted on a hex grid and compared against official NCRB records.' },
-  { icon: Siren, title: 'Alert', text: 'Sharp rises and unusual clusters are flagged for review.' },
-]
+const isNum = (v) => typeof v === 'number' && Number.isFinite(v)
+const num = (v) => (isNum(v) ? formatNumber(v) : '—')
+const press = 'transition-[background-color,border-color,transform] duration-150 active:scale-[0.97]'
 
-/** Faint hexagon lattice used as a quiet nod to the H3 grid behind the map. */
-function HexPattern() {
-  const hex = 'M30 0l26 15v30L30 60 4 45V15z'
-  const cells = []
-  for (let row = 0; row < 5; row++) {
-    for (let col = 0; col < 8; col++) {
-      cells.push(<path key={`${row}-${col}`} d={hex} transform={`translate(${col * 52 + (row % 2 ? 26 : 0)} ${row * 45})`} />)
-    }
-  }
+/* ------------------------------------------------------------------ hero */
+
+/** Cobalt contour lines that draw in once on load. Decorative; geometry is fictional (from contour-field.svg). */
+function ContourDraw() {
+  const paths = [
+    'M-80 760C230 830 225 490 530 570S940 920 1200 590S1470 260 1690 340',
+    'M-80 672C210 742 245 402 550 482S960 832 1220 502S1490 172 1690 252',
+    'M-80 584C190 654 265 314 570 394S980 744 1240 414S1510 84 1690 164',
+    'M-80 496C170 566 285 226 590 306S1000 656 1260 326S1530 -4 1690 76',
+  ]
   return (
     <svg
-      className="pointer-events-none absolute -right-10 -top-6 h-full w-[34rem] max-w-none text-white opacity-[0.08]"
-      viewBox="0 0 440 230"
+      className="contour-draw pointer-events-none absolute inset-0 h-full w-full text-accent-700"
+      viewBox="0 0 1600 900"
+      preserveAspectRatio="xMidYMid slice"
       fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
       aria-hidden="true"
     >
-      {cells}
+      {paths.map((d, i) => (
+        <path key={d} d={d} pathLength="1" stroke="currentColor" strokeOpacity={0.08 + i * 0.025} strokeWidth="1.25" style={{ '--i': i }} />
+      ))}
     </svg>
   )
 }
 
-const TAGS = {
-  cited: { icon: BookMarked, text: 'Cited: Telangana Police half-yearly crime review, 28 Aug 2026', cls: 'border border-dashed border-slate-300 bg-white text-slate-600' },
-  computed: { icon: Calculator, text: 'Computed from NCRB data', cls: 'bg-accent-50 text-accent-700 ring-1 ring-inset ring-accent-200' },
+/** One alert as a single scannable row: where, what, and the jump against its usual level. */
+function AlertRow({ a }) {
+  const news = a.kind === 'news_volume'
+  const high = a.severity === 'high'
+  return (
+    <li className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
+      <span className={`h-2 w-2 shrink-0 rounded-full ${high ? 'bg-danger-600' : 'bg-warn-600'}`} aria-hidden="true" />
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-sm font-semibold text-slate-900">
+          {a.scope_name}
+          <span className="sr-only">, {high ? 'high' : 'medium'} severity</span>
+        </p>
+        <p className="truncate text-xs text-slate-500">{news ? 'News reports this week' : a.crime_label}</p>
+      </div>
+      <p className="shrink-0 text-right text-sm tabular-nums">
+        {news && isNum(a.value) ? (
+          <>
+            <span className={`font-semibold ${high ? 'text-danger-700' : 'text-warn-700'}`}>{formatNumber(a.value)}</span>
+            <span className="text-slate-400"> vs {formatNumber(a.baseline, 1)} usual</span>
+          </>
+        ) : (
+          <span className={`font-semibold ${high ? 'text-danger-700' : 'text-warn-700'}`}>{formatPercent(a.change_pct, { signed: true })}</span>
+        )}
+      </p>
+    </li>
+  )
 }
 
-function Section({ title, kicker, badge, tag, children, id }) {
+/** Reliability split: stacked bar of the real shares plus the three counts. */
+function ReliabilitySplit({ k, compact = false }) {
+  const parts = [
+    { key: 'confirmed', label: 'Confirmed', value: k.confirmed, bar: 'bg-ok-600', text: 'text-ok-700' },
+    { key: 'likely', label: 'Likely', value: k.likely, bar: 'bg-warn-600', text: 'text-warn-700' },
+    { key: 'unverified', label: 'Unverified', value: k.unverified, bar: 'bg-danger-600', text: 'text-danger-700' },
+  ]
+  const total = parts.reduce((s, p) => s + (isNum(p.value) ? p.value : 0), 0)
+  if (!total) return <p className="text-sm text-slate-500">Reliability scores not available</p>
+  return (
+    <div>
+      <div className="flex h-2 gap-0.5 overflow-hidden rounded-full" role="img" aria-label={parts.map((p) => `${p.label} ${formatNumber(p.value)}`).join(', ')}>
+        {parts.map((p, i) => (
+          <span key={p.key} className={`grow-x h-full rounded-[2px] ${p.bar}`} style={{ width: `${(p.value / total) * 100}%`, '--d': `${900 + i * 120}ms` }} />
+        ))}
+      </div>
+      <ul className={`mt-3 flex flex-wrap gap-x-5 gap-y-2 ${compact ? 'text-xs' : 'text-sm'}`}>
+        {parts.map((p) => (
+          <li key={p.key}>
+            <span className={`block font-display font-semibold ${compact ? 'text-base' : 'text-lg'} ${p.text}`}>{formatNumber(p.value)}</span>
+            <span className="text-slate-500">{p.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+/** The product itself, rising from the bottom of the hero: this week's alerts and how sure the reports are. */
+function WeekPanel({ data }) {
+  const k = data.kpis ?? {}
+  const alerts = (data.latest_alerts ?? []).slice(0, 4)
+  const period = alerts[0]?.period
+  return (
+    <div className="rise relative z-10 mx-4 -mt-20 overflow-hidden rounded-2xl border border-slate-900/[0.08] bg-white shadow-lift sm:mx-6 lg:mx-10 lg:-mt-24" style={{ '--d': '480ms' }}>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-5 py-3.5">
+        <p className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+          <span className="live-ping relative inline-flex h-2 w-2 text-ok-600" aria-hidden="true">
+            <span className="relative h-2 w-2 rounded-full bg-current" />
+          </span>
+          This week{period ? <span className="font-normal text-slate-500">{formatPeriod(period)}</span> : null}
+        </p>
+        <Link to="/alerts" className="inline-flex items-center gap-1 text-sm font-medium text-accent-700 hover:text-accent-800">
+          All {num(k.active_alerts)} alerts
+          <ArrowRight size={14} aria-hidden="true" />
+        </Link>
+      </div>
+      <div className="grid grid-cols-1 divide-y divide-slate-100 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:divide-x md:divide-y-0">
+        <div className="px-5 py-4">
+          {alerts.length ? (
+            <ul className="divide-y divide-slate-100">{alerts.map((a) => <AlertRow key={a.id} a={a} />)}</ul>
+          ) : (
+            <p className="py-6 text-sm text-slate-500">Nothing unusual flagged this week</p>
+          )}
+        </div>
+        <div className="flex flex-col justify-between gap-5 px-5 py-4">
+          <div>
+            <p className="text-sm text-slate-500">Reports collected</p>
+            <p className="font-display text-[2rem] font-semibold leading-tight text-slate-900">{num(k.news_incidents)}</p>
+            <p className="text-xs text-slate-500">across {num(k.districts_covered)} districts</p>
+          </div>
+          <ReliabilitySplit k={k} compact />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function Hero({ data }) {
+  return (
+    <section className="relative isolate -mx-4 -mt-6 sm:-mx-6 lg:-mx-10 lg:-mt-9">
+      <div className="relative overflow-hidden">
+        <ContourDraw />
+        <div className="relative grid grid-cols-1 items-center gap-6 px-4 pb-32 pt-10 sm:px-6 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:px-10 lg:pb-36 lg:pt-14">
+          <div>
+            <p className="rise text-sm text-slate-500">
+              Telangana{data?.updated_at ? `, updated ${formatDate(data.updated_at)}` : ''}
+            </p>
+            <h1
+              className="rise mt-3 max-w-[13ch] text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.03em] text-slate-900 sm:text-6xl lg:text-[4.5rem]"
+              style={{ '--d': '100ms' }}
+            >
+              Crime news, checked and mapped
+            </h1>
+            <p className="rise mt-5 max-w-[40ch] text-base leading-relaxed text-slate-600 sm:text-lg" style={{ '--d': '200ms' }}>
+              Telangana news reports, merged across outlets, scored for reliability and watched for spikes.
+            </p>
+            <div className="rise mt-8 flex flex-wrap gap-3" style={{ '--d': '300ms' }}>
+              <Link
+                to="/map"
+                className={`inline-flex items-center gap-2 rounded-[10px] bg-slate-900 px-5 py-3 text-sm font-medium text-white hover:bg-accent-800 ${press}`}
+              >
+                <MapIcon size={17} aria-hidden="true" />
+                Open the live map
+              </Link>
+              <Link
+                to="/methodology"
+                className={`inline-flex items-center gap-2 rounded-[10px] border border-slate-300 bg-white/80 px-5 py-3 text-sm font-medium text-slate-800 hover:border-slate-400 hover:bg-white ${press}`}
+              >
+                How it works
+              </Link>
+            </div>
+          </div>
+          {/* The real state, drawn in dots: shading follows report volume, rings mark this week's alerts. */}
+          <div className="relative mx-auto w-full max-w-[30rem]">
+            <DotMap alerts={data?.latest_alerts} className="aspect-[1/1]" />
+            <p className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-500">
+              <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-slate-900/50" aria-hidden="true" />Darker means more reports</span>
+              <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full border-[1.5px] border-danger-600" aria-hidden="true" />Alert this week</span>
+            </p>
+          </div>
+        </div>
+      </div>
+      {data && <WeekPanel data={data} />}
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------- pipeline */
+
+function Stage({ step, img, title, children, to, linkLabel, delay }) {
+  return (
+    <li className="rise flex min-w-0 flex-col" style={{ '--d': `${delay}ms` }}>
+      <div className="flex items-center justify-between gap-3">
+        <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-50">
+          <img src={img} alt="" width="56" height="56" loading="lazy" className="h-full w-full scale-[1.3] object-cover mix-blend-multiply" />
+        </span>
+        <span className="text-xs font-medium text-slate-400 tabular-nums">Step {step}</span>
+      </div>
+      <h3 className="mt-4 text-base font-semibold text-slate-900">{title}</h3>
+      <div className="mt-1 flex-1 text-sm text-slate-600">{children}</div>
+      <Link to={to} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent-700 hover:text-accent-800">
+        {linkLabel}
+        <ArrowRight size={14} aria-hidden="true" />
+      </Link>
+    </li>
+  )
+}
+
+const Big = ({ children }) => (
+  <span className="mb-0.5 block font-display text-[1.75rem] font-semibold leading-tight text-slate-900">{children}</span>
+)
+
+/** Each stage of the pipeline with its live count. Stages count different things, so this is not drawn as a funnel. */
+function Pipeline({ k }) {
+  return (
+    <section aria-labelledby="pipeline" className="mt-14">
+      <SectionHead id="pipeline" title="From headline to alert" lede="Live counts. Each stage counts something different, so this is not a funnel." />
+      <Card padded={false}>
+        <ol className="grid grid-cols-1 divide-y divide-slate-100 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-5 lg:divide-x [&>li]:p-5">
+          <Stage step={1} img="/atlas/stages/collect.webp" title="Collect" to="/methodology" linkLabel="Sources" delay={0}>
+            <Big>{num(k.news_incidents)}</Big>crime reports
+          </Stage>
+          <Stage step={2} img="/atlas/stages/merge.webp" title="Merge" to="/map" linkLabel="Merged stories" delay={80}>
+            <Big>{num(k.clusters)}</Big>distinct events
+          </Stage>
+          <Stage step={3} img="/atlas/stages/place.webp" title="Place" to="/map" linkLabel="Open map" delay={160}>
+            <Big>{num(k.geolocated)}</Big>reports on the map
+          </Stage>
+          <Stage step={4} img="/atlas/stages/verify.webp" title="Score" to="/methodology" linkLabel="How scoring works" delay={240}>
+            <Big>{num(k.confirmed)}</Big>reports rated confirmed
+          </Stage>
+          <Stage step={5} img="/atlas/stages/alert.webp" title="Flag" to="/alerts" linkLabel="Review alerts" delay={320}>
+            <Big>{num(k.active_alerts)}</Big>active alerts, {num(k.high_alerts)} high
+          </Stage>
+        </ol>
+      </Card>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------- section chrome */
+
+const TAGS = {
+  cited: { icon: BookMarked, text: 'Quoted from the police review', cls: 'border border-dashed border-slate-300 bg-white text-slate-600' },
+  computed: { icon: Calculator, text: 'Computed from NCRB records', cls: 'bg-accent-50 text-accent-700 ring-1 ring-inset ring-accent-200' },
+}
+
+function SectionHead({ id, title, lede, tag, action }) {
   const t = tag ? TAGS[tag] : null
   return (
-    <section aria-labelledby={id} className="mt-10">
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-        <div>
-          {kicker && <p className="text-xs font-semibold uppercase tracking-wide text-accent-700">{kicker}</p>}
-          <h2 id={id} className="text-xl font-semibold tracking-tight text-slate-900">{title}</h2>
-        </div>
+    <div className="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+      <div className="min-w-0">
+        <h2 id={id} className="text-xl font-semibold text-slate-900 sm:text-2xl">{title}</h2>
+        {lede && <p className="mt-1 max-w-[64ch] text-sm text-slate-500">{lede}</p>}
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
         {t && (
-          <p className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium ${t.cls}`}>
-            <t.icon size={12} aria-hidden="true" />
+          <p className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium ${t.cls}`}>
+            <t.icon size={13} aria-hidden="true" />
             {t.text}
           </p>
         )}
-        {badge && <p className="text-xs font-medium text-slate-500">{badge}</p>}
+        {action}
       </div>
-      {children}
-    </section>
+    </div>
   )
 }
 
-function Hero({ updatedAt }) {
-  return (
-    <section className="relative overflow-hidden rounded-2xl bg-accent-800 px-5 py-8 text-white shadow-card sm:px-8 sm:py-10 lg:px-10 lg:py-12">
-      <HexPattern />
-      <div className="relative max-w-3xl">
-        <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-accent-100 ring-1 ring-inset ring-white/20">
-          <Radar size={13} aria-hidden="true" />
-          Spatio-temporal pattern detection
-          {updatedAt && <span className="hidden text-accent-200 sm:inline">· updated {formatDate(updatedAt)}</span>}
-        </p>
-        <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">Telangana Crime Early-Warning</h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-accent-100 sm:text-lg">
-          Turns news into a live, verified crime map for Telangana, and flags surges early.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link
-            to="/map"
-            className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-accent-800 shadow-card hover:bg-accent-50 focus-visible:outline-white"
-          >
-            <MapIcon size={16} aria-hidden="true" />
-            Open live map
-          </Link>
-          <Link
-            to="/alerts"
-            className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-inset ring-white/30 hover:bg-white/20 focus-visible:outline-white"
-          >
-            <Siren size={16} aria-hidden="true" />
-            See alerts
-          </Link>
-        </div>
-      </div>
-    </section>
-  )
-}
+/* ------------------------------------------------- cited vs computed */
 
-const isNum = (v) => typeof v === 'number' && Number.isFinite(v)
 const showValue = (v) => (isNum(v) ? formatNumber(v) : v === null || v === undefined || v === '' ? '—' : v)
-
 // The four figures quoted in problem statement 1702 lead the strip; the rest sit behind "Show all".
 const FEATURED_REFERENCE = ['organised_crime|Telangana', 'narcotics|Telangana', 'narcotics|Cyberabad', 'narcotics|Warangal']
 const refKey = (it) => `${it.metric}|${it.area}`
@@ -135,28 +280,22 @@ const metricLabel = (metric) => {
   const text = String(metric ?? '').replace(/_/g, ' ')
   return text.charAt(0).toUpperCase() + text.slice(1)
 }
+const periodText = (from, to) => (from && to && from !== to ? `${from} to ${to}` : from || to || '')
 
-function periodText(from, to) {
-  if (from && to && from !== to) return `${from} to ${to}`
-  return from || to || ''
-}
-
-/** Figures quoted from an external source. Dashed, neutral styling: visibly "cited", never "computed". */
+/** Figures quoted from an external source. Dashed "clipping" styling: visibly cited, never computed. */
 function ReferenceStrip() {
   const { data: items, loading, error } = useApi((signal) => getOfficialReference(signal), [])
   const [showAll, setShowAll] = useState(false)
+  const head = <SectionHead id="problem" title="What the police reported" tag="cited" />
   if (loading && !items) return null
   if (error || !items?.length) {
     return (
-      <Section id="problem" kicker="The problem" title="Why early warning matters" tag="cited">
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white">
-          <EmptyState
-            title="Reference figures not available yet"
-            message="Cited figures appear here once the reference file with its sources is loaded."
-            className="min-h-24 py-5"
-          />
+      <section aria-labelledby="problem" className="mt-14">
+        {head}
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white">
+          <EmptyState title="Reference figures not loaded" message="Cited figures appear once the reference file is loaded." className="min-h-24 py-5" />
         </div>
-      </Section>
+      </section>
     )
   }
   const featured = FEATURED_REFERENCE.map((k) => items.find((it) => refKey(it) === k)).filter(Boolean)
@@ -165,35 +304,38 @@ function ReferenceStrip() {
   const visible = showAll ? [...lead, ...(featured.length ? rest : items.slice(4))] : lead
   const hiddenCount = items.length - lead.length
   return (
-    <Section id="problem" kicker="The problem" title="Why early warning matters" tag="cited">
+    <section aria-labelledby="problem" className="mt-14">
+      {head}
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {visible.map((it) => (
           <li
             key={`${it.metric}-${it.area}-${it.period_from}-${it.period_to}`}
-            className="flex flex-col rounded-xl border border-dashed border-slate-300 bg-white/60 p-4"
+            title={it.note || undefined}
+            className="flex flex-col rounded-2xl border border-dashed border-slate-300 bg-white/70 p-5"
           >
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+            <p className="text-sm text-slate-600">
               {metricLabel(it.metric)}
-              {it.area ? ` · ${it.area}` : ''}
+              {it.area ? `, ${it.area}` : ''}
             </p>
             {!isNum(it.value_from) && !isNum(it.value_to) && isNum(it.change_pct) ? (
-              <p className="mt-2 text-2xl font-semibold tabular-nums text-slate-800">
+              <p className="mt-2 font-display text-[1.75rem] font-semibold leading-tight text-slate-900">
                 {formatPercent(it.change_pct, { signed: true, digits: 2 })}
-                <span className="ml-2 text-xs font-normal text-slate-500">counts not published</span>
               </p>
             ) : (
-              <p className="mt-2 flex flex-wrap items-baseline gap-x-2 text-2xl font-semibold tabular-nums text-slate-800">
-                <span>{showValue(it.value_from)}</span>
-                <span className="text-base text-slate-400" aria-label="to">→</span>
+              <p className="mt-2 flex flex-wrap items-baseline gap-x-2 font-display text-[1.75rem] font-semibold leading-tight text-slate-900">
+                <span className="text-slate-400">{showValue(it.value_from)}</span>
+                <ArrowRight size={16} className="self-center text-slate-300" aria-label="to" />
                 <span>{showValue(it.value_to)}</span>
               </p>
             )}
-            <p className="mt-0.5 text-xs tabular-nums text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 tabular-nums">
               {periodText(it.period_from, it.period_to)}
-              {isNum(it.change_pct) && <span className="font-medium text-slate-700"> · {formatPercent(it.change_pct, { signed: true, digits: 2 })}</span>}
+              {isNum(it.change_pct) && (isNum(it.value_from) || isNum(it.value_to)) && (
+                <span className="font-medium text-slate-700"> ({formatPercent(it.change_pct, { signed: true, digits: 2 })})</span>
+              )}
+              {!isNum(it.value_from) && !isNum(it.value_to) && ', counts not published'}
             </p>
-            {it.note && <p className="mt-2 text-xs leading-relaxed text-slate-500">{it.note}</p>}
-            <div className="mt-auto pt-3">
+            <div className="mt-auto pt-4">
               <CitedBadge source={it.source_name} url={it.source_url} />
             </div>
           </li>
@@ -204,21 +346,31 @@ function ReferenceStrip() {
           type="button"
           onClick={() => setShowAll((v) => !v)}
           aria-expanded={showAll}
-          className="mt-3 text-sm font-medium text-accent-700 hover:underline focus-visible:outline-2 focus-visible:outline-accent-700"
+          className="mt-3 text-sm font-medium text-accent-700 hover:text-accent-800"
         >
-          {showAll ? 'Show fewer cited figures' : `Show all ${items.length} cited figures`}
+          {showAll ? 'Show fewer' : `Show all ${items.length} cited figures`}
         </button>
       )}
-      <Disclaimer className="mt-2">Quoted from the sources shown. These are not computed by this system.</Disclaimer>
-    </Section>
+    </section>
   )
 }
 
 function SurgeSection({ surges }) {
   return (
-    <Section id="surges" kicker="What our data shows" title="Where official counts have surged" tag="computed">
+    <section aria-labelledby="surges" className="mt-14">
+      <SectionHead
+        id="surges"
+        title="Where official counts surged"
+        tag="computed"
+        action={
+          <Link to="/trends" className="inline-flex items-center gap-1 text-sm font-medium text-accent-700 hover:text-accent-800">
+            Trends
+            <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        }
+      />
       {surges?.length ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {surges.map((s) => (
             <SurgeCard
               key={`${s.label}-${s.from_year}-${s.to_year}`}
@@ -232,172 +384,139 @@ function SurgeSection({ surges }) {
           ))}
         </div>
       ) : (
-        <Card><EmptyState title="No surges to show" message="Surge figures appear once official records are loaded." className="min-h-28" /></Card>
+        <Card>
+          <EmptyState title="No surges to show" message="Surge figures appear once official records are loaded." className="min-h-28" />
+        </Card>
       )}
-    </Section>
+    </section>
   )
 }
 
-function KpiSection({ kpis }) {
-  const k = kpis ?? {}
+/* ------------------------------------------------------------ latest */
+
+function LatestReports({ incidents }) {
   return (
-    <Section id="kpis" kicker="Coverage" title="Live data at a glance">
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <KpiCard label="News incidents" value={formatNumber(k.news_incidents)} sublabel="Crime reports collected" icon={Newspaper} tone="accent" />
-        <KpiCard label="Geolocated" value={formatNumber(k.geolocated)} sublabel="Placed on the map" icon={MapPin} tone="accent" />
-        <KpiCard label="Confirmed" value={formatNumber(k.confirmed)} sublabel="Corroborated, established source" icon={CircleCheck} tone="ok" />
-        <KpiCard label="Likely" value={formatNumber(k.likely)} sublabel="Plausible, awaiting corroboration" icon={CircleHelp} tone="warn" />
-        <KpiCard label="Unverified" value={formatNumber(k.unverified)} sublabel="Single or weak source" icon={TriangleAlert} tone="danger" />
-        <KpiCard
-          label="Active alerts"
-          value={formatNumber(k.active_alerts)}
-          sublabel={`${formatNumber(k.high_alerts)} high severity`}
-          icon={Siren}
-          tone={k.high_alerts > 0 ? 'danger' : 'neutral'}
-        />
-        <KpiCard label="Publishers" value={formatNumber(k.publishers)} sublabel="Distinct news sources" icon={Building2} />
-        <KpiCard
-          label="Official records"
-          value={formatNumber(k.official_records)}
-          sublabel={k.official_year_span ? `NCRB, ${k.official_year_span}` : 'NCRB'}
-          icon={Database}
-        />
+    <Card as="section" aria-labelledby="latest">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <h2 id="latest" className="text-lg font-semibold text-slate-900">Latest reports</h2>
+        <Link to="/map" className="inline-flex items-center gap-1 text-sm font-medium text-accent-700 hover:text-accent-800">
+          Open map
+          <ArrowRight size={14} aria-hidden="true" />
+        </Link>
       </div>
-    </Section>
+      {incidents?.length ? (
+        <ul className="divide-y divide-slate-100">
+          {incidents.map((i) => (
+            <li key={i.id} className="py-3">
+              <p className="line-clamp-2 text-sm font-medium leading-snug text-slate-900">
+                {i.url ? (
+                  <a href={i.url} target="_blank" rel="noreferrer noopener" className="hover:text-accent-700">
+                    {i.summary_1line || i.title}
+                  </a>
+                ) : (
+                  i.summary_1line || i.title
+                )}
+              </p>
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+                <ReliabilityBadge label={i.reliability_label} />
+                {i.source_count > 1 && (
+                  <span className="inline-flex items-center gap-1">
+                    <Layers size={12} aria-hidden="true" />
+                    {i.source_count} outlets
+                  </span>
+                )}
+                {(i.locality || i.district) && (
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin size={12} aria-hidden="true" />
+                    {[i.locality, i.district].filter((v, idx, arr) => v && arr.indexOf(v) === idx).join(', ')}
+                  </span>
+                )}
+                <span className="tabular-nums">{formatRelative(i.occurred_at)}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <EmptyState illustrated title="No reports yet" message="New reports appear here as they are collected." className="min-h-32" />
+      )}
+    </Card>
   )
 }
 
-function ListHeader({ title, to, linkLabel }) {
-  return (
-    <div className="mb-3 flex items-center justify-between gap-2">
-      <h3 className="text-base font-semibold text-slate-900">{title}</h3>
-      <Link to={to} className="inline-flex items-center gap-1 text-sm font-medium text-accent-700 hover:underline">
-        {linkLabel}
-        <ArrowRight size={14} aria-hidden="true" />
-      </Link>
-    </div>
-  )
-}
+const PRINCIPLES = [
+  ['Every claim links to its article', 'Extracted details carry a word-for-word quote from the source.'],
+  ['Unverified stays hidden', 'The map opens on confirmed and likely reports only.'],
+  ['Models graded honestly', 'Backtests and baselines, including when a model is not ready.'],
+]
 
-function LatestLists({ alerts, incidents }) {
+function Trust() {
   return (
-    <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-2">
-      <Card as="section" aria-label="Latest alerts">
-        <ListHeader title="Latest alerts" to="/alerts" linkLabel="All alerts" />
-        {alerts?.length ? (
-          <ul className="divide-y divide-slate-100">
-            {alerts.map((a) => (
-              <li key={a.id} className="py-3 first:pt-0 last:pb-0">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <SeverityBadge severity={a.severity} />
-                  <span className="text-xs text-slate-500 tabular-nums">{formatPeriod(a.period)}</span>
-                </div>
-                <p className="mt-1.5 text-sm leading-snug text-slate-800">{a.message}</p>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <EmptyState title="No active alerts" message="Nothing unusual has been flagged." className="min-h-32" />
-        )}
-      </Card>
-
-      <Card as="section" aria-label="Latest incidents">
-        <ListHeader title="Latest incidents" to="/map" linkLabel="Open map" />
-        {incidents?.length ? (
-          <ul className="divide-y divide-slate-100">
-            {incidents.map((i) => (
-              <li key={i.id} className="py-3 first:pt-0 last:pb-0">
-                <p className="text-sm font-medium leading-snug text-slate-900">
-                  {i.url ? (
-                    <a href={i.url} target="_blank" rel="noreferrer noopener" className="hover:text-accent-700 hover:underline">{i.title}</a>
-                  ) : (
-                    i.title
-                  )}
-                </p>
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
-                  <ReliabilityBadge label={i.reliability_label} score={i.reliability_score} />
-                  {i.publisher && <span>{i.publisher}</span>}
-                  {i.district && (
-                    <span className="inline-flex items-center gap-0.5">
-                      <MapPin size={11} aria-hidden="true" />
-                      {i.district}
-                    </span>
-                  )}
-                  <span>{formatRelative(i.occurred_at)}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <EmptyState title="No incidents yet" message="New reports will appear here as they are collected." className="min-h-32" />
-        )}
-      </Card>
-    </div>
-  )
-}
-
-function HowItWorks() {
-  return (
-    <Section id="how" kicker="How it works" title="From headline to alert in five steps">
-      <ol className="grid grid-cols-1 gap-3 lg:grid-cols-5 lg:gap-0">
-        {STEPS.map(({ icon: Icon, title, text }, idx) => (
-          <li key={title} className="relative flex gap-4 lg:flex-col lg:gap-0 lg:pr-4">
-            <div className="flex flex-col items-center lg:flex-row lg:items-center">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-accent-200 bg-accent-50 text-accent-700" aria-hidden="true">
-                <Icon size={20} />
-              </span>
-              {idx < STEPS.length - 1 && (
-                <span className="mt-2 h-full w-px flex-1 bg-slate-200 lg:ml-3 lg:mt-0 lg:h-px lg:w-auto" aria-hidden="true" />
-              )}
+    <section aria-labelledby="trust" className="flex flex-col overflow-hidden rounded-2xl border border-slate-900/[0.08] bg-white shadow-card">
+      <picture className="block bg-[#fdf2e3]">
+        <source srcSet="/atlas/evidence-panel.avif" type="image/avif" />
+        <img
+          src="/atlas/evidence-panel-640.webp"
+          alt="Ivory document sculptures joined to a single blue glass lens"
+          width="640"
+          height="640"
+          loading="lazy"
+          className="aspect-[16/7] w-full object-cover object-[50%_40%]"
+        />
+      </picture>
+      <div className="flex flex-1 flex-col p-5">
+        <h2 id="trust" className="text-lg font-semibold text-slate-900">Built to be checked</h2>
+        <dl className="mt-3 space-y-3">
+          {PRINCIPLES.map(([t, d]) => (
+            <div key={t}>
+              <dt className="text-sm font-medium text-slate-900">{t}</dt>
+              <dd className="text-sm text-slate-500">{d}</dd>
             </div>
-            <div className="pb-4 lg:pb-0 lg:pt-3">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Step {idx + 1}</p>
-              <h3 className="mt-0.5 text-sm font-semibold text-slate-900">{title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-slate-600">{text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </Section>
+          ))}
+        </dl>
+        <Link to="/model" className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-accent-700 hover:text-accent-800">
+          See the evaluation
+          <ArrowRight size={14} aria-hidden="true" />
+        </Link>
+      </div>
+    </section>
   )
 }
 
-/** Landing page: hero, problem, computed surges, KPIs, latest alerts and incidents, process flow. */
+/** Landing page: scene hero with this week's brief, live pipeline, official picture, latest reports, trust. */
 export default function Overview() {
   const { data, loading, error, refetch } = useApi((signal) => getOverview(signal), [])
 
   return (
     <>
-      <Hero updatedAt={data?.updated_at} />
-
-      <ReferenceStrip />
+      <Hero data={data} />
 
       {loading && !data && (
-        <Card className="mt-8">
+        <Card className="mt-10">
           <LoadingState label="Loading the latest figures…" height="min-h-56" />
         </Card>
       )}
-
       {error && !data && (
-        <Card className="mt-8">
+        <Card className="mt-10">
           <ErrorState message={error} onRetry={refetch} />
         </Card>
       )}
 
       {data && (
         <>
-          
+          <Pipeline k={data.kpis ?? {}} />
           <SurgeSection surges={data.surges} />
-          <KpiSection kpis={data.kpis} />
-          <LatestLists alerts={data.latest_alerts} incidents={data.latest_incidents} />
         </>
       )}
+      <ReferenceStrip />
+      {data && (
+        <div className="mt-14 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <LatestReports incidents={data.latest_incidents} />
+          <Trust />
+        </div>
+      )}
 
-      <HowItWorks />
-
-      <Disclaimer className="mt-10 border-t border-slate-200 pt-4">
-        News-derived incidents are reports, not verified crime statistics. Official counts come from NCRB records and are shown
-        separately. Risk-model output is for research and is never presented as a live warning.
+      <Disclaimer className="mt-12 border-t border-slate-200 pt-5">
+        News reports are leads, not verified crime statistics. Official NCRB counts are shown separately. Model output is research only, never a live warning.
       </Disclaimer>
     </>
   )

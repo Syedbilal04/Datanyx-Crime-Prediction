@@ -18,8 +18,8 @@ export default function KpiCard({ label, value, sublabel, icon: Icon, tone = 'ne
   return (
     <Card className="flex items-start justify-between gap-3">
       <div className="min-w-0">
-        <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
-        <p className={`mt-1.5 text-2xl font-semibold tabular-nums sm:text-3xl ${t.value}`}>{value}</p>
+        <p className="text-sm font-medium text-slate-600">{label}</p>
+        <p className={`mt-1 font-display text-2xl font-semibold tracking-tight sm:text-[2rem] sm:leading-tight ${t.value}`}>{value}</p>
         {sublabel && <p className="mt-1 text-xs text-slate-500">{sublabel}</p>}
       </div>
       {Icon && (

@@ -1,59 +1,246 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
-/* Design tokens (ADR 0005): light civic UI, one blue accent, status colours carry meaning only. */
+/*
+ * "Civic Atlas" design tokens (ADR 0005, type update in ADR 0009).
+ * Light civic UI on cool atlas paper, navy ink, one cobalt accent.
+ * Status colours carry meaning only: green confirmed, amber likely / medium, red unverified / high.
+ * The slate scale is re-tuned to ink-tinted neutrals so every existing slate-* class follows the new palette.
+ */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Schibsted Grotesk", "Public Sans", ui-sans-serif, system-ui, sans-serif;
 
-  /* Civic blue accent */
-  --color-accent-50: #eff6ff;
-  --color-accent-100: #dbeafe;
-  --color-accent-200: #bfdbfe;
-  --color-accent-500: #3b82f6;
-  --color-accent-600: #2563eb;
+  /* Paper and ink */
+  --color-slate-50: #f4f5f2;
+  --color-slate-100: #eaede9;
+  --color-slate-200: #dce1e5;
+  --color-slate-300: #c3cad3;
+  --color-slate-400: #8d97a7;
+  --color-slate-500: #5f6a7c;
+  --color-slate-600: #465164;
+  --color-slate-700: #323c4f;
+  --color-slate-800: #1f2939;
+  --color-slate-900: #0f1b2d;
+
+  /* Cobalt accent */
+  --color-accent-50: #eef3fe;
+  --color-accent-100: #dfe8fd;
+  --color-accent-200: #c2d3fb;
+  --color-accent-300: #9bb6f7;
+  --color-accent-500: #3e6ae6;
+  --color-accent-600: #2858df;
   --color-accent-700: #1d4ed8;
-  --color-accent-800: #1e40af;
-  --color-accent-900: #1e3a8a;
+  --color-accent-800: #1a3fa8;
+  --color-accent-900: #142f7a;
 
-  /* Status: confirmed = green, likely / medium = amber, unverified / high = red */
-  --color-ok-50: #f0fdf4;
-  --color-ok-100: #dcfce7;
-  --color-ok-600: #16a34a;
-  --color-ok-700: #15803d;
-  --color-warn-50: #fffbeb;
-  --color-warn-100: #fef3c7;
-  --color-warn-600: #d97706;
-  --color-warn-700: #b45309;
-  --color-danger-50: #fef2f2;
-  --color-danger-100: #fee2e2;
-  --color-danger-600: #dc2626;
-  --color-danger-700: #b91c1c;
+  /* Status */
+  --color-ok-50: #effaf3;
+  --color-ok-100: #d6f2e0;
+  --color-ok-600: #15924a;
+  --color-ok-700: #0f7a3c;
+  --color-warn-50: #fef8ea;
+  --color-warn-100: #fdedc6;
+  --color-warn-600: #d07a06;
+  --color-warn-700: #a85d05;
+  --color-danger-50: #fdf1f1;
+  --color-danger-100: #fbdcdc;
+  --color-danger-600: #d42f2f;
+  --color-danger-700: #b02121;
 
-  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.04);
+  /* Elevation: a sheet of paper lifted off the desk, never a grey blur. */
+  --shadow-card: 0 1px 0 0 rgb(15 27 45 / 0.04), 0 1px 2px 0 rgb(15 27 45 / 0.05);
+  --shadow-lift: 0 1px 0 0 rgb(15 27 45 / 0.04), 0 12px 32px -14px rgb(15 27 45 / 0.22);
+  --shadow-glass: inset 0 1px 0 0 rgb(255 255 255 / 0.7), 0 10px 30px -12px rgb(29 78 216 / 0.28);
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --animate-rise: rise 0.7s var(--ease-out-soft) both;
+  --animate-drawer: drawer-in 0.32s var(--ease-out-soft) both;
+  --animate-fade: fade 0.4s ease-out both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes drawer-in {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes dot-in {
+  from { opacity: 0; transform: scale(0.2); }
+}
+@keyframes ring-out {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.55; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
+    font-feature-settings: "ss01", "cv11";
   }
   body {
     margin: 0;
     background-color: var(--color-slate-50);
     color: var(--color-slate-900);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.012em;
+  }
+  h1 {
+    letter-spacing: -0.022em;
   }
   :focus-visible {
     outline: 2px solid var(--color-accent-700);
     outline-offset: 2px;
     border-radius: 4px;
   }
+  ::selection {
+    background: var(--color-accent-200);
+    color: var(--color-slate-900);
+  }
 }
 
-/* Leaflet sits inside rounded cards. */
+@layer components {
+  /* Staggered entrance used once per page (hero only). Delay comes from --d. */
+  .rise {
+    animation: var(--animate-rise);
+    animation-delay: var(--d, 0ms);
+  }
+  /* Contour lines that draw themselves in. pathLength="1" on each path keeps the dash maths simple. */
+  .contour-draw path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 2.6s var(--ease-out-soft) forwards;
+    animation-delay: calc(var(--i, 0) * 110ms + 200ms);
+  }
+  /* Connector between pipeline stages. */
+  .grow-x {
+    transform-origin: left center;
+    animation: grow-x 0.6s var(--ease-out-soft) both;
+    animation-delay: var(--d, 0ms);
+  }
+  /* One soft ring behind the "live" dot. The only looping animation in the app. */
+  .live-ping::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: currentColor;
+    animation: ping-soft 2.4s ease-out infinite;
+  }
+  /* Dot map: dots sweep in once, west to east. Delay comes from --d. */
+  .dot-in {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dot-in 0.5s var(--ease-out-soft) both;
+    animation-delay: var(--d, 0ms);
+    transition: r 0.2s var(--ease-out-soft), opacity 0.2s ease-out;
+  }
+  /* Ring on a district with a high alert this week: three slow pulses, then still. */
+  .ring-once {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ring-out 2.2s ease-out 1.4s 3 both;
+  }
+  /* Faint topographic paper texture for chrome surfaces. */
+  .atlas-paper {
+    background-color: var(--color-slate-50);
+    background-image: url("/atlas/contour-field.svg");
+    background-size: 1100px auto;
+    background-position: 30% 100%;
+    background-repeat: no-repeat;
+  }
+  /* Cobalt glass: translucent panel floating over the map or the hero art. */
+  .glass {
+    background: rgb(255 255 255 / 0.78);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    border: 1px solid rgb(255 255 255 / 0.9);
+    box-shadow: var(--shadow-glass);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .contour-draw path { stroke-dashoffset: 0; }
+  .live-ping::after { display: none; }
+}
+
+/* ---------- Leaflet, restyled to match the atlas ---------- */
 .leaflet-container {
   font-family: var(--font-sans);
-  background: var(--color-slate-100);
+  background: #eef0ee;
+}
+.leaflet-bar {
+  border: 1px solid var(--color-slate-200) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-lift) !important;
+}
+.leaflet-bar a {
+  color: var(--color-slate-700) !important;
+  border-bottom-color: var(--color-slate-200) !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+}
+.leaflet-bar a:hover {
+  background: var(--color-accent-50) !important;
+  color: var(--color-accent-700) !important;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: var(--shadow-lift);
+  border: 1px solid var(--color-slate-200);
+}
+.leaflet-popup-content {
+  font-family: var(--font-sans);
+  color: var(--color-slate-800);
+  margin: 12px 14px;
+}
+.leaflet-tooltip {
+  font-family: var(--font-sans);
+  border-radius: 8px;
+  border: 1px solid var(--color-slate-200);
+  box-shadow: var(--shadow-lift);
+  color: var(--color-slate-800);
+}
+.leaflet-control-attribution {
+  background: rgb(255 255 255 / 0.75) !important;
+  border-top-left-radius: 8px;
+  font-size: 10px;
 }
 
 /* Count label inside the Live Map's district/unit rings */
@@ -62,8 +249,9 @@
   border: 0;
   text-align: center;
   line-height: 16px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 12px;
-  color: #0f172a;
+  color: var(--color-slate-900);
   pointer-events: none;
 }

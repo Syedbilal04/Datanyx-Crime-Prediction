@@ -33,14 +33,14 @@ function Field({ label, children }) {
   if (!children) return null
   return (
     <div className="min-w-0">
-      <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</dt>
+      <dt className="text-xs font-medium text-slate-500">{label}</dt>
       <dd className="mt-0.5 break-words text-sm text-slate-800">{children}</dd>
     </div>
   )
 }
 
 function SectionTitle({ children }) {
-  return <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{children}</h3>
+  return <h3 className="mb-2 text-sm font-semibold text-slate-900">{children}</h3>
 }
 
 function Body({ incident, onSelect }) {
@@ -70,8 +70,8 @@ function Body({ incident, onSelect }) {
       {incident.summary_1line && <p className="text-sm leading-relaxed text-slate-700">{incident.summary_1line}</p>}
 
       {incident.evidence_quote && (
-        <figure className="border-l-4 border-accent-200 bg-slate-50 px-3 py-2">
-          <blockquote className="text-sm italic leading-relaxed text-slate-700">&ldquo;{incident.evidence_quote}&rdquo;</blockquote>
+        <figure className="rounded-xl bg-accent-50/70 px-4 py-3 ring-1 ring-inset ring-accent-200/70">
+          <blockquote className="text-sm leading-relaxed text-slate-800">&ldquo;{incident.evidence_quote}&rdquo;</blockquote>
           <figcaption className="mt-1 text-xs text-slate-500">Quoted from the report as evidence of the incident</figcaption>
         </figure>
       )}
@@ -124,27 +124,36 @@ function Body({ incident, onSelect }) {
 
       {sources.length > 0 && (
         <section aria-label="Sources">
-          <SectionTitle>{`Sources (${sources.length})`}</SectionTitle>
-          <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200">
-            {sources.map((s, idx) => (
-              <li key={`${s.url ?? s.publisher}-${idx}`} className="px-3 py-2 text-sm">
-                <p className="font-medium text-slate-800">
-                  {s.url ? (
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-accent-700 hover:underline">
-                      {s.publisher || 'Source'}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  ) : (
-                    s.publisher || 'Source'
-                  )}
-                </p>
-                <p className="mt-0.5 text-xs text-slate-500">
-                  {formatDateTime(s.published_at)}
-                  {s.region_scoped_feed ? ' · Telangana regional feed' : ''}
-                </p>
-              </li>
-            ))}
-          </ul>
+          <SectionTitle>{sources.length > 1 ? `Reported by ${sources.length} sources` : 'Source'}</SectionTitle>
+          {/* Evidence trail: who reported it and when, oldest first (timeline pattern from the 21st.dev catalog, our styling). */}
+          <ol className="relative ml-1.5 border-s border-slate-200">
+            {[...sources]
+              .sort((x, y) => String(x.published_at ?? '').localeCompare(String(y.published_at ?? '')))
+              .map((s, idx, arr) => (
+                <li key={`${s.url ?? s.publisher}-${idx}`} className="relative ps-5 pb-4 last:pb-0">
+                  <span
+                    className={`absolute -start-[5px] top-1.5 h-2.5 w-2.5 rounded-full ring-4 ring-white ${idx === 0 ? 'bg-accent-700' : 'bg-slate-300'}`}
+                    aria-hidden="true"
+                  />
+                  <p className="text-xs text-slate-500 tabular-nums">
+                    {formatDateTime(s.published_at)}
+                    {idx === 0 && arr.length > 1 ? ', first report' : ''}
+                  </p>
+                  <p className="mt-0.5 text-sm font-medium text-slate-800">
+                    {s.url ? (
+                      <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-slate-900 hover:text-accent-700">
+                        {s.publisher || 'Source'}
+                        <ExternalLink size={12} className="ml-1 inline align-baseline text-slate-400" aria-hidden="true" />
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ) : (
+                      s.publisher || 'Source'
+                    )}
+                  </p>
+                  {s.region_scoped_feed && <p className="text-xs text-slate-500">Telangana regional feed</p>}
+                </li>
+              ))}
+          </ol>
         </section>
       )}
 
@@ -213,7 +222,7 @@ export default function IncidentDrawer({ id, onSelect, onClose }) {
         role="dialog"
         aria-label="Incident details"
         tabIndex={-1}
-        className="fixed inset-x-0 bottom-0 z-[2000] flex max-h-[85vh] flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl outline-none lg:static lg:z-auto lg:max-h-[46rem] lg:rounded-xl lg:shadow-card"
+        className="fixed inset-x-0 bottom-0 z-[2000] flex max-h-[85vh] flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl outline-none animate-drawer lg:static lg:z-auto lg:max-h-[46rem] lg:rounded-2xl lg:shadow-lift"
       >
         <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-4 py-2.5">
           <p className="text-sm font-semibold text-slate-900">Incident details</p>

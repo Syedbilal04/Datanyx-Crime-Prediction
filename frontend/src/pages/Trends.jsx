@@ -16,8 +16,9 @@ export default function Trends() {
   return (
     <>
       <PageHeader
-        title="Trends: official vs live"
-        subtitle="Some crimes do not rise gradually, they surge. Official yearly figures show the long arc; live news shows what is being reported now."
+        art="/atlas/headers/trends.webp"
+        title="Trends"
+        subtitle="Official yearly counts for the long view, live news for what is being reported now."
       />
 
       {loading && !filters && (

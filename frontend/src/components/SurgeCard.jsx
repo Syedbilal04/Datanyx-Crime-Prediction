@@ -16,14 +16,14 @@ export default function SurgeCard({ label, fromYear, fromValue, toYear, toValue,
           {formatPercent(changePct, { signed: true })}
         </span>
       </div>
-      <div className="flex items-end gap-2 tabular-nums">
+      <div className="flex items-end gap-2">
         <div>
           <p className="text-lg font-semibold text-slate-500 sm:text-xl">{formatNumber(fromValue)}</p>
           <p className="text-xs text-slate-500">{fromYear}</p>
         </div>
         <ArrowRight size={16} className="mb-5 shrink-0 text-slate-400" aria-hidden="true" />
         <div>
-          <p className="text-2xl font-semibold text-slate-900 sm:text-3xl">{formatNumber(toValue)}</p>
+          <p className="font-display text-2xl font-semibold tracking-tight text-slate-900 sm:text-[2rem]">{formatNumber(toValue)}</p>
           <p className="text-xs text-slate-500">{toYear}</p>
         </div>
       </div>

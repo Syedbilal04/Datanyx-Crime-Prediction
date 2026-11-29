@@ -112,8 +112,9 @@ export default function Alerts() {
   return (
     <>
       <PageHeader
+        art="/atlas/headers/alerts.webp"
         title="Alerts & watch zones"
-        subtitle="Sharp rises in official crime counts and unusual bursts of news reports, flagged for review. Follow a district to track what matters to you."
+        subtitle="Spikes in news reports and official counts, flagged for review. Follow a district to watch it."
       />
 
       <section aria-label="Alert totals" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">

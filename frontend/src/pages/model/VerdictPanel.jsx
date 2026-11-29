@@ -15,7 +15,7 @@ export default function VerdictPanel({ verdict }) {
         </span>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-xs font-semibold uppercase tracking-wide text-accent-700">Our verdict</p>
+            <p className="text-sm font-medium text-accent-700">Our verdict</p>
             <Pill tone="neutral">{verdict.deployable ? 'Deployment-ready' : 'Not deployment-ready'}</Pill>
           </div>
           <h2 id="verdict-title" className="mt-1 text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">{verdict.headline}</h2>
