@@ -1,6 +1,6 @@
 # Datanyx 1702 pitch: the single source of truth
 
-> **Status: source of truth for the pitch, the demo, slides, the video and judge Q&A.** Last verified 2026-11-29 06:55 IST against commit `46dd313` (branch `feature/app-dashboard`).
+> **Status: source of truth for the pitch, the demo, slides, the video and judge Q&A.** Last verified 2026-11-29 06:58 IST against commit `de3f83d` (branch `feature/app-dashboard`).
 >
 > **Editing rules (read before changing anything):**
 > 1. Every number here was read from a file or command output on the date above. Change a number only after re-running the script that produces it (section 12), and update the "last verified" line.
@@ -34,7 +34,7 @@ Run it with `.venv\Scripts\python -m backend.database.seed`, then `scripts/dev.p
 | 1 | **Collect** | Three source types: 5 outlet RSS feeds (The Hindu Hyderabad, Times of India Hyderabad, New Indian Express Telangana, Telangana Today, Siasat; `backend/ingestion/rss.py`), Google News search feeds, and GDELT. Crime-term filter, redirect resolution, full-text fetch (cached), backfill from Jan 2024 | **Done.** The scheduler appends to `raw_news.csv`, but new rows do not yet flow automatically to the map (Partial for "live") |
 | 2 | **Extract** what, where, when | LLM extractor (Codex `gpt-6-luna`) to a strict schema (`docs/extraction-schema.md`). Every claimed field needs a **verbatim evidence quote**, checked by code (`scripts/validate_extraction.py`) | **Done** |
 | 3 | **Classify** | 12 NCRB-aligned categories (LLM), plus our own **live classifier** (TF-IDF + logistic regression) for cheap screening | **Done.** The live classifier is trained and measured but not yet wired into ingestion |
-| 4 | **De-duplicate** | Dedupe v1 on extracted fields: title similarity, place, date and category (ADR 0008) | **Done**, not measured on held-out data |
+| 4 | **De-duplicate** | Dedupe v1 on extracted fields: title similarity, place, date and category (ADR 0008) | **Partial.** Not measured on held-out data, and on the full corpus it **chains different events** in large clusters (see limit 8) |
 | 5 | **Reliability** | Reliability v1: police action reported, outlet count, rumour words, source, in-Telangana check (ADR 0008). Labels: confirmed, likely, unverified | **Done**, not measured against labels |
 | 6 | **Geocode** | Offline Telangana gazetteer: locality → police unit → district fallback, with `geo_precision` | **Done** |
 | 7 | **Map, compare, alert** | React + Leaflet + H3, FastAPI + SQLite; official NCRB comparison; surge and news-spike alerts; watch zones | **Done.** Zone alerts are district-level only and have no notification channel |
@@ -139,7 +139,8 @@ Monthly surge per district (10 parent districts) × crime group (narcotics, cybe
 5. New articles do not yet flow to the map on their own, and the live classifier is not wired in.
 6. News volume is not crime volume: coverage varies by outlet and month.
 7. For most incidents the stored source is the Google News search feed, not the outlet. A merged incident's sources list can show a feed name while its reliability reasons name the outlets (e.g. Munsif News, The Siasat Daily).
-8. The test `tests/test_geocoding.py::test_centroid_fallback_rows_are_never_locality` fails (geocoding workstream, uncommitted changes).
+8. **Dedupe v1 over-merges on the full corpus.** Linking is transitive, and city-level places ("Hyderabad", "Telangana") connect unrelated cases. Example: cluster 2431 (37 reports) mixes the POCSO-accused killing of six with a wage-dispute attempted murder, a wife-kills-husband case and a robbery near Kattedan. There are 26 clusters of 10 or more reports, holding 435 incidents (`data/app.db`, 06:58 IST). So "reported by N outlets" and the outlet-count reliability signal are inflated for large clusters. Small clusters and some large ones are clean: cluster 2820 (38 reports) is one event, the Secunderabad army weapons theft of 1 Sep 2026. A fix is to require a specific locality and a tight date window, with no transitive chaining. It is not built.
+9. The test `tests/test_geocoding.py::test_centroid_fallback_rows_are_never_locality` fails (geocoding workstream, uncommitted changes).
 
 ## 11. Roadmap (in priority order)
 1. Automatic live pipeline into the database, with a "new in the last hour" ticker and the live classifier wired in.
@@ -170,7 +171,7 @@ Monthly surge per district (10 parent districts) × crime group (narcotics, cybe
 - That the test labels are human.
 - That full text improved any score.
 - That the early-warning model beats the simple baselines.
-- That dedupe or reliability accuracy has been measured.
+- That dedupe or reliability accuracy has been measured, or any "reported by N outlets" figure for a large cluster (dedupe over-merges; limit 8). Use cluster 2820 as the clean multi-outlet example.
 - That new articles appear on the map automatically.
 - Any police-review figure as our own computation.
 - Any roadmap item (section 8 or 11) as built.
